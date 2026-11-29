@@ -494,25 +494,19 @@ liff.init({{liffId:liffId}}).then(function(){{
                  recordset（可能是空 recordset），blocked=True 代表撞到
                  內部使用者、呼叫端必須直接拒絕登入。
         """
-        Users = request.env['res.users'].sudo()
-        user = Users.search([
-            ('partner_id', '=', partner.id), ('share', '=', True),
-        ], limit=1)
-        if user:
-            return user, False
-
-        internal_user = Users.search([
-            ('partner_id', '=', partner.id), ('share', '=', False),
-        ], limit=1)
-        if internal_user:
-            _logger.warning(
-                'liff_redirect: partner %s(id=%s) 已綁定非 share 的內部使用者 '
-                '%s(id=%s)，拒絕透過 LIFF 建立免密碼 session（B-3 帳號接管防護）',
-                partner.name, partner.id, internal_user.login, internal_user.id,
-            )
+        Users = request.env['res.users'].sudo().with_context(active_test=False)
+        users = Users.search([('partner_id', '=', partner.id)], order='id')
+        # A disabled account is an explicit denial, even when another active
+        # share account exists or the LINE email/login has since changed.
+        if any(user.share and not user.active for user in users):
             return Users.browse(), True
-
-        return Users.browse(), False
+        portal = users.filtered('share')[:1]
+        if portal:
+            return portal, False
+        # Preserve the existing dual-persona flow: an explicitly linked active
+        # portal account can coexist with staff, but staff alone cannot be
+        # silently converted to a new passwordless account.
+        return Users.browse(), bool(users)
 
     def _ensure_portal_user(self, line_user, id_token_payload):
         """確保 LINE 用戶有對應的 portal user
@@ -581,7 +575,15 @@ liff.init({{liffId:liffId}}).then(function(){{
         # auth='none' 下 request.env.uid 為 None，ORM 內部 cache 以 uid 為 key
         # 會導致 KeyError。必須建立完整的 SUPERUSER 環境。
         env = api.Environment(request.env.cr, SUPERUSER_ID, {})
-        Users = env['res.users']
+        Users = env['res.users'].with_context(active_test=False)
+        linked = Users.search([('partner_id', '=', partner.id)], order='id')
+        if any(user.share and not user.active for user in linked):
+            return None
+        portal = linked.filtered('share')[:1]
+        if portal:
+            return portal
+        if linked:
+            return None
 
         # 檢查是否已有 user；只有「share 且屬於同一個 partner」才可以直接
         # 重用——login 字串剛好相同不代表可以把 session 發給它，那可能是
@@ -589,7 +591,7 @@ liff.init({{liffId:liffId}}).then(function(){{
         # 撞到這種情況就改用 placeholder login 另建，不重用既有帳號。
         existing = Users.search([('login', '=', login)], limit=1)
         if existing:
-            if existing.share and existing.partner_id.id == partner.id:
+            if existing.active and existing.share and existing.partner_id.id == partner.id:
                 return existing
             _logger.warning(
                 'liff_redirect: login %s 已被%s帳號 %s(id=%s, partner=%s) 使用，'

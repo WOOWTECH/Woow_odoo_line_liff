@@ -47,12 +47,12 @@ class LineLiffConfig(models.Model):
 
     # ── LINE Messaging API 憑證 ──
     messaging_channel_id = fields.Char('Messaging Channel ID')
-    messaging_channel_secret = fields.Char('Messaging Channel Secret')
-    messaging_access_token = fields.Char('Messaging Access Token')
+    messaging_channel_secret = fields.Char('Messaging Channel Secret', groups='base.group_system')
+    messaging_access_token = fields.Char('Messaging Access Token', groups='base.group_system')
 
     # ── LINE Login 憑證（LIFF token 驗證） ──
     login_channel_id = fields.Char('Login Channel ID')
-    login_channel_secret = fields.Char('Login Channel Secret')
+    login_channel_secret = fields.Char('Login Channel Secret', groups='base.group_system')
 
     # ── LIFF IDs ──
     liff_id_member = fields.Char('LIFF ID - 會員中心',

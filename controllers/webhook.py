@@ -12,6 +12,7 @@ from odoo import http
 from odoo.http import request, Response
 
 from ..models.line_liff_config import parse_shop_coordinates
+from ..models.line_auto_reply import MAX_REGEX_MATCH_TEXT
 
 # 併發錯誤：讓它們往外傳播，讓 Odoo 的請求層重試整個 request，
 # 而不是在這裡吞掉（吞掉會關閉 Odoo 內建的交易重試）。
@@ -22,7 +23,7 @@ _CONCURRENCY_ERRORS = (psycopg2.errors.SerializationFailure,
 
 # H-19：fed to a regex at match time. Caps worst-case backtracking input size
 # even for a pattern that looked safe at save time.
-_MAX_REGEX_MATCH_TEXT = 500
+_MAX_REGEX_MATCH_TEXT = MAX_REGEX_MATCH_TEXT
 
 _logger = logging.getLogger(__name__)
 

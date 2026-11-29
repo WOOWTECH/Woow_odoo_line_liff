@@ -173,12 +173,19 @@ class LineInsightLog(models.Model):
         return 'unready'
 
     def _call_insight_api(self, api, method_name, date_str, config, field_map, label):
-        """Call one API endpoint and convert transport exceptions to a safe status."""
+        """Authorize config first; only transport failures become API status."""
+        # backfill_insight has already checked the caller's LINE manager role.
+        # Keep record/ACL authorization in that original environment before
+        # reading only the credentials needed by this private internal call.
+        config.check_access('read')
+        credentials = config.sudo().read([
+            'messaging_channel_id', 'messaging_channel_secret',
+        ])[0]
         try:
             payload = getattr(api, method_name)(
                 date_str,
-                channel_id=config.messaging_channel_id,
-                channel_secret=config.messaging_channel_secret,
+                channel_id=credentials['messaging_channel_id'],
+                channel_secret=credentials['messaging_channel_secret'],
             )
         except Exception:  # The scheduler/backfill must continue with other dates/configs.
             _logger.exception('LINE Insight %s request failed: config_id=%s date=%s',
