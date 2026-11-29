@@ -29,3 +29,5 @@ from . import test_liff_bind_confirmation
 from . import test_settings_secret_access
 from . import test_richmenu_reupload_tabs
 from . import test_downstream_extension_hooks
+from . import test_candidate_security
+from . import test_review_followup

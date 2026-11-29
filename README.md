@@ -1056,7 +1056,7 @@ The LIFF login flow accepts a LINE ID Token (JWT) and verifies it via `POST http
 - The ID Token is submitted via **POST body** (not URL query parameters), reducing exposure in browser history, referrer headers, and server access logs.
 - The LIFF bridge page extracts the token client-side and immediately POSTs it; the token is never persisted in `localStorage` or cookies.
 - After successful authentication, an Odoo session cookie is issued -- the ID Token is not reused for subsequent requests.
-- The bridge page issues a one-time `login_state` (10 minutes, bound to the target and LINE config, kept in the server session). The POST must return it; a missing, expired or reused value is refused with 400, so a token captured elsewhere cannot be posted into another browser's session.
+- The bridge page issues a one-time `login_state` (10 minutes, bound to the target and LINE config, kept in the server session). The POST must return it; a missing, expired or reused value is refused with 400, but this does not bind the LINE ID token to the browser session: a token issued elsewhere can still be replayed with a fresh challenge. Provider nonce binding remains unresolved.
 - The LIFF bridge clears an existing Odoo login before issuing the LINE challenge (a shared phone may hold an internal or another member's session). A configured booking flow keeps only its selected draft. Every successful LIFF login rotates the session through Odoo's normal `finalize()` path.
 
 **Remaining risk**: Within the token's validity window (before `exp`), a man-in-the-middle on the client device could replay the token. HTTPS mitigates network-level interception.

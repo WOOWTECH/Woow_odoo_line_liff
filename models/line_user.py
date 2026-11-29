@@ -6,6 +6,7 @@ import time
 from urllib.parse import urlencode
 
 from odoo import SUPERUSER_ID, api, fields, models
+from odoo.exceptions import AccessError
 from odoo.tools import consteq, email_normalize
 from odoo.tools.misc import hmac as odoo_hmac
 
@@ -95,6 +96,9 @@ class LineUserBridge(models.Model):
 
     def action_push_test(self):
         """View 按鈕：發送測試訊息"""
+        if not self.env.su and not self.env.user.has_group('woow_line_base.group_line_manager'):
+            raise AccessError('Only LINE managers can send test messages.')
+        self.check_access('write')
         self.ensure_one()
         self.push_text('這是測試訊息')
         return {
@@ -103,16 +107,19 @@ class LineUserBridge(models.Model):
             'params': {'title': 'LINE', 'message': '已發送測試訊息', 'type': 'success', 'sticky': False},
         }
 
+    @api.private
     def push_text(self, text):
         """推播純文字訊息"""
         self.ensure_one()
         messages = [self.env['line.api.service'].build_text_message(text)]
         return self.env['line.api.service'].push(self, messages)
 
+    @api.private
     def push_messages(self, messages):
         """推播自訂訊息（可包含多則）"""
         return self.env['line.api.service'].push(self, messages)
 
+    @api.private
     def push_flex(self, alt_text, contents):
         """推播 Flex Message"""
         self.ensure_one()

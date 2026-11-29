@@ -6,35 +6,71 @@ import re
 
 _logger = logging.getLogger(__name__)
 
-# H-19：一則訊息就能讓 worker 卡住的災難性回溯（ReDoS）。Python 的 re 沒有
-# timeout，odoo:18 image 裡也沒有 regex 套件可以取代，所以用存檔時的靜態檢查
-# 擋掉常見的危險寫法，並在比對時（含存檔前就已存在的舊資料）再檢查一次。
+# Bound the explored states of stdlib re, including all search start offsets.
+# Only single-character atoms may be repeated; no lookarounds, backreferences
+# or repeated groups. This also rejects polynomial sequential-quantifier DoS.
+# Keep this bound shared with the webhook's input slice.
 MAX_REGEX_PATTERN_LENGTH = 200
+MAX_REGEX_MATCH_TEXT = 500
+MAX_REGEX_WORK = 1_000_000
 
-_BACKREFERENCE_RE = re.compile(r'\\[1-9]')
-# (x+)+ / (x*)* / (x+)* 這類：一個簡單群組（不含更深層括號）裡已經有 +/*，
-# 這個群組本身後面又接了 +/*/{ ——巢狀量詞，指數級回溯的典型形狀。
-_NESTED_QUANTIFIER_RE = re.compile(r'\([^()]*[+*][^()]*\)\s*[+*{]')
-# (x|xy)+ 這類：簡單群組裡有 | 交替，群組本身又被量詞包住。
-_ALTERNATION_UNDER_QUANTIFIER_RE = re.compile(r'\([^()]*\|[^()]*\)\s*[+*{]')
+try:
+    from re import _parser as regex_parser, _constants as regex_ops
+except ImportError:  # Python 3.10 in supported Odoo 18 deployments
+    import sre_parse as regex_parser
+    import sre_constants as regex_ops
+
+
+def _regex_bound(nodes):
+    """Return (paths, work) per start offset for the accepted regex subset.
+
+    Concatenation multiplies choices, alternation adds choices. A repetition
+    of a single consuming atom has at most min(max_count, input_length)+1
+    choices. Rejecting repeated compound expressions makes this bound finite
+    without evaluating a user pattern against adversarial text.
+    """
+    paths, work = 1, 0
+    atoms = {regex_ops.LITERAL, regex_ops.NOT_LITERAL, regex_ops.ANY,
+             regex_ops.IN, regex_ops.CATEGORY}
+    for op, value in nodes:
+        if op in atoms or op == regex_ops.AT:
+            choices, cost = 1, 1
+        elif op == regex_ops.SUBPATTERN:
+            choices, cost = _regex_bound(value[-1])
+        elif op == regex_ops.BRANCH:
+            bounds = [_regex_bound(branch) for branch in value[1]]
+            choices = sum(item[0] for item in bounds)
+            cost = 1 + sum(item[1] for item in bounds)
+        elif op in (regex_ops.MAX_REPEAT, regex_ops.MIN_REPEAT):
+            minimum, maximum, child = value
+            if len(child) != 1 or child[0][0] not in atoms:
+                raise ValueError('Repeated groups are not supported')
+            if minimum > MAX_REGEX_MATCH_TEXT:
+                raise ValueError('Repeat exceeds the input limit')
+            maximum = min(maximum, MAX_REGEX_MATCH_TEXT)
+            choices = maximum - minimum + 1
+            cost = maximum + 1
+        else:
+            raise ValueError('Unsupported regex operation')
+        work += paths * cost
+        paths *= choices
+        if max(paths, work) * (MAX_REGEX_MATCH_TEXT + 1) > MAX_REGEX_WORK:
+            raise ValueError('Regex exceeds the bounded work budget')
+    return paths, work
 
 
 def _validate_regex_pattern(pattern):
-    """回傳錯誤訊息字串（不安全/無效），或 None（可以安全拿去 re.search）。"""
+    """Return an error string or None, without executing the expression."""
     if not pattern:
         return '正規表達式不可為空'
     if len(pattern) > MAX_REGEX_PATTERN_LENGTH:
         return f'正規表達式過長（超過 {MAX_REGEX_PATTERN_LENGTH} 字元）'
     try:
-        re.compile(pattern)
-    except re.error as exc:
-        return f'正規表達式無效：{exc}'
-    if _BACKREFERENCE_RE.search(pattern):
-        return '正規表達式不可包含反向引用（如 \\1）'
-    if _NESTED_QUANTIFIER_RE.search(pattern):
-        return '正規表達式包含巢狀量詞（如 (x+)+），可能造成災難性回溯'
-    if _ALTERNATION_UNDER_QUANTIFIER_RE.search(pattern):
-        return '正規表達式包含量詞下的交替（如 (x|xy)+），可能造成災難性回溯'
+        parsed = regex_parser.parse(pattern, re.IGNORECASE)
+        _regex_bound(parsed)
+        re.compile(pattern, re.IGNORECASE)
+    except (re.error, ValueError, OverflowError, RecursionError):
+        return '正規表達式無效或超過安全工作量上限；請簡化量詞或改用包含／完全比對'
     return None
 
 

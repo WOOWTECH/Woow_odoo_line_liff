@@ -63,6 +63,7 @@ class ResPartner(models.Model):
             'target': 'current',
         }
 
+    @api.private
     def push_to_line(self, msg_or_flex):
         """快捷方法：推播 LINE 通知給此聯絡人
 

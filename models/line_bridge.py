@@ -46,6 +46,7 @@ class LineBridge(models.AbstractModel):
     # 通用入口
     # ------------------------------------------------------------------
 
+    @api.private
     def notify_partner(self, partner, msg_or_flex):
         """推播通知給指定 partner
 
@@ -78,6 +79,7 @@ class LineBridge(models.AbstractModel):
             _logger.exception('notify_partner 推播失敗: partner %s', partner.id)
             return False
 
+    @api.private
     def notify_group(self, xml_id, msg_or_flex):
         """推播通知給指定群組（用 XML ID 識別的 partner 群組）
 

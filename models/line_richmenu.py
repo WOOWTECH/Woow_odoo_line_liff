@@ -200,6 +200,7 @@ class LineRichMenu(models.Model):
 
     def action_create_on_line(self):
         """建立 Rich Menu + 上傳圖片到 LINE"""
+        self.check_access('write')
         self.ensure_one()
         richmenu_id = self._build_and_upload_to_line()
         self.write({
@@ -272,6 +273,7 @@ class LineRichMenu(models.Model):
         - 任何一步沒有成功（別名、綁定、查不完），就不刪舊選單，留著讓使用者
           繼續有選單可用，並在通知裡說明。
         """
+        self.check_access('write')
         self.ensure_one()
         api = self.env['line.api.service']
 
@@ -360,6 +362,7 @@ class LineRichMenu(models.Model):
 
     def action_set_as_default(self):
         """設為所有用戶的預設選單"""
+        self.check_access('write')
         self.ensure_one()
         if not self.line_richmenu_id:
             raise UserError('請先上傳到 LINE')
@@ -379,6 +382,7 @@ class LineRichMenu(models.Model):
 
     def action_clear_default(self):
         """取消預設；僅在 LINE 成功後同步本地狀態。"""
+        self.check_access('write')
         self.ensure_one()
         api = self.env['line.api.service']
         if not api.richmenu_clear_default():
@@ -388,6 +392,7 @@ class LineRichMenu(models.Model):
 
     def action_link_to_users(self):
         """綁定到選定的 LINE 用戶（打開選擇視窗）"""
+        self.check_access('write')
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
@@ -417,6 +422,7 @@ class LineRichMenu(models.Model):
 
     def action_archive(self):
         """從 LINE 刪除並封存；所有 LINE 步驟成功後才變更本地記錄。"""
+        self.check_access('write')
         self.ensure_one()
         if self.line_richmenu_id:
             api = self.env['line.api.service']
@@ -435,6 +441,7 @@ class LineRichMenu(models.Model):
 
         H-8：管理員原本可以直接刪除記錄，LINE 上的選單完全沒被清掉。
         """
+        self.check_access('unlink')
         for menu in self:
             if menu.line_richmenu_id:
                 menu._delete_on_line_or_raise(menu.line_richmenu_id)
@@ -442,6 +449,7 @@ class LineRichMenu(models.Model):
 
     def action_preview(self):
         """綁定到管理員自己的 LINE 預覽"""
+        self.check_access('write')
         self.ensure_one()
         if not self.line_richmenu_id:
             raise UserError('請先上傳到 LINE')
@@ -614,6 +622,8 @@ class LineRichMenuAlias(models.Model):
 
     def action_create_on_line(self):
         """建立/更新 Alias 到 LINE"""
+        self.check_access('write')
+        self.richmenu_id.check_access('write')
         self.ensure_one()
         if not self.richmenu_id.line_richmenu_id:
             raise UserError('關聯的 Rich Menu 尚未上傳到 LINE')

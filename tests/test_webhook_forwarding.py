@@ -18,7 +18,7 @@ import base64
 import hashlib
 import hmac
 import json
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from odoo.tests import HttpCase, tagged
 
@@ -64,6 +64,28 @@ class TestForwardingSurvivesHandlerFailure(HttpCase):
             'line_channel_id': FAKE_LINE_CHANNEL_ID,
             'line_channel_secret': FAKE_LINE_CHANNEL_SECRET,
         })
+
+        # Every forwarding path can fetch an OAuth token and a new guest's
+        # profile. Keep those provider calls synthetic in both this class and
+        # the skip-AI subclass; individual failure tests may override them.
+        from odoo.addons.woow_line_base.models import line_api_service as svc
+
+        def token_response(url, **kwargs):
+            self.assertIn('oauth/accessToken', url)
+            response = MagicMock(status_code=200)
+            response.json.return_value = {'access_token': 'candidate-forwarding-dummy', 'expires_in': 3600}
+            return response
+
+        def profile_response(url, **kwargs):
+            self.assertIn('/bot/profile/', url)
+            response = MagicMock(status_code=200)
+            response.json.return_value = {'displayName': 'Synthetic LINE guest'}
+            return response
+
+        for method, replacement in (('post', token_response), ('get', profile_response)):
+            patcher = patch.object(svc.http_requests, method, side_effect=replacement)
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def _sign(self, body_bytes):
         return base64.b64encode(

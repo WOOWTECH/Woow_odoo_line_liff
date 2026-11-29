@@ -132,7 +132,7 @@ class LineFlexFactory(models.AbstractModel):
         record_name = (record.display_name if record else '') or message.record_name or ''
         title, subtitle, info_rows, event_type = self._summarize_record(record, record_name, partner)
 
-        tracking_rows, tracking_type = self._tracking_rows(message)
+        tracking_rows, tracking_type = self._tracking_rows(message, partner)
         info_rows = list(info_rows) + tracking_rows
         event_type = tracking_type or event_type
         if not info_rows:
@@ -166,10 +166,21 @@ class LineFlexFactory(models.AbstractModel):
         record = self.env[message.model].sudo().browse(message.res_id)
         return record if record.exists() else None
 
-    def _tracking_rows(self, message):
+    def _tracking_rows(self, message, partner=None):
         """追蹤欄位的變更 → [(欄位, '舊 → 新')]，以及對應的狀態顏色（沒有則 None）"""
         rows, event_type = [], None
-        for tv in message.sudo().tracking_value_ids:
+        tracking = message.sudo().tracking_value_ids
+        # Apply field and model visibility in each recipient's environment,
+        # never in the sudo environment used to construct the card.
+        users = partner.sudo().user_ids.filtered('active') if partner else self.env['res.users']
+        viewers = users or self.env.ref('base.public_user')
+        for viewer in viewers:
+            recipient_env = self.with_user(viewer).sudo(False).env
+            tracking = tracking._filter_has_field_access(recipient_env)
+            record = self._notification_record(message)
+            if record and hasattr(record, '_track_filter_for_display'):
+                tracking = record.with_env(recipient_env)._track_filter_for_display(tracking)
+        for tv in tracking:
             old_val = tv.old_value_char or tv.old_value_text or str(tv.old_value_integer or tv.old_value_float or '')
             new_val = tv.new_value_char or tv.new_value_text or str(tv.new_value_integer or tv.new_value_float or '')
             field_desc = getattr(tv, 'field_info', '') or getattr(tv, 'field_desc', '') or tv.field_id.field_description or ''
