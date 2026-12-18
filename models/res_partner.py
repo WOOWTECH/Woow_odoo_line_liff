@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 # woow_odoo_line_liff/models/res_partner.py
 # Bridge 擴充 res.partner：has_line_bound 計算欄位 + push_to_line 快捷方法
+# + 員工聯絡人 Email 變更通知、重設密碼連結帶上要改的帳號
 import logging
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -41,6 +43,69 @@ class ResPartner(models.Model):
             )
             via_guest = partner.id in guest_partner_ids
             partner.has_line_bound = via_line_user or via_guest
+
+    # ------------------------------------------------------------------
+    # 員工聯絡人（同時掛著後台帳號與 LINE 入口帳號）
+    # ------------------------------------------------------------------
+
+    def write(self, vals):
+        notices = []
+        if 'email' in vals and not self.env.context.get('line_skip_staff_email_notice'):
+            for partner in self:
+                if (partner.email and partner._line_staff_identity_changes({'email': vals['email']})
+                        and partner._line_is_staff_partner()):
+                    notices.append((partner, partner.email))
+        res = super().write(vals)
+        for partner, old_email in notices:
+            partner._line_notify_staff_email_change(old_email)
+        return res
+
+    def _line_notify_staff_email_change(self, old_email):
+        """員工聯絡人的 Email 被改掉：寄安全通知到舊信箱。
+
+        改 res.users 的 Email 時 mail 模組本來就會寄（res.users.write 會帶
+        line_skip_staff_email_notice，這裡不重寄）；直接改聯絡人原本只留 chatter 追蹤，
+        後台帳號的主人不會知道重設密碼的信箱已經換掉。寄不出去不影響存檔。
+        """
+        self.ensure_one()
+        user = self.sudo().with_context(active_test=False).user_ids.filtered(
+            lambda u: not u.share)[:1]
+        if not user:
+            return
+        try:
+            with self.env.cr.savepoint():
+                user._notify_security_setting_update(
+                    _('帳號安全通知：Email 已變更'),
+                    _('您的帳號 Email 已由 %(old)s 改為 %(new)s。若不是您本人操作，請立即聯絡管理員。',
+                      old=old_email, new=self.email or _('（空白）')),
+                    mail_values={'email_to': old_email},
+                    suggest_password_reset=False,
+                )
+        except Exception:
+            _logger.exception('LINE：員工聯絡人 id=%s 的 Email 變更通知沒有寄出（不影響存檔）', self.id)
+
+    def _get_signup_url_for_action(self, url=None, action=None, view_type=None, menu_id=None,
+                                   res_id=None, model=None):
+        """聯絡人掛著多個帳號時，在重設／邀請連結加上要改的那個帳號的登入名。
+
+        原生重設連結只認聯絡人，送出後改的是 partner.user_ids[0]；同一個人的後台帳號和
+        LINE 入口帳號共用聯絡人時，那可能不是申請重設的帳號。res.users._action_reset_password
+        會帶 line_signup_login，這裡把它放進連結，重設頁就會顯示並送回這個登入名，
+        res.users.signup 再依它改對帳號。只有一個帳號的聯絡人連結不變。
+        """
+        res = super()._get_signup_url_for_action(
+            url=url, action=action, view_type=view_type, menu_id=menu_id, res_id=res_id, model=model)
+        login = self.env.context.get('line_signup_login')
+        if not login:
+            return res
+        for partner in self:
+            users = partner.sudo().user_ids
+            if res.get(partner.id) and len(users) > 1 and login in users.mapped('login'):
+                parts = urlsplit(res[partner.id])
+                query = parse_qsl(parts.query, keep_blank_values=True)
+                query = [(key, value) for key, value in query if key != 'login'] + [('login', login)]
+                res[partner.id] = urlunsplit(parts._replace(query=urlencode(query)))
+        return res
 
     def action_open_line_user(self):
         """Smart button：開啟此聯絡人的 LINE 用戶表單"""

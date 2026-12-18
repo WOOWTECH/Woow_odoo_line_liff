@@ -121,11 +121,33 @@ class CustomerPortalLine(CustomerPortal):
                 error_message.append(
                     _('此 Email 已被其他帳號使用，請使用其他 Email 地址。'))
 
+        # 員工聯絡人：名字和 Email 也是後台帳號的，入口帳號不能在這裡改
+        # （模型層 woow_line_base 也會擋；這裡先擋下來，畫面才能好好說明）
+        if self._line_staff_contact():
+            changes = request.env.user.partner_id._line_staff_identity_changes(data)
+            for field_name in changes:
+                error[field_name] = 'error'
+            if changes:
+                error_message.append(_(
+                    '這個聯絡人也是後台帳號，名字和 Email 請登入後台修改；電話、地址可以在這裡改。'))
+
         # 清除 unknown field 錯誤（account 等模組加的 hidden fields）
         if 'common' in error and 'Unknown field' in str(error.get('common', '')):
             del error['common']
             error_message = [m for m in error_message if 'Unknown field' not in m]
         return error, error_message
+
+    # ── 員工聯絡人：入口帳號只能看名字和 Email ────────────────
+
+    def _line_staff_contact(self):
+        """目前登入的是入口帳號，而且它的聯絡人也連著後台帳號。"""
+        user = request.env.user
+        return bool(user.share and user.partner_id and user.partner_id._line_is_staff_partner())
+
+    def _prepare_portal_layout_values(self):
+        values = super()._prepare_portal_layout_values()
+        values['line_staff_contact'] = self._line_staff_contact()
+        return values
 
     # ── Email → Login 自動同步 ───────────────────────────────
 
