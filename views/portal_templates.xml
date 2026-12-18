@@ -31,4 +31,19 @@
         </xpath>
     </template>
 
+    <!-- 員工聯絡人：名字和 Email 也是後台帳號的，入口帳號只能看、要到後台改 -->
+    <template id="portal_my_details_line_staff_contact"
+              inherit_id="portal.portal_my_details_fields"
+              name="LINE: Details - Staff Contact Name/Email Read-only">
+        <xpath expr="//input[@name='name']" position="attributes">
+            <attribute name="t-att-readonly">'readonly' if line_staff_contact else None</attribute>
+        </xpath>
+        <xpath expr="//input[@name='email']" position="attributes">
+            <attribute name="t-att-readonly">'readonly' if line_staff_contact else None</attribute>
+        </xpath>
+        <xpath expr="//input[@name='email']" position="after">
+            <small t-if="line_staff_contact" class="form-text text-muted">這個聯絡人也是後台帳號，名字和 Email 請登入後台修改。</small>
+        </xpath>
+    </template>
+
 </odoo>
