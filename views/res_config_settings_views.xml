@@ -15,19 +15,19 @@
                      groups="woow_line_base.group_line_manager">
 
                     <!-- POS 風格：設定檔選擇器 -->
-                    <block title="LINE 設定檔" name="line_config_selector">
-                        <setting string="LINE 設定檔" help="選擇要檢視/編輯的 LINE 設定檔，或新增一個">
+                    <block title="LINE Configuration" name="line_config_selector">
+                        <setting string="LINE Configuration" help="Select the LINE configuration to view/edit, or add a new one">
                             <div class="content-group">
                                 <div class="row mt16">
                                     <field name="line_liff_config_id" class="col-lg-4"
                                            options="{'no_create': True}"/>
                                     <button type="action"
                                             name="%(woow_odoo_line_liff.action_line_liff_config)d"
-                                            string="+新增設定檔" class="btn-link col-lg-3"/>
+                                            string="+ New Configuration" class="btn-link col-lg-3"/>
                                 </div>
                                 <div class="row mt8">
                                     <span class="col-lg-9 text-muted">
-                                        本版本僅支援單一 LINE 官方帳號，請勿建立第二筆啟用中的設定檔。
+                                        This version supports a single LINE Official Account only. Please do not create a second active configuration.
                                     </span>
                                 </div>
                             </div>
@@ -36,7 +36,7 @@
 
                     <div invisible="not line_liff_config_id">
 
-                        <block title="API 憑證" name="line_api_credentials">
+                        <block title="API Credentials" name="line_api_credentials">
                             <setting string="Messaging API">
                                 <div class="content-group">
                                     <div class="row mt16">
@@ -75,22 +75,22 @@
                             </setting>
                         </block>
 
-                        <block title="LIFF 設定" name="line_liff_settings">
+                        <block title="LIFF Settings" name="line_liff_settings">
                             <setting string="LIFF App IDs">
                                 <div class="content-group">
                                     <div class="row mt16">
-                                        <label for="cfg_liff_id_member" string="會員中心"
+                                        <label for="cfg_liff_id_member" string="Member Center"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_liff_id_member" class="col-lg-6"/>
                                     </div>
                                     <div class="row mt16">
-                                        <label for="cfg_liff_id_news" string="最新消息"
+                                        <label for="cfg_liff_id_news" string="Latest News"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_liff_id_news" class="col-lg-6"/>
                                     </div>
                                 </div>
                             </setting>
-                            <setting string="端點 URL" help="貼到 LINE Developer Console">
+                            <setting string="Endpoint URL" help="Paste into the LINE Developer Console">
                                 <div class="content-group">
                                     <div class="row mt16">
                                         <label for="cfg_webhook_url" string="Webhook"
@@ -102,26 +102,26 @@
                             </setting>
                         </block>
 
-                        <block title="店家資訊" name="line_shop_settings">
-                            <setting string="基本資訊">
+                        <block title="Store Information" name="line_shop_settings">
+                            <setting string="Basic Information">
                                 <div class="content-group">
                                     <div class="row mt16">
-                                        <label for="cfg_shop_name" string="店家名稱"
+                                        <label for="cfg_shop_name" string="Store Name"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_shop_name" class="col-lg-6"/>
                                     </div>
                                     <div class="row mt16">
-                                        <label for="cfg_shop_phone" string="電話"
+                                        <label for="cfg_shop_phone" string="Phone"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_shop_phone" class="col-lg-6"/>
                                     </div>
                                     <div class="row mt16">
-                                        <label for="cfg_shop_address" string="地址"
+                                        <label for="cfg_shop_address" string="Address"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_shop_address" class="col-lg-6"/>
                                     </div>
                                     <div class="row mt16">
-                                        <label for="cfg_shop_opening_hours" string="營業時間"
+                                        <label for="cfg_shop_opening_hours" string="Opening Hours"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_shop_opening_hours" class="col-lg-6"/>
                                     </div>
@@ -129,19 +129,19 @@
                             </setting>
                         </block>
 
-                        <block title="行為設定" name="line_behavior_settings">
-                            <setting string="自動推播">
+                        <block title="Behavior" name="line_behavior_settings">
+                            <setting string="Automatic Push">
                                 <div class="content-group">
                                     <div class="row mt16">
                                         <field name="cfg_auto_line_notify" class="col-lg-3"/>
-                                        <span class="col-lg-6 text-muted">追蹤欄位變更時自動推播 LINE 通知</span>
+                                        <span class="col-lg-6 text-muted">Automatically push a LINE notification when a tracked field changes</span>
                                     </div>
                                 </div>
                             </setting>
-                            <setting string="管理員">
+                            <setting string="Administrator">
                                 <div class="content-group">
                                     <div class="row mt16">
-                                        <label for="cfg_admin_line_user_id" string="管理員 LINE UID"
+                                        <label for="cfg_admin_line_user_id" string="Administrator LINE UID"
                                                class="col-lg-3 o_light_label"/>
                                         <field name="cfg_admin_line_user_id" class="col-lg-6"/>
                                     </div>

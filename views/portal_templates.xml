@@ -9,7 +9,7 @@
               name="LINE: Security - Skip Old Password">
         <xpath expr="//input[@name='old']" position="attributes">
             <attribute name="required"/>
-            <attribute name="placeholder">LINE 用戶可留空</attribute>
+            <attribute name="placeholder">LINE users can leave this empty</attribute>
         </xpath>
     </template>
 
@@ -42,7 +42,7 @@
             <attribute name="t-att-readonly">'readonly' if line_staff_contact else None</attribute>
         </xpath>
         <xpath expr="//input[@name='email']" position="after">
-            <small t-if="line_staff_contact" class="form-text text-muted">這個聯絡人也是後台帳號，名字和 Email 請登入後台修改。</small>
+            <small t-if="line_staff_contact" class="form-text text-muted">This contact is also a back-office account. Please log in to the back office to change the name and email.</small>
         </xpath>
     </template>
 

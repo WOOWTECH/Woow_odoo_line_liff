@@ -32,3 +32,4 @@ from . import test_downstream_extension_hooks
 from . import test_candidate_security
 from . import test_review_followup
 from . import test_staff_contact_account
+from . import test_message_language

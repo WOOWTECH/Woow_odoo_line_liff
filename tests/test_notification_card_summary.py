@@ -18,6 +18,8 @@ from unittest.mock import MagicMock, patch
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
+from .common import use_zh_tw
+
 MOCK_POST = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.post'
 CUSTOMER_UID = 'U' + 'c' * 32
 EMAIL_PROSE = ('Hello', 'invited you', 'Your quotation', 'ready for review',
@@ -30,11 +32,13 @@ class TestNotificationCardSummary(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        use_zh_tw(cls.env)
         ICP = cls.env['ir.config_parameter'].sudo()
         ICP.set_param('woow_line_base.auto_line_notify', 'True')
         ICP.set_param('woow_line_base.messaging_access_token', 'test_token')
         cls.customer = cls.env['res.partner'].create({
-            'name': '王小明', 'email': 'customer@example.com', 'tz': 'Asia/Taipei'})
+            'name': '王小明', 'email': 'customer@example.com', 'tz': 'Asia/Taipei',
+            'lang': 'zh_TW'})
         cls.env['line.user'].create({
             'line_user_id': CUSTOMER_UID, 'display_name': '王小明',
             'partner_id': cls.customer.id, 'is_follower': True,

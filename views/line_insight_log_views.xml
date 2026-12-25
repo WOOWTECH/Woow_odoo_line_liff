@@ -4,7 +4,7 @@
         <field name="name">line.insight.log.tree</field>
         <field name="model">line.insight.log</field>
         <field name="arch" type="xml">
-            <list string="LINE 統計紀錄" default_order="date desc">
+            <list string="LINE Statistics" default_order="date desc">
                 <field name="date"/>
                 <field name="config_id"/>
                 <field name="fetch_state" widget="badge"
@@ -13,7 +13,7 @@
                        decoration-danger="fetch_state == 'error'"/>
                 <field name="delivery_fetch_state" widget="badge" optional="show"/>
                 <field name="followers_fetch_state" widget="badge" optional="show"/>
-                <field name="delivery_total" string="總送達"
+                <field name="delivery_total" string="Total Delivered"
                        invisible="delivery_fetch_state != 'ready'"/>
                 <field name="delivery_broadcast" optional="show"
                        invisible="delivery_fetch_state != 'ready'"/>
@@ -25,7 +25,7 @@
                        invisible="delivery_fetch_state != 'ready'"/>
                 <field name="delivery_reply" optional="hide"
                        invisible="delivery_fetch_state != 'ready'"/>
-                <field name="followers" string="好友數"
+                <field name="followers" string="Friend Count"
                        invisible="followers_fetch_state != 'ready'"/>
                 <field name="targeted_reaches" optional="show"
                        invisible="followers_fetch_state != 'ready'"/>
@@ -39,23 +39,23 @@
         <field name="name">line.insight.log.form</field>
         <field name="model">line.insight.log</field>
         <field name="arch" type="xml">
-            <form string="LINE 統計紀錄" create="false">
+            <form string="LINE Statistics" create="false">
                 <sheet>
                     <div class="alert alert-warning" role="alert"
                          invisible="fetch_state == 'ready'">
-                        此筆 Insight 資料尚未驗證完成；未顯示的數值不可視為有效的 0。
+                        This Insight record has not been fully verified yet; values that are not shown must not be read as a valid 0.
                     </div>
                     <group>
-                        <group string="基本">
+                        <group string="General">
                             <field name="date"/>
                             <field name="config_id"/>
                         </group>
-                        <group string="好友">
+                        <group string="Friends">
                             <field name="followers" invisible="followers_fetch_state != 'ready'"/>
                             <field name="targeted_reaches" invisible="followers_fetch_state != 'ready'"/>
                             <field name="blocks" invisible="followers_fetch_state != 'ready'"/>
                         </group>
-                        <group string="抓取狀態">
+                        <group string="Fetch Status">
                             <field name="fetch_state" widget="badge"
                                    decoration-success="fetch_state == 'ready'"
                                    decoration-warning="fetch_state in ('unknown', 'partial', 'unready', 'out_of_service')"
@@ -68,7 +68,7 @@
                         </group>
                     </group>
                     <group>
-                        <group string="送達統計">
+                        <group string="Delivery Statistics">
                             <field name="delivery_total" invisible="delivery_fetch_state != 'ready'"/>
                             <field name="delivery_broadcast" invisible="delivery_fetch_state != 'ready'"/>
                             <field name="delivery_push" invisible="delivery_fetch_state != 'ready'"/>
@@ -76,7 +76,7 @@
                             <field name="delivery_narrowcast" invisible="delivery_fetch_state != 'ready'"/>
                             <field name="delivery_reply" invisible="delivery_fetch_state != 'ready'"/>
                         </group>
-                        <group string="互動統計">
+                        <group string="Interaction Statistics">
                             <field name="impressions"/>
                             <field name="clicks"/>
                             <field name="click_rate"/>
@@ -91,26 +91,26 @@
         <field name="name">line.insight.log.search</field>
         <field name="model">line.insight.log</field>
         <field name="arch" type="xml">
-            <search string="統計紀錄">
+            <search string="Statistics">
                 <field name="date"/>
                 <field name="config_id"/>
                 <field name="fetch_state"/>
-                <filter name="fetch_ready" string="抓取成功" domain="[('fetch_state', '=', 'ready')]"/>
-                <filter name="fetch_attention" string="需要注意" domain="[('fetch_state', '!=', 'ready')]"/>
-                <filter name="last_7_days" string="近 7 天"
+                <filter name="fetch_ready" string="Fetched Successfully" domain="[('fetch_state', '=', 'ready')]"/>
+                <filter name="fetch_attention" string="Needs Attention" domain="[('fetch_state', '!=', 'ready')]"/>
+                <filter name="last_7_days" string="Last 7 Days"
                         domain="[('date', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]"/>
-                <filter name="last_30_days" string="近 30 天"
+                <filter name="last_30_days" string="Last 30 Days"
                         domain="[('date', '>=', (context_today() - datetime.timedelta(days=30)).strftime('%%Y-%%m-%%d'))]"/>
-                <group string="分組">
-                    <filter string="日期" name="group_date" context="{'group_by': 'date:month'}"/>
-                    <filter string="設定檔" name="group_config" context="{'group_by': 'config_id'}"/>
+                <group string="Group By">
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:month'}"/>
+                    <filter string="Configuration" name="group_config" context="{'group_by': 'config_id'}"/>
                 </group>
             </search>
         </field>
     </record>
 
     <record id="action_line_insight_log" model="ir.actions.act_window">
-        <field name="name">統計紀錄</field>
+        <field name="name">Statistics</field>
         <field name="res_model">line.insight.log</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_last_30_days': 1}</field>

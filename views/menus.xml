@@ -12,7 +12,7 @@
 
     <!-- LINE 設定檔（POS 風格多實體） -->
     <menuitem id="menu_line_liff_config"
-              name="LINE 設定檔"
+              name="LINE Configuration"
               parent="menu_line_bridge_root"
               action="action_line_liff_config"
               sequence="5"
@@ -20,21 +20,21 @@
 
     <!-- LINE 用戶管理（action 在 woow_line_base） -->
     <menuitem id="menu_line_users"
-              name="LINE 用戶"
+              name="LINE User"
               parent="menu_line_bridge_root"
               action="woow_line_base.action_line_user"
               sequence="10"/>
 
     <!-- 最新消息 -->
     <menuitem id="menu_line_news"
-              name="最新消息"
+              name="Latest News"
               parent="menu_line_bridge_root"
               action="action_line_news"
               sequence="15"/>
 
     <!-- 關鍵字自動回覆 -->
     <menuitem id="menu_line_auto_reply"
-              name="關鍵字自動回覆"
+              name="Keyword Auto Replies"
               parent="menu_line_bridge_root"
               action="action_line_auto_reply"
               sequence="16"
@@ -50,31 +50,31 @@
 
     <!-- 記錄 -->
     <menuitem id="menu_line_logs"
-              name="記錄"
+              name="Logs"
               parent="menu_line_bridge_root"
               sequence="20"/>
 
     <menuitem id="menu_line_event_log"
-              name="事件記錄"
+              name="Event Logs"
               parent="menu_line_logs"
               action="action_line_event_log"
               sequence="10"/>
 
     <menuitem id="menu_line_push_log"
-              name="推播記錄"
+              name="Push Logs"
               parent="menu_line_logs"
               action="action_line_push_log"
               sequence="20"/>
 
     <menuitem id="menu_line_insight_log"
-              name="統計紀錄"
+              name="Statistics"
               parent="menu_line_logs"
               action="action_line_insight_log"
               sequence="30"/>
 
     <!-- 分眾管理 -->
     <menuitem id="menu_line_audience_tag"
-              name="分眾標籤"
+              name="Audience Tags"
               parent="menu_line_bridge_root"
               action="action_line_audience_tag"
               sequence="12"
@@ -82,7 +82,7 @@
 
     <!-- 設定 -->
     <menuitem id="menu_line_config"
-              name="設定"
+              name="Settings"
               parent="menu_line_bridge_root"
               action="base.res_config_setting_act_window"
               sequence="99"

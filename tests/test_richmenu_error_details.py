@@ -16,6 +16,8 @@ from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
+from .common import use_zh_tw
+
 MOCK_POST = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.post'
 MOCK_DELETE = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.delete'
 TINY_PNG = ('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8Dw'
@@ -41,6 +43,7 @@ class TestRichMenuErrorsNameTheButton(TransactionCase):
 
     def setUp(self):
         super().setUp()
+        use_zh_tw(self.env)
         self.env['ir.config_parameter'].sudo().set_param(
             'woow_line_base.messaging_access_token', 'test_token')
         self.menu = self.env['line.richmenu'].create({
@@ -57,8 +60,19 @@ class TestRichMenuErrorsNameTheButton(TransactionCase):
     def test_a_rejected_menu_names_each_button_line_complained_about(self):
         with patch(MOCK_POST, return_value=_line_response(400, LINE_REJECTION)):
             with self.assertRaises(UserError) as caught:
-                self.menu.action_create_on_line()
+                self.menu.with_context(lang='zh_TW').action_create_on_line()
+            with self.assertRaises(UserError) as caught_en:
+                self.menu.with_context(lang='en_US').action_create_on_line()
         message = str(caught.exception)
+        self.assertEqual(
+            message,
+            'LINE 拒絕建立圖文選單：第 3 格「安裝案例」寬（bounds.width）：Must be greater than or equal to 1；'
+            '第 6 格「聯絡我們」網址（action.uri）：invalid uri scheme、invalid uri（HTTP 400）')
+        self.assertEqual(
+            str(caught_en.exception),
+            'LINE refused to create the rich menu: Area 3 "安裝案例" Width (bounds.width): '
+            'Must be greater than or equal to 1; Area 6 "聯絡我們" URL (action.uri): '
+            'invalid uri scheme, invalid uri (HTTP 400)')
         self.assertIn('第 6 格「聯絡我們」', message)
         self.assertIn('invalid uri', message)
         self.assertIn('第 3 格「安裝案例」', message)

@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- woow_odoo_line_liff/data/line_auto_reply_data.xml -->
 <!-- 關鍵字自動回覆種子資料 -->
+<!-- 關鍵字與回覆是給客人的內容，不是介面：建立當下以站點語言產生（line.auto.reply._seed_text），
+     已存在的規則屬於店家，升級時不會改寫（noupdate）。 -->
 <odoo>
     <data noupdate="1">
 
         <record id="auto_reply_booking" model="line.auto.reply">
-            <field name="name">預約</field>
-            <field name="keyword">預約</field>
+            <field name="name" model="line.auto.reply" eval="obj()._seed_text('booking')"/>
+            <field name="keyword" model="line.auto.reply" eval="obj()._seed_text('booking')"/>
             <field name="match_type">contains</field>
-            <field name="response_text">請點擊下方選單的「立即預約」，或直接前往我們的預約頁面</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('booking_reply')"/>
             <field name="sequence">10</field>
         </record>
 
         <record id="auto_reply_phone" model="line.auto.reply">
-            <field name="name">電話</field>
-            <field name="keyword">電話</field>
+            <field name="name" model="line.auto.reply" eval="obj()._seed_text('phone')"/>
+            <field name="keyword" model="line.auto.reply" eval="obj()._seed_text('phone')"/>
             <field name="match_type">contains</field>
-            <field name="response_text">{shop_name} 電話：{shop_phone}</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('phone_reply')"/>
             <field name="sequence">10</field>
         </record>
 
         <record id="auto_reply_address" model="line.auto.reply">
-            <field name="name">地址</field>
-            <field name="keyword">地址</field>
+            <field name="name" model="line.auto.reply" eval="obj()._seed_text('address')"/>
+            <field name="keyword" model="line.auto.reply" eval="obj()._seed_text('address')"/>
             <field name="match_type">contains</field>
-            <field name="response_text">{shop_name} 地址：{shop_address}</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('address_reply')"/>
             <field name="sequence">10</field>
         </record>
 
         <record id="auto_reply_hours" model="line.auto.reply">
-            <field name="name">營業時間</field>
-            <field name="keyword">營業時間</field>
+            <field name="name" model="line.auto.reply" eval="obj()._seed_text('hours')"/>
+            <field name="keyword" model="line.auto.reply" eval="obj()._seed_text('hours')"/>
             <field name="match_type">contains</field>
-            <field name="response_text">{shop_name} 營業時間：{shop_hours}</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('hours_reply')"/>
             <field name="sequence">10</field>
         </record>
 
         <record id="auto_reply_hello_1" model="line.auto.reply">
-            <field name="name">你好</field>
-            <field name="keyword">你好</field>
+            <field name="name" model="line.auto.reply" eval="obj()._seed_text('hello_1')"/>
+            <field name="keyword" model="line.auto.reply" eval="obj()._seed_text('hello_1')"/>
             <field name="match_type">contains</field>
-            <field name="response_text">您好！歡迎來到{shop_name}
-有任何問題歡迎隨時詢問！</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('welcome_reply')"/>
             <field name="sequence">50</field>
         </record>
 
         <record id="auto_reply_hello_2" model="line.auto.reply">
-            <field name="name">哈囉</field>
-            <field name="keyword">哈囉</field>
+            <field name="name" model="line.auto.reply" eval="obj()._seed_text('hello_2')"/>
+            <field name="keyword" model="line.auto.reply" eval="obj()._seed_text('hello_2')"/>
             <field name="match_type">contains</field>
-            <field name="response_text">您好！歡迎來到{shop_name}
-有任何問題歡迎隨時詢問！</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('welcome_reply')"/>
             <field name="sequence">50</field>
         </record>
 
@@ -58,8 +58,7 @@
             <field name="name">hi</field>
             <field name="keyword">hi</field>
             <field name="match_type">exact</field>
-            <field name="response_text">您好！歡迎來到{shop_name}
-有任何問題歡迎隨時詢問！</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('welcome_reply')"/>
             <field name="sequence">50</field>
         </record>
 
@@ -67,8 +66,7 @@
             <field name="name">hello</field>
             <field name="keyword">hello</field>
             <field name="match_type">exact</field>
-            <field name="response_text">您好！歡迎來到{shop_name}
-有任何問題歡迎隨時詢問！</field>
+            <field name="response_text" model="line.auto.reply" eval="obj()._seed_text('welcome_reply')"/>
             <field name="sequence">50</field>
         </record>
 

@@ -27,18 +27,20 @@ STATUS_ERROR = '#EF4444'
 STATUS_WARNING = '#F59E0B'
 STATUS_INFO = '#3B82F6'
 
-# 星期中文對照
-WEEKDAY_ZH = ['一', '二', '三', '四', '五', '六', '日']
-
 
 class LineFlexTemplate(models.AbstractModel):
     """LINE Flex Message 模板工廠
 
     所有 Flex Message 版型集中在這裡，
     其他模組透過 self.env['line.flex.template'].build_xxx() 取得。
+
+    Language: every build_xxx() picks the language itself through
+    line.bridge._with_message_lang (the booking's contact, otherwise the
+    language chosen by the caller, otherwise the site language), so callers
+    without a user (webhook, cron) do not have to care.
     """
     _name = 'line.flex.template'
-    _description = 'LINE Flex Message 模板工廠'
+    _description = 'LINE Flex Message Template Factory'
 
     # ------------------------------------------------------------------
     # 輔助方法
@@ -89,17 +91,29 @@ class LineFlexTemplate(models.AbstractModel):
             return f'https://liff.line.me/{liff_id}'
         return self._get_base_url() + f'/liff/{page}'
 
+    def _in_message_lang(self, booking=None):
+        """self in the language of the booking's contact, see line.bridge._with_message_lang"""
+        recipient = getattr(booking, 'partner_id', None) if booking is not None else None
+        return self.env['line.bridge']._with_message_lang(self, recipient)
+
+    def _weekday_label(self, weekday):
+        """Short weekday name, Monday = 0"""
+        return [
+            self.env._('Mon'), self.env._('Tue'), self.env._('Wed'), self.env._('Thu'),
+            self.env._('Fri'), self.env._('Sat'), self.env._('Sun'),
+        ][weekday]
+
     def _format_booking_dt(self, booking):
         """格式化預約時間為台灣時區顯示
 
         :return: (date_str, time_str) 例如 ('2026/06/05 (四)', '14:30')
         """
         if not booking.start_datetime:
-            return '(未指定)', ''
+            return self.env._('(not specified)'), ''
         tz = pytz.timezone('Asia/Taipei')
         local_dt = pytz.utc.localize(booking.start_datetime).astimezone(tz)
-        weekday = WEEKDAY_ZH[local_dt.weekday()]
-        date_str = local_dt.strftime(f'%Y/%m/%d ({weekday})')
+        weekday = self._weekday_label(local_dt.weekday())
+        date_str = f'{local_dt:%Y/%m/%d} ({weekday})'
         time_str = local_dt.strftime('%H:%M')
         return date_str, time_str
 
@@ -171,14 +185,17 @@ class LineFlexTemplate(models.AbstractModel):
         :param display_name: LINE 用戶顯示名稱
         :return: Flex Message contents dict
         """
+        self = self._in_message_lang()
         shop_name = self._get_shop_name()
         book_url = self._liff_redirect_url('book')
-        greeting = f'{display_name} 您好！' if display_name else '您好！'
+        greeting = (self.env._('Hello %(name)s!', name=display_name) if display_name
+                    else self.env._('Hello!'))
 
         return {
             'type': 'bubble',
             'size': 'mega',
-            'header': self._booking_header(f'歡迎來到{shop_name}', STATUS_INFO),
+            'header': self._booking_header(
+                self.env._('Welcome to %(shop)s', shop=shop_name), STATUS_INFO),
             'body': {
                 'type': 'box',
                 'layout': 'vertical',
@@ -195,7 +212,8 @@ class LineFlexTemplate(models.AbstractModel):
                     },
                     {
                         'type': 'text',
-                        'text': '感謝您加入我們的 LINE 好友！\n點擊下方按鈕開始使用服務。',
+                        'text': self.env._('Thank you for adding us as a friend on LINE!\n'
+                                           'Tap a button below to get started.'),
                         'color': CLR_LABEL,
                         'size': 'sm',
                         'wrap': True,
@@ -214,7 +232,7 @@ class LineFlexTemplate(models.AbstractModel):
                                 'type': 'button',
                                 'action': {
                                     'type': 'uri',
-                                    'label': '立即預約',
+                                    'label': self.env._('Book Now'),
                                     'uri': book_url,
                                 },
                                 'style': 'primary',
@@ -225,7 +243,7 @@ class LineFlexTemplate(models.AbstractModel):
                                 'type': 'button',
                                 'action': {
                                     'type': 'uri',
-                                    'label': '我的帳戶',
+                                    'label': self.env._('My Account'),
                                     'uri': self._liff_redirect_url('home'),
                                 },
                                 'style': 'secondary',
@@ -243,12 +261,13 @@ class LineFlexTemplate(models.AbstractModel):
 
     def build_booking_confirmed(self, booking):
         """建構預約確認 Flex Message（通用基本版）"""
+        self = self._in_message_lang(booking)
         return self._build_generic_booking_card(
-            title='預約確認',
+            title=self.env._('Booking Confirmed'),
             status_color=STATUS_SUCCESS,
             booking=booking,
-            old_state='草稿',
-            new_state='已確認',
+            old_state=self.env._('Draft'),
+            new_state=self.env._('Confirmed'),
         )
 
     def _build_generic_booking_card(self, title, status_color, booking,
@@ -258,6 +277,7 @@ class LineFlexTemplate(models.AbstractModel):
 
         顯示：表單類型、編號、階段變更、時間 + 查看按鈕
         """
+        self = self._in_message_lang(booking)
         # 時間戳
         timestamp = ''
         if isinstance(booking.write_date, datetime.datetime):
@@ -269,9 +289,9 @@ class LineFlexTemplate(models.AbstractModel):
             timestamp = local_dt.strftime('%Y/%m/%d %H:%M')
 
         # 表單類型
-        model_name = '預約'
+        model_name = self.env._('Booking')
         if booking.appointment_type_id:
-            model_name = booking.appointment_type_id.name or '預約'
+            model_name = booking.appointment_type_id.name or model_name
 
         body_contents = [
             {
@@ -281,21 +301,22 @@ class LineFlexTemplate(models.AbstractModel):
                 'size': 'sm',
             },
             {'type': 'separator', 'margin': 'md', 'color': CLR_BORDER},
-            self._info_row('表單', model_name),
+            self._info_row(self.env._('Form'), model_name),
         ]
         if old_state and new_state:
-            body_contents.append(self._info_row('階段', f'{old_state} → {new_state}'))
+            body_contents.append(self._info_row(self.env._('Stage'), f'{old_state} → {new_state}'))
         elif new_state:
-            body_contents.append(self._info_row('狀態', new_state))
+            body_contents.append(self._info_row(self.env._('Status'), new_state))
         if timestamp:
-            body_contents.append(self._info_row('時間', timestamp))
+            body_contents.append(self._info_row(self.env._('Time'), timestamp))
         for label, value in (extra_rows or []):
             body_contents.append(self._info_row(label, value))
 
         # Default button: 查看詳情 → portal home
         if not buttons:
             buttons = [
-                {'type': 'uri', 'label': '查看詳情', 'uri': self._liff_redirect_url('home')},
+                {'type': 'uri', 'label': self.env._('View Details'),
+                 'uri': self._liff_redirect_url('home')},
             ]
 
         footer_buttons = []
@@ -349,15 +370,16 @@ class LineFlexTemplate(models.AbstractModel):
         :param reason: 取消原因（可選）
         :return: Flex Message contents dict
         """
+        self = self._in_message_lang(booking)
         extra = []
         if reason:
-            extra.append(('原因', reason))
+            extra.append((self.env._('Reason'), reason))
         return self._build_generic_booking_card(
-            title='預約已取消',
+            title=self.env._('Booking Cancelled'),
             status_color=STATUS_ERROR,
             booking=booking,
-            old_state='已確認',
-            new_state='已取消',
+            old_state=self.env._('Confirmed'),
+            new_state=self.env._('Cancelled'),
             extra_rows=extra,
         )
 
@@ -372,10 +394,12 @@ class LineFlexTemplate(models.AbstractModel):
         :param hours_before: 提前幾小時提醒
         :return: Flex Message contents dict
         """
+        self = self._in_message_lang(booking)
         shop_name = self._get_shop_name()
         date_str, time_str = self._format_booking_dt(booking)
         service_name = booking.appointment_type_id.name or ''
-        reminder_text = f'您的預約將在 {hours_before} 小時後開始'
+        reminder_text = self.env._(
+            'Your booking starts in %(hours)s hours', hours=hours_before)
 
         body_contents = [
             {
@@ -387,10 +411,10 @@ class LineFlexTemplate(models.AbstractModel):
                 'wrap': True,
             },
             {'type': 'separator', 'margin': 'md'},
-            self._info_row('預約編號', booking.name or ''),
-            self._info_row('服務', service_name),
-            self._info_row('時間', f'{date_str} {time_str}'),
-            self._info_row('地點', shop_name),
+            self._info_row(self.env._('Booking No.'), booking.name or ''),
+            self._info_row(self.env._('Service'), service_name),
+            self._info_row(self.env._('Time'), f'{date_str} {time_str}'),
+            self._info_row(self.env._('Place'), shop_name),
         ]
 
         footer_buttons = []
@@ -403,7 +427,7 @@ class LineFlexTemplate(models.AbstractModel):
                 'type': 'button',
                 'action': {
                     'type': 'uri',
-                    'label': 'Google 地圖導航',
+                    'label': self.env._('Google Maps Navigation'),
                     'uri': f'https://www.google.com/maps/dir/?api=1&destination={shop_lat},{shop_lng}',
                 },
                 'style': 'primary',
@@ -413,7 +437,7 @@ class LineFlexTemplate(models.AbstractModel):
             'type': 'button',
             'action': {
                 'type': 'postback',
-                'label': '取消預約',
+                'label': self.env._('Cancel Booking'),
                 'data': f'action=cancel_booking&booking_id={booking.id}',
             },
             'style': 'secondary',
@@ -422,7 +446,7 @@ class LineFlexTemplate(models.AbstractModel):
         result = {
             'type': 'bubble',
             'size': 'mega',
-            'header': self._booking_header('預約提醒', STATUS_INFO),
+            'header': self._booking_header(self.env._('Booking Reminder'), STATUS_INFO),
             'body': {
                 'type': 'box',
                 'layout': 'vertical',
@@ -452,22 +476,23 @@ class LineFlexTemplate(models.AbstractModel):
         :param payment_url: 付款連結
         :return: Flex Message contents dict
         """
+        self = self._in_message_lang(booking)
         date_str, time_str = self._format_booking_dt(booking)
         service_name = booking.appointment_type_id.name or ''
 
         body_contents = [
             {
                 'type': 'text',
-                'text': '您的預約需要完成付款',
+                'text': self.env._('Your booking requires payment'),
                 'color': CLR_DARK,
                 'size': 'md',
                 'weight': 'bold',
                 'wrap': True,
             },
             {'type': 'separator', 'margin': 'md'},
-            self._info_row('預約編號', booking.name or ''),
-            self._info_row('服務', service_name),
-            self._info_row('時間', f'{date_str} {time_str}'),
+            self._info_row(self.env._('Booking No.'), booking.name or ''),
+            self._info_row(self.env._('Service'), service_name),
+            self._info_row(self.env._('Time'), f'{date_str} {time_str}'),
         ]
 
         footer_buttons = []
@@ -476,7 +501,7 @@ class LineFlexTemplate(models.AbstractModel):
                 'type': 'button',
                 'action': {
                     'type': 'uri',
-                    'label': '立即付款',
+                    'label': self.env._('Pay Now'),
                     'uri': payment_url,
                 },
                 'style': 'primary',
@@ -486,7 +511,7 @@ class LineFlexTemplate(models.AbstractModel):
             'type': 'button',
             'action': {
                 'type': 'postback',
-                'label': '取消預約',
+                'label': self.env._('Cancel Booking'),
                 'data': f'action=cancel_booking&booking_id={booking.id}',
             },
             'style': 'secondary',
@@ -495,7 +520,7 @@ class LineFlexTemplate(models.AbstractModel):
         return {
             'type': 'bubble',
             'size': 'mega',
-            'header': self._booking_header('待付款通知', STATUS_WARNING),
+            'header': self._booking_header(self.env._('Payment Required'), STATUS_WARNING),
             'body': {
                 'type': 'box',
                 'layout': 'vertical',
@@ -523,6 +548,7 @@ class LineFlexTemplate(models.AbstractModel):
         :param news: line.news record
         :return: Flex Message contents dict
         """
+        self = self._in_message_lang()
         base_url = self._get_base_url()
         shop_name = self._get_shop_name()
 
@@ -557,7 +583,7 @@ class LineFlexTemplate(models.AbstractModel):
         result = {
             'type': 'bubble',
             'size': 'mega',
-            'header': self._booking_header('最新消息', STATUS_INFO),
+            'header': self._booking_header(self.env._('Latest News'), STATUS_INFO),
             'body': {
                 'type': 'box',
                 'layout': 'vertical',
@@ -576,7 +602,7 @@ class LineFlexTemplate(models.AbstractModel):
                         'type': 'button',
                         'action': {
                             'type': 'uri',
-                            'label': '閱讀全文',
+                            'label': self.env._('Read More'),
                             'uri': news.card_url or f'{base_url}/liff/news?article_id={news.id}',
                         },
                         'style': 'primary',

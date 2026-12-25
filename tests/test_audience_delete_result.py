@@ -21,6 +21,8 @@ from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
+from .common import use_zh_tw
+
 MOCK_DELETE = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.delete'
 MOCK_POST = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.post'
 
@@ -63,7 +65,8 @@ class TestAudienceDeleteFollowsLine(TransactionCase):
         self.assertEqual(result['params']['type'], 'success')
 
     def test_audience_already_gone_on_line_counts_as_deleted(self):
-        tag = self._tag('12345')
+        use_zh_tw(self.env)
+        tag = self._tag('12345').with_context(lang='zh_TW')
         with patch(MOCK_DELETE, return_value=_line_response(*LINE_NOT_FOUND)):
             result = tag.action_delete_from_line()
         self.assertFalse(tag.line_audience_group_id,

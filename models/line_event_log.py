@@ -16,21 +16,21 @@ class LineEventLog(models.Model):
     方便追蹤與除錯。
     """
     _name = 'line.event.log'
-    _description = 'LINE 事件記錄'
+    _description = 'LINE Event Log'
     _order = 'create_date desc'
 
     # ------------------------------------------------------------------
     # 關聯欄位
     # ------------------------------------------------------------------
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         ondelete='set null', index=True)
     line_user_id = fields.Many2one(
         'line.user',
-        string='LINE 用戶',
+        string='LINE User',
         ondelete='set null',
         index=True,
-        help='觸發此事件的 LINE 用戶',
+        help='LINE user who triggered this event',
     )
 
     # ------------------------------------------------------------------
@@ -38,69 +38,69 @@ class LineEventLog(models.Model):
     # ------------------------------------------------------------------
     event_type = fields.Selection(
         selection=[
-            ('follow', '追蹤'),
-            ('unfollow', '取消追蹤'),
-            ('message', '訊息'),
+            ('follow', 'Follow'),
+            ('unfollow', 'Unfollow'),
+            ('message', 'Message'),
             ('postback', 'Postback'),
-            ('join', '加入群組'),
-            ('leave', '離開群組'),
-            ('memberJoined', '成員加入'),
-            ('memberLeft', '成員離開'),
+            ('join', 'Join Group'),
+            ('leave', 'Leave Group'),
+            ('memberJoined', 'Member Joined'),
+            ('memberLeft', 'Member Left'),
             ('beacon', 'Beacon'),
-            ('accountLink', '帳號連結'),
-            ('things', 'IoT 裝置'),
-            ('unsend', '收回訊息'),
-            ('videoPlayComplete', '影片播放完成'),
-            ('other', '其他'),
+            ('accountLink', 'Account Link'),
+            ('things', 'IoT Device'),
+            ('unsend', 'Unsend Message'),
+            ('videoPlayComplete', 'Video Play Complete'),
+            ('other', 'Other'),
         ],
-        string='事件類型',
+        string='Event Type',
         index=True,
-        help='LINE Webhook 事件類型',
+        help='LINE webhook event type',
     )
     message_type = fields.Selection(
         selection=[
-            ('text', '文字'),
-            ('image', '圖片'),
-            ('video', '影片'),
-            ('audio', '音訊'),
-            ('location', '位置'),
-            ('sticker', '貼圖'),
-            ('file', '檔案'),
-            ('other', '其他'),
+            ('text', 'Text'),
+            ('image', 'Image'),
+            ('video', 'Video'),
+            ('audio', 'Audio'),
+            ('location', 'Location'),
+            ('sticker', 'Sticker'),
+            ('file', 'File'),
+            ('other', 'Other'),
         ],
-        string='訊息類型',
-        help='當事件類型為 message 時的訊息子類型',
+        string='Message Type',
+        help='Message subtype when the event type is message',
     )
 
     # ------------------------------------------------------------------
     # 內容欄位
     # ------------------------------------------------------------------
     raw_payload = fields.Text(
-        string='原始 Payload',
-        help='完整的 LINE Webhook 事件 JSON',
+        string='Raw Payload',
+        help='Full JSON of the LINE webhook event',
     )
     text_content = fields.Char(
-        string='文字內容',
-        help='當訊息類型為 text 時的文字內容',
+        string='Text Content',
+        help='Text content when the message type is text',
     )
 
     # ------------------------------------------------------------------
     # 處理狀態
     # ------------------------------------------------------------------
     processed = fields.Boolean(
-        string='已處理',
+        string='Processed',
         default=False,
-        help='此事件是否已被業務邏輯處理',
+        help='Whether this event has been handled by the business logic',
     )
     error_msg = fields.Text(
-        string='錯誤訊息',
-        help='處理此事件時發生的錯誤',
+        string='Error Message',
+        help='Error raised while handling this event',
     )
 
     # ------------------------------------------------------------------
     # 時間（自動由 ORM 管理）
     # ------------------------------------------------------------------
     create_date = fields.Datetime(
-        string='建立時間',
+        string='Created At',
         readonly=True,
     )

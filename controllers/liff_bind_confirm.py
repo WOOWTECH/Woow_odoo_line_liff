@@ -23,9 +23,11 @@ def bind_page_env():
     return env if env.uid else api.Environment(env.cr, SUPERUSER_ID, {})
 
 
-def render_bind_page(template, values, status=200):
-    html = bind_page_env()['ir.qweb']._render(
-        'woow_odoo_line_liff.%s' % template, values)
+def render_bind_page(template, values, status=200, recipient=None):
+    """:param recipient: line.user or res.partner reading the page; decides the language"""
+    env = bind_page_env()
+    qweb = env['line.bridge']._with_message_lang(env['ir.qweb'], recipient)
+    html = qweb._render('woow_odoo_line_liff.%s' % template, values)
     return request.make_response(html, headers=_NO_STORE, status=status)
 
 
@@ -49,7 +51,7 @@ class LiffBindConfirmController(http.Controller):
                 'csrf_token': request.csrf_token(),
                 'line_name': line_user.display_name or 'LINE',
                 'partner_name': partner.name or '',
-            })
+            }, recipient=partner)
         if not line_user._confirm_pending_bind(partner):
-            return render_bind_page('liff_bind_result', {'ok': False}, status=400)
-        return render_bind_page('liff_bind_result', {'ok': True})
+            return render_bind_page('liff_bind_result', {'ok': False}, status=400, recipient=partner)
+        return render_bind_page('liff_bind_result', {'ok': True}, recipient=partner)

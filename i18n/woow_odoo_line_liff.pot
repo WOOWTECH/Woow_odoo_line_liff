@@ -1,0 +1,3473 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_odoo_line_liff
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20250807\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 08:18+0000\n"
+"PO-Revision-Date: 2026-12-25 08:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "\" asks to be linked to"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+msgid ""
+"\" asks to link the LINE account to your member record. If this was you, "
+"please use the link below within"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(area)s %(field)s (%(property)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"%(area)s is outside the menu: x %(x)s + width %(width)s = %(total)s, menu "
+"width %(menu_width)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"%(area)s is outside the menu: y %(y)s + height %(height)s = %(total)s, menu "
+"height %(menu_height)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(area)s: the position cannot be negative (x %(x)s, y %(y)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"%(area)s: width and height must be greater than 0 (width %(width)s, height "
+"%(height)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "%(count)s users were synced to the LINE audience"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid ""
+"%(count)s users were synced to the LINE audience, but the old audience "
+"%(audience)s could not be deleted from LINE (%(error)s). Please delete it "
+"later in the LINE back office."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "%(date)s %(time)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "%(date)s all day"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(first)s, %(second)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(first)s; %(second)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "%(label)s: %(value)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "%(month)s/%(day)s (%(weekday)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(position)s \"%(label)s\""
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(text)s (HTTP %(status)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "%(used)s / %(total)s messages (%(left)s left)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "%(used)s messages used (no limit)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(where)s: %(reasons)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid "(empty)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "(member record)."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "(not specified)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "+ New Configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ", please check that inbox."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid ""
+"<span class=\"col-lg-6 text-muted\">Automatically push a LINE notification "
+"when a tracked field changes</span>"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid ""
+"<span class=\"col-lg-9 text-muted\">\n"
+"                                        This version supports a single LINE Official Account only. Please do not create a second active configuration.\n"
+"                                    </span>"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "<span class=\"o_stat_text\">Contact</span>"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_form_line
+msgid "<span class=\"o_stat_text\">LINE</span>"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_richmenu
+msgid ""
+"A Rich Menu is the custom menu at the bottom of the LINE chat room; its "
+"buttons can link to all kinds of features."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "A targeted push (Narrowcast) needs at least one audience tag."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "API Credentials"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_tree
+msgid "Accepted by API"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__accepted
+msgid "Accepted by LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+msgid ""
+"Accepted by the API does not mean the recipient has read it. New logs only "
+"keep a message summary; older logs may still contain the original content."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Access Token"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__accountlink
+msgid "Account Link"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid "Account security notice: email changed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_type
+msgid "Action Type"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__active
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__active
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__active
+msgid "Active"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_auto_reply
+msgid "Add a keyword auto-reply rule"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Address"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Administrator"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Administrator LINE UID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__admin_line_user_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_admin_line_user_id
+msgid "Administrator LINE User ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "After changing the menu to %(width)s×%(height)s: %(error)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_richmenu_alias
+msgid "Alias (old)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__alias_id
+msgid "Alias ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__alias_ids
+msgid "Aliases"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Aliases (tab switching)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "All individual pushes failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Amount"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__result_state
+msgid ""
+"An HTTP timeout or network error means the result is unknown; it does not "
+"mean LINE did not deliver the message."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Archive"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__archived
+msgid "Archived"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Are you sure you want to delete it from LINE and archive it?"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Are you sure you want to push this?"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Area %(number)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Article Title"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "At most %(max)s configurations may be backfilled at once."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "At most %(max)s dates may be backfilled at once."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_audience_tag
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__push_audience_tag_ids
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__audience_tag_ids
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_audience_tag
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_tree
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Audience Tags"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_audience_tag__line_audience_group_id
+msgid ""
+"Audience group ID on the LINE platform, filled in automatically when syncing"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Audience tag not synced or not set"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__audio
+msgid "Audio"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__author_id
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Author"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__auto_line_notify
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_auto_line_notify
+msgid "Automatic LINE Push"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Automatic Push"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__auto_line_notify
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_config_settings__cfg_auto_line_notify
+msgid "Automatically push a LINE notification when a tracked field changes"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__response_text
+msgid ""
+"Available placeholders: {shop_name}, {shop_phone}, {shop_address}, "
+"{shop_hours}"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_pages.py:0
+msgid "Back to list"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Basic Information"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__beacon
+msgid "Beacon"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Behavior"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__blocks
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__blocked_count
+msgid "Block Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Book Now"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking Cancelled"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Booking Cancelled - %(booking)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking Confirmed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Booking Details - %(booking)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking No."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking Reminder"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__chat_bar_text
+msgid "Bottom Button Text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_broadcast
+msgid "Broadcast Delivered"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__push_method
+msgid ""
+"Broadcast: send to all friends (60 times/hour)\n"
+"Multicast: send to selected users in batches (200 times/second, 500 users each)\n"
+"Push: send to selected users one by one (200 times/second)\n"
+"Narrowcast: targeted push by audience tag (60 times/hour)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu_area__label
+msgid "Button name (for identification in the back office)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Cancel Booking"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Cancelled"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Channel ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Channel Secret"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid "Check Your Inbox"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid "Check your inbox to confirm the link"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__click_rate
+msgid "Click Rate (%)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__clicks
+msgid "Clicks"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__color
+msgid "Color"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__company_id
+msgid "Company"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "Confirm LINE Account Link"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "Confirm Link"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__pending_bind_sent_at
+msgid "Confirmation Email Sent At"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Confirmed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__pending_bind_partner_id
+msgid "Contact Pending Confirmation"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__richmenu_contact_text
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_richmenu_contact_text
+msgid "Contact Reply Text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid "Contact the Store"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_auto_reply__match_type__contains
+msgid "Contains"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__body
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Content"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__clipboard
+msgid "Copy Text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_clipboard_text
+msgid "Copy Text (old)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "Could not connect to LINE (%(error)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "Could not create the user record"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid ""
+"Could not get a LINE token (both the ID token and the access token are "
+"empty)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "Could not get the LINE User ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__image
+msgid "Cover Image"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_liff_config
+msgid "Create your first LINE configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_richmenu
+msgid "Create your first Rich Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_news
+msgid "Create your first news article"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__create_date
+msgid "Created At"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Created and uploaded to LINE (%(menu)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Creating/updating the alias failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Credit Note"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__current_richmenu_id
+msgid "Current Rich Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__date
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_mode__date
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Date"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__datetimepicker
+msgid "Date Picker"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_mode__datetime
+msgid "Date and Time"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__is_default
+msgid "Default Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_auto_reply
+msgid ""
+"Define the message sent back automatically when a user sends a given "
+"keyword."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+msgid "Delete from LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "Deleted from LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Deleting the LINE Rich Menu failed: %(error)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid ""
+"Deleting the audience from LINE failed: %(error)s. The audience is still on "
+"LINE and Odoo keeps its ID, so you can try again later."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_fetch_state
+msgid "Delivery Fetch Status"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Delivery Statistics"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__description
+msgid "Description"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.view_line_auto_reply_search
+msgid "Disabled"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__state__draft
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__draft
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Due Date"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_liff_config
+msgid ""
+"Each configuration holds the complete setup of one LINE Official Account: "
+"API credentials, LIFF and store information."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Each date must be a valid calendar date."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Each date must use the YYYY-MM-DD format."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__active
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.view_line_auto_reply_search
+msgid "Enabled"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Endpoint URL"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+msgid "Endpoint URL (read-only)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__error
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__error
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__error
+msgid "Error"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__error_msg
+msgid "Error Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__error_msg
+msgid "Error raised while handling this event"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Event Cancelled"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Event Invitation"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_event_log
+msgid "Event Logs"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Event Reminder"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__event_type
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Event Type"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Events"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_push_log
+msgid "Every push is recorded here automatically."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Every requested LINE configuration must exist and be active."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__broadcast
+msgid "Everyone (Broadcast)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_auto_reply__match_type__exact
+msgid "Exact Match"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_liff_config.py:0
+msgid "Feel free to send us a message, our staff will be happy to help you!"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__fetch_error_summary
+msgid "Fetch Error Summary"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__fetch_state
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Fetch Status"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Fetched Successfully"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__file
+msgid "File"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__follow
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Follow"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Form"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Fri"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__followers
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__follower_count
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_tree
+msgid "Friend Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__followers_fetch_state
+msgid "Friend Fetch Status"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Friends"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__raw_payload
+msgid "Full JSON of the LINE webhook event"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Future Asia/Tokyo dates cannot be backfilled."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "General"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_flex_factory
+msgid "Generic LINE Flex Message Factory"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid ""
+"Go back to LINE and open the menu again; a new confirmation email will be "
+"sent."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid ""
+"Go back to LINE and open the menu again; you will be logged in with this "
+"member record."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Google Maps Navigation"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"Google Maps Navigation:\n"
+"%(url)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__status_code
+msgid "HTTP Status Code"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__status_code
+msgid "HTTP status code returned by the LINE API"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__height
+msgid "Height"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Hello %(name)s!"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "Hello %(name)s,"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Hello!"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid ""
+"Hello! Welcome to {shop_name}\n"
+"Please feel free to ask us anything!"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__operation_source__push
+msgid "High-level Push"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__id
+msgid "ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "ID token verification failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_has_error
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+msgid "If this was not you, please ignore this email; nothing will change."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ""
+"If you did not receive the email, or this is not your inbox, please contact "
+"the store to have the account linked."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__image
+msgid "Image"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__image_filename
+msgid "Image Filename"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"Image upload failed: %(error)s. The image must be a PNG or JPEG of 2500×1686"
+" or 2500×843, 1 MB at most."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__impressions
+msgid "Impressions"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Interaction Statistics"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid "Invalid Link"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Invoice"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__things
+msgid "IoT Device"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__join
+msgid "Join Group"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__keyword
+msgid "Keyword"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_auto_reply
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_auto_reply
+msgid "Keyword Auto Replies"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__keyword
+msgid "Keyword or regular expression to match"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LIFF App IDs"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__liff_config_id
+msgid "LIFF Configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__liff_id_news
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_liff_id_news
+msgid "LIFF ID - Latest News"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__liff_id_member
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_liff_id_member
+msgid "LIFF ID - Member Center"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LIFF Settings"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__liff_id_member
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_config_settings__cfg_liff_id_member
+msgid "LIFF app ID used for the portal login redirect"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "LIFF initialization failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_tree_line
+msgid "LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__line_alias_id
+msgid "LINE Alias ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__line_audience_group_id
+msgid "LINE Audience Group ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_audience_tag
+msgid "LINE Audience Tag"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_bridge_root
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LINE Bridge"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_bridge
+msgid "LINE Business Event Hook Hub"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_liff_config
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__line_liff_config_id
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_liff_config
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_list
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LINE Configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_event_log
+#: model:ir.model,name:woow_odoo_line_liff.model_line_event_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_tree
+msgid "LINE Event Log"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_flex_template
+msgid "LINE Flex Message Template Factory"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_auto_reply
+msgid "LINE Keyword Auto Reply"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_liff_config
+msgid "LINE LIFF Configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_user__liff_config_id
+msgid "LINE LIFF configuration this user came from"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_partner__has_line_bound
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_users__has_line_bound
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_search_line
+msgid "LINE Linked"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LINE Login"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_search_line
+msgid "LINE Not Linked"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "LINE Official Account"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "LINE Push"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_push_count
+msgid "LINE Push Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_push_log
+#: model:ir.model,name:woow_odoo_line_liff.model_line_push_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_tree
+msgid "LINE Push Log"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_richmenu
+msgid "LINE Rich Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__line_richmenu_id
+msgid "LINE Rich Menu ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_insight_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_tree
+msgid "LINE Statistics"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__user_ids
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__line_user_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__line_user_id
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_users
+msgid "LINE User"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu__config_id
+msgid "LINE configuration this Rich Menu belongs to"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "LINE refused to create the rich menu: %(error)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "LINE responded %(status)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "LINE responded %(status)s: %(message)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "LINE user \""
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__line_user_id
+msgid "LINE user who triggered this event"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.portal_my_security_line
+msgid "LINE users can leave this empty"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__event_type
+msgid "LINE webhook event type"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_event_log
+msgid "LINE webhook events are recorded here automatically."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.server,name:woow_odoo_line_liff.ir_cron_line_insight_ir_actions_server
+msgid "LINE: Fetch Daily Statistics"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__label
+msgid "Label"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__size__full
+msgid "Large (2500×1686)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Last 30 Days"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Last 7 Days"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__last_fetch_attempt_at
+msgid "Last Attempt"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__last_fetch_success_at
+msgid "Last Full Success"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+msgid "Last Push"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_last_push_method
+msgid "Last Push Method"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_last_push_sent
+msgid "Last Push Recipients"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_last_push
+msgid "Last Push Time"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_pages.py:0
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_news
+#: model:ir.model,name:woow_odoo_line_liff.model_line_news
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_news
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Latest News"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Latest News - %(title)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__liff_endpoint_news
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_liff_endpoint_news
+msgid "Latest News Endpoint"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_latitude
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_latitude
+msgid "Latitude"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__leave
+msgid "Leave Group"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Leave empty = all current followers"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid "Link Completed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__card_url
+msgid ""
+"Link of the \"Read More\" button on the LINE Flex card (filled in on "
+"creation, can be changed)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__linked_user_count
+msgid "Linked User Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Linked Users"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Linked to your LINE account, please check it"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Linking failed, please check that the LINE User ID is correct"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__location
+msgid "Location"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Logging in..."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "Login Change Notice"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__login_channel_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_login_channel_id
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Login Channel ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__login_channel_secret
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_login_channel_secret
+msgid "Login Channel Secret"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Login Secret"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Login failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_logs
+msgid "Logs"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_longitude
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_longitude
+msgid "Longitude"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__operation_source__push_message
+msgid "Low-level Push Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__sequence
+msgid "Lower numbers have higher priority"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__match_type
+msgid "Match Type"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Member Center"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__memberjoined
+msgid "Member Joined"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__memberleft
+msgid "Member Left"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__image
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Menu Image"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__message
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_mail_notification
+msgid "Message Notifications"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__messages
+msgid "Message Summary"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+msgid "Message Summary / Historical Content"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Message Text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_text
+msgid "Message Text (old)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__message_type
+msgid "Message Type"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__message_type
+msgid "Message subtype when the event type is message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Messaging API"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__messaging_access_token
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_messaging_access_token
+msgid "Messaging Access Token"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__messaging_channel_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_messaging_channel_id
+msgid "Messaging Channel ID"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__messaging_channel_secret
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_messaging_channel_secret
+msgid "Messaging Channel Secret"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Missing Configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "Missing ID token"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_mode
+msgid "Mode"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Mon"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_multicast
+msgid "Multicast Delivered"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "My Account"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "My Bookings"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__name
+msgid "Name"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_narrowcast
+msgid "Narrowcast Delivered"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Needs Attention"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__messages
+msgid ""
+"New push logs only keep the number and types of messages, not the full "
+"content."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "No active LINE configuration is available."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_event_log
+msgid "No event logs yet"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "No matching push recipients"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_push_log
+msgid "No push logs yet"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "No users to sync"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Not Accepted / Needs Review"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__not_attempted
+msgid "Not Sent"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_bridge.py:0
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid "Notification"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid ""
+"Once linked, this LINE account can see the orders, bookings and "
+"notifications of this member. If this was not you, simply close this page."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__push
+msgid "One by One (Push)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "Only LINE managers can send test messages."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Only LINE managers may backfill LINE Insight data."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__liff_portal
+msgid "Open Portal Page"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__uri
+msgid "Open URL"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__selected
+msgid "Open by Default"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_opening_hours
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_opening_hours
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Opening Hours"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__other
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__other
+msgid "Other"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__out_of_service
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__out_of_service
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__out_of_service
+msgid "Out of service"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__partial
+msgid "Partial"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "Password Change Notice"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Paste into the LINE Developer Console"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Pay Now"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Payment Required"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Phone"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Place"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid "Please contact the store to link your account"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please define at least one tap area"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please enter the LINE User ID of the administrator in the settings"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Please publish the article before pushing it"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid "Please send us a message and our staff will help you."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid ""
+"Please tap \"Book Now\" in the menu below, or go directly to our booking "
+"page"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please upload it to LINE first"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please upload the menu image"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"Pointing the alias \"%(alias)s\" to the new menu failed. This re-upload was "
+"cancelled and the old menu is unchanged."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_portal_path
+msgid "Portal Path (old)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__postback
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__postback
+msgid "Postback"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Postback Data"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_data
+msgid "Postback Data (old)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Preview (link to the administrator)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__sequence
+msgid "Priority"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__processed
+msgid "Processed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Publish"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__is_published
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__state__published
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Published"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__published_date
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Published Date"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+msgid "Push Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_push
+msgid "Push Delivered"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_push_log
+msgid "Push Logs"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__push_method
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+msgid "Push Method"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__push_target_ids
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Push Recipients"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Push Settings"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Push failed, please check the system log"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Push failed: %(error)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid ""
+"Push failed: the LINE API returned an error. Please check the access token "
+"or use Multicast instead"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Push to LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Pushed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Pushed to %(sent)s friends via %(method)s (push no. %(count)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Pushed to all friends via %(method)s (push no. %(count)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Pushes"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Quota / Push History"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Quota This Month"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__quota_display
+msgid "Quota Usage"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Quotation"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__raw_payload
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_form
+msgid "Raw Payload"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Re-upload to LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__targeted_reaches
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__target_reach
+msgid "Reachable Users"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Read More"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__card_url
+msgid "Read More URL"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__ready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__ready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__ready
+msgid "Ready"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Reason"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__rebook_path
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_rebook_path
+msgid "Rebooking Path"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__push_target_ids
+msgid ""
+"Recipients in Multicast / Push mode. Leave empty to send to all current "
+"followers."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Redirecting to LINE login..."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_auto_reply__match_type__regex
+msgid "Regular Expression"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__failed
+msgid "Rejected by LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_reply
+msgid "Reply Delivered"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__response_text
+msgid "Reply Text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__response_body
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+msgid "Response Body"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__response_body
+msgid "Response body returned by the LINE API"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__result_state
+msgid "Result"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__unknown
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Result Unknown"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_richmenu
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__richmenu_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__richmenu_id
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_richmenu
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_tree
+msgid "Rich Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_richmenu_alias
+#: model:ir.model,name:woow_odoo_line_liff.model_line_richmenu_alias
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_alias_view_tree
+msgid "Rich Menu Alias"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_richmenu_area
+msgid "Rich Menu Tap Area"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__config_id
+msgid "Rule reserved for this configuration (empty = global rule)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_insight_log__fetch_error_summary
+msgid "Safe summary without credentials or raw API responses."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Sales Order"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Sat"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Search Event Logs"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Search Push Logs"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Select audience groups"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Select the LINE configuration to view/edit, or add a new one"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Select the LINE users to link"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__multicast
+msgid "Selected Users (Multicast)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__message
+msgid "Send Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Send Test Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__operation_source
+msgid ""
+"Sending entry point recorded by line.api.service; may be empty on older "
+"logs."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Sent as a targeted push (audience: %(audience)s, push no. %(count)s)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__sequence
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__sequence
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__sequence
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Service"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Set as Default"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Setting the default Rich Menu failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_config
+msgid "Settings"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Short summary (shown on the list page)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__summary
+msgid "Short summary shown on the list page"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__size
+msgid "Size"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__size__compact
+msgid "Small (2500×843)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__operation_source
+msgid "Source"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Stage"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_insight_log
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_insight_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Statistics"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__follower_updated_at
+msgid "Statistics Updated At"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__state
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__state
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Status"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__sticker
+msgid "Sticker"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_address
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_address
+msgid "Store Address"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Store Information"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_name
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Store Name"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_phone
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_phone
+msgid "Store Phone"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Store location"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Store location: %(name)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__success
+msgid "Success"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__summary
+msgid "Summary"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Sun"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__richmenuswitch
+msgid "Switch Rich Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Switch Target"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "Sync failed, please check the access token"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_alias_view_tree
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Sync to LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__name
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+msgid "Tag Name"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__area_ids
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Tap Areas"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"Tap the link to book again:\n"
+"%(url)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"Tap the link to open %(page)s:\n"
+"%(url)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__line_user_id
+msgid "Target LINE user of the push (may be empty for multicast/broadcast)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__push_audience_tag_ids
+msgid "Target audience groups in Narrowcast mode"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__narrowcast
+msgid "Targeted (Narrowcast)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "Test message sent"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__text
+msgid "Text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__text_content
+msgid "Text Content"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__text_content
+msgid "Text content when the message type is text"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu__chat_bar_text
+msgid "Text shown at the bottom of the chat room"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid ""
+"Thank you for adding us as a friend on LINE!\n"
+"Tap a button below to get started."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "The LIFF ID is not configured"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "The LIFF SDK could not be loaded"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_user__pending_bind_partner_id
+msgid ""
+"The LINE email matches this existing contact; they are linked only after "
+"confirmation by email"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "The LINE narrowcast call failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.constraint,message:woow_odoo_line_liff.constraint_line_richmenu_alias_alias_id_unique
+msgid "The alias ID must be unique"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid ""
+"The email of this LINE account matches an existing account, so it cannot be "
+"linked automatically."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ""
+"The email of this LINE account matches an existing member record. To protect"
+" the account, we have sent a confirmation email to"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid ""
+"The email of your account was changed from %(old)s to %(new)s. If you did "
+"not do this, please contact the administrator immediately."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid "The link is invalid or has expired"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid ""
+"The login verification has expired. Please close this page and tap the LINE "
+"menu again."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"The new menu was created and uploaded (%(new)s) and the aliases now point to"
+" it. Because %(reason)s, the old menu on LINE (%(old)s) is kept for now, so "
+"people still on the old menu keep a working menu."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "The new password and its confirmation must be identical."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "The old menu on LINE will be deleted and created again. Are you sure?"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "The regular expression cannot be empty"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid ""
+"The regular expression is invalid or exceeds the safe work limit; simplify "
+"the quantifiers or use Contains / Exact Match instead"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "The regular expression is too long (more than %(max)s characters)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "The related Rich Menu has not been uploaded to LINE yet"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_liff_config.py:0
+msgid ""
+"The store latitude / longitude must be numbers (latitude -90 to 90, "
+"longitude -180 to 180), and both must be filled in."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.constraint,message:woow_odoo_line_liff.constraint_line_insight_log_date_config_unique
+msgid "There can be only one statistics record per day and configuration"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_pages.py:0
+msgid "There is no news at the moment"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid ""
+"This Insight record has not been fully verified yet; values that are not "
+"shown must not be read as a valid 0."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "This area"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid ""
+"This audience no longer exists on LINE; the link in Odoo has been cleared"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"This booking cannot be cancelled (it may already be cancelled or not exist)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.portal_my_details_line_staff_contact
+msgid ""
+"This contact is also a back-office account. Please log in to the back office"
+" to change the name and email."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"This contact is also a back-office account. Please log in to the back office"
+" to change the name and email; the phone and address can be changed here."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"This email is already used by another account, please use a different email "
+"address."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "This is a test message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_liff_config.py:0
+msgid ""
+"This version supports a single LINE Official Account only: another active "
+"LINE configuration already exists. Please deactivate/delete the old "
+"configuration first, then activate this one."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Thu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_mode__time
+msgid "Time"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_insight_log__last_fetch_success_at
+msgid ""
+"Time at which both the delivery and the friend Insight APIs returned ready."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__title
+msgid "Title"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid ""
+"Too many Insight backfill requests (maximum %(max)s config-date pairs)."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_total
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_tree
+msgid "Total Delivered"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Tue"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "URL"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_uri
+msgid "URL (old)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu_area__action_value
+msgid ""
+"URL → full URL\n"
+"Portal → path such as /home, /book\n"
+"Message → text to send\n"
+"Postback → data string\n"
+"Date Picker → data string\n"
+"Switch Menu → target alias ID\n"
+"Copy Text → content to copy"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__unfollow
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Unfollow"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__unknown
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__unknown
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__unknown
+msgid "Unknown / unverified"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__unready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__unready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__unready
+msgid "Unready"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__unsend
+msgid "Unsend Message"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Unset Default"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Unsetting the default Rich Menu failed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Unsetting the default Rich Menu failed; the menu was not archived"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Upload to LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__uploaded
+msgid "Uploaded"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__admin_line_user_id
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_config_settings__cfg_admin_line_user_id
+msgid "Used for the Rich Menu preview"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__user_count
+msgid "User Count"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+msgid "Users"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Valid Until"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_value
+msgid "Value"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Verifying again..."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Verifying your identity..."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__video
+msgid "Video"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__videoplaycomplete
+msgid "Video Play Complete"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "View Details"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Webhook"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__webhook_url
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_webhook_url
+msgid "Webhook URL"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Wed"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Welcome to %(shop)s"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_partner__has_line_bound
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_users__has_line_bound
+msgid "Whether at least one following LINE account is linked"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu__selected
+msgid "Whether the menu opens automatically when the user opens the chat room"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__processed
+msgid "Whether this event has been handled by the business logic"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__success
+msgid "Whether this push succeeded (HTTP 200)"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__width
+msgid "Width"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "With Errors"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid "Within"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_news
+msgid ""
+"Write articles here. Once published they appear on the LIFF news page and "
+"can also be pushed to LINE."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "You cannot leave any password empty."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "You have a new message. Tap \"View Details\" to read it."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "You have a new notification"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Your booking requires payment"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Your booking starts in %(hours)s hours"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"Your login has been changed from %(old)s to %(new)s. If you did not do this,"
+" please contact us immediately."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"Your portal password has just been changed. If you did not do this, please "
+"contact us immediately."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "address"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "booking"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "config_ids must be a non-empty list of active configuration IDs."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "config_ids must contain positive integer IDs."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "dates must be a non-empty list of YYYY-MM-DD strings."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__name
+msgid "e.g. \"Mark Studio LINE\""
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "e.g. Mark Fitness - Main Menu"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+msgid "e.g. Mark Studio LINE"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu_alias__alias_id
+msgid "e.g. tab-home, tab-service"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "hey there"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "hi there"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+msgid "minutes and press \"Confirm Link\" on the page that opens."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ""
+"minutes, click the link in the email and confirm. Then go back to LINE and "
+"open the page again."
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"more than %(limit)s people may be on this menu and they cannot be checked "
+"one by one"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "network error"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "opening hours"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "phone"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "some users could not be linked again"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "{shop_name} address: {shop_address}"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "{shop_name} opening hours: {shop_hours}"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "{shop_name} phone: {shop_phone}"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.module.module,shortdesc:base.module_woow_odoo_line_liff
+msgid "WOOW LINE Bridge"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.module.module,summary:base.module_woow_odoo_line_liff
+msgid "LINE LIFF integration: notifications, Rich Menu, LIFF redirect"
+msgstr ""
+
+#. module: woow_odoo_line_liff
+#: model:ir.module.module,description:base.module_woow_odoo_line_liff
+msgid ""
+"\n"
+"WOOW LINE Bridge\n"
+"=================\n"
+"LINE LIFF integration module:\n"
+"- LIFF to portal automatic login redirect\n"
+"- LINE Flex Message notifications (neutral grayscale design)\n"
+"- Rich Menu management\n"
+"- Webhook event handling\n"
+"- Automatic push hook on mail.notification\n"
+msgstr ""

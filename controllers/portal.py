@@ -50,6 +50,11 @@ class CustomerPortalLine(CustomerPortal):
         except (TypeError, ValueError):
             return False
 
+    @staticmethod
+    def _account_notice_env(user):
+        """The notice is mailed to the member: use their language"""
+        return request.env['line.bridge']._with_message_lang(user, user.partner_id).env
+
     def _notify_account_change(self, user, subject, body):
         """B-3b：改密碼 / 改 login 後留下痕跡。優先用 partner 的 chatter
         留言（mail.thread 內建，不需要額外的 mail template），寄不出去
@@ -60,7 +65,7 @@ class CustomerPortalLine(CustomerPortal):
             if partner:
                 partner.sudo().message_post(body=body, subject=subject)
         except Exception:
-            _logger.exception('B-3b: 帳號異動通知寄送失敗（不影響主流程）: user=%s', user.login)
+            _logger.exception('B-3b: account change notice failed (main flow unaffected): user=%s', user.login)
 
     def _update_password(self, old, new1, new2):
         """Override: LINE 用戶可以不填舊密碼"""
@@ -81,10 +86,12 @@ class CustomerPortalLine(CustomerPortal):
                 return {'errors': {'password': str(e)}}
 
             user = request.env.user
-            _logger.info('LINE 用戶 %s 透過 Portal 設定了新密碼', user.login)
+            _logger.info('LINE user %s set a new password in the portal', user.login)
+            notice_env = self._account_notice_env(user)
             self._notify_account_change(
-                user, _('密碼變更通知'),
-                _('您的 Portal 密碼剛剛被變更。若非您本人操作，請立即聯絡我們。'),
+                user, notice_env._('Password Change Notice'),
+                notice_env._('Your portal password has just been changed. '
+                             'If you did not do this, please contact us immediately.'),
             )
             return {'success': {'password': True}}
 
@@ -119,7 +126,7 @@ class CustomerPortalLine(CustomerPortal):
             if existing:
                 error['email'] = 'error'
                 error_message.append(
-                    _('此 Email 已被其他帳號使用，請使用其他 Email 地址。'))
+                    _('This email is already used by another account, please use a different email address.'))
 
         # 員工聯絡人：名字和 Email 也是後台帳號的，入口帳號不能在這裡改
         # （模型層 woow_line_base 也會擋；這裡先擋下來，畫面才能好好說明）
@@ -129,7 +136,8 @@ class CustomerPortalLine(CustomerPortal):
                 error[field_name] = 'error'
             if changes:
                 error_message.append(_(
-                    '這個聯絡人也是後台帳號，名字和 Email 請登入後台修改；電話、地址可以在這裡改。'))
+                    'This contact is also a back-office account. Please log in to the back office to '
+                    'change the name and email; the phone and address can be changed here.'))
 
         # 清除 unknown field 錯誤（account 等模組加的 hidden fields）
         if 'common' in error and 'Unknown field' in str(error.get('common', '')):
@@ -171,8 +179,8 @@ class CustomerPortalLine(CustomerPortal):
             if new_email and new_email != old_email:
                 if not self._is_line_user():
                     _logger.info(
-                        'Portal email→login 同步略過（非剛透過 LIFF 認證的 share '
-                        '使用者）: user=%s, email %s → %s',
+                        'Portal email→login sync skipped (not a share user freshly authenticated '
+                        'by LIFF): user=%s, email %s → %s',
                         request.env.user.login, old_email, new_email)
                 else:
                     user = request.env.user.sudo()
@@ -184,7 +192,7 @@ class CustomerPortalLine(CustomerPortal):
                         ], limit=1)
                         if conflict:
                             _logger.warning(
-                                'Portal email→login 同步跳過: %s 已被 user %s (%s) 使用',
+                                'Portal email→login sync skipped: %s is already used by user %s (%s)',
                                 new_email, conflict.id, conflict.name)
                         else:
                             try:
@@ -196,15 +204,16 @@ class CustomerPortalLine(CustomerPortal):
                                 request.session.session_token = new_token
                                 request.session.login = new_email
                                 _logger.info(
-                                    'Portal email→login 同步: %s → %s (user id=%s)',
+                                    'Portal email→login synced: %s → %s (user id=%s)',
                                     old_login, new_email, user.id)
+                                notice_env = self._account_notice_env(user)
                                 self._notify_account_change(
-                                    user, _('登入帳號變更通知'),
-                                    _('您的登入帳號已由 %(old)s 變更為 %(new)s。'
-                                      '若非您本人操作，請立即聯絡我們。',
-                                      old=old_login, new=new_email),
+                                    user, notice_env._('Login Change Notice'),
+                                    notice_env._('Your login has been changed from %(old)s to %(new)s. '
+                                                 'If you did not do this, please contact us immediately.',
+                                                 old=old_login, new=new_email),
                                 )
                             except Exception:
-                                _logger.exception('Portal email→login 同步失敗')
+                                _logger.exception('Portal email→login sync failed')
 
         return response

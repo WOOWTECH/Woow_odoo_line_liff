@@ -5,6 +5,7 @@
 import json
 import logging
 import re
+from contextlib import contextmanager
 
 import psycopg2
 
@@ -76,7 +77,7 @@ class LineWebhookController(http.Controller):
                     [('line_enabled', '=', True)], limit=1)
             if lc_channel and lc_channel.line_channel_secret:
                 channel_secret = lc_channel.line_channel_secret
-                _logger.info('Webhook: 使用 LiveChat 頻道 %s 的憑證', lc_channel.name)
+                _logger.info('Webhook: using the credentials of LiveChat channel %s', lc_channel.name)
 
         body_bytes = request.httprequest.get_data()
         signature = request.httprequest.headers.get('X-Line-Signature', '')
@@ -87,10 +88,10 @@ class LineWebhookController(http.Controller):
             if not api_service.verify_webhook_signature(
                     body_bytes, signature,
                     channel_secret=channel_secret):
-                _logger.warning('Webhook 簽章驗證失敗')
+                _logger.warning('Webhook signature verification failed')
                 return Response('Invalid signature', status=403)
         elif not api_service.verify_webhook_signature(body_bytes, signature):
-            _logger.warning('Webhook 簽章驗證失敗（無可用 secret）')
+            _logger.warning('Webhook signature verification failed (no usable secret)')
             return Response('Invalid signature', status=403)
 
         # 將 config 存到 request context 供後續 handler 使用
@@ -100,7 +101,7 @@ class LineWebhookController(http.Controller):
         try:
             payload = json.loads(body_bytes)
         except (json.JSONDecodeError, UnicodeDecodeError):
-            _logger.warning('Webhook payload 解析失敗')
+            _logger.warning('Webhook payload could not be parsed')
             return Response('Invalid JSON', status=400)
 
         # 處理事件：每個 event 各自一個 savepoint，one bad event 不能拖垮
@@ -134,14 +135,15 @@ class LineWebhookController(http.Controller):
                 log = self._log_event(event, event_type, line_uid)
                 handler = getattr(self, f'_handle_{event_type}', None)
                 if handler:
-                    handler(event, line_uid)
+                    with self._recipient_language(line_uid):
+                        handler(event, line_uid)
                 else:
-                    _logger.debug('未處理的事件類型: %s', event_type)
+                    _logger.debug('Unhandled event type: %s', event_type)
                 log.write({'processed': True})
         except _CONCURRENCY_ERRORS:
             raise
         except Exception as exc:
-            _logger.exception('Webhook 事件處理失敗: %s', event_type)
+            _logger.exception('Webhook event handling failed: %s', event_type)
             self._log_event_error(event, event_type, line_uid, exc)
 
         try:
@@ -150,7 +152,30 @@ class LineWebhookController(http.Controller):
         except _CONCURRENCY_ERRORS:
             raise
         except Exception:
-            _logger.warning('LiveChat 轉發失敗', exc_info=True)
+            _logger.warning('LiveChat forwarding failed', exc_info=True)
+
+    @contextmanager
+    def _recipient_language(self, line_uid):
+        """Run an event handler in the language of the LINE user who sent the event.
+
+        LINE's servers send no user and no Accept-Language, so request.env has
+        no usable language. Everything a handler replies with is read by this
+        LINE user; ``request.env._()`` and the Flex builders use this language.
+        The previous context is restored, the next event may be someone else's.
+        """
+        previous = dict(request.env.context)
+        LineUser = request.env['line.user'].sudo()
+        self._use_recipient_language(LineUser.find_by_line_uid(line_uid) if line_uid else LineUser)
+        try:
+            yield
+        finally:
+            request.update_env(context=previous)
+
+    @staticmethod
+    def _use_recipient_language(line_user):
+        env = request.env['line.bridge']._with_message_lang(
+            request.env['line.bridge'], line_user).env
+        request.update_env(context=dict(env.context))
 
     def _prepare_event_line_user(self, event, event_type, line_uid):
         """Extension hook run before an event is logged and dispatched.
@@ -305,7 +330,7 @@ class LineWebhookController(http.Controller):
         if not line_uid:
             return
 
-        _logger.info('收到 follow 事件: %s', line_uid)
+        _logger.info('Received follow event: %s', line_uid)
         LineUser = request.env['line.user'].sudo()
 
         config = getattr(request, '_line_config', None)
@@ -325,6 +350,8 @@ class LineWebhookController(http.Controller):
         line_user.write(update_vals)
 
         self._fetch_and_update_profile(line_user)
+        # The LINE user and their contact may have been created just now
+        self._use_recipient_language(line_user)
 
         # 推送歡迎訊息
         try:
@@ -335,20 +362,22 @@ class LineWebhookController(http.Controller):
             if reply_token:
                 messages = [{
                     'type': 'flex',
-                    'altText': f'歡迎來到{request.env["line.flex.template"].sudo()._get_shop_name()}',
+                    'altText': request.env._(
+                        'Welcome to %(shop)s',
+                        shop=request.env['line.flex.template'].sudo()._get_shop_name()),
                     'contents': flex,
                 }]
                 request.env['line.api.service'].sudo().reply(reply_token, messages)
-            _logger.info('已發送歡迎訊息: %s', line_uid)
+            _logger.info('Welcome message sent: %s', line_uid)
         except Exception:
-            _logger.exception('發送歡迎訊息失敗: %s', line_uid)
+            _logger.exception('Sending the welcome message failed: %s', line_uid)
 
     def _handle_unfollow(self, event, line_uid):
         """處理 unfollow 事件（封鎖/取消追蹤）"""
         if not line_uid:
             return
 
-        _logger.info('收到 unfollow 事件: %s', line_uid)
+        _logger.info('Received unfollow event: %s', line_uid)
         LineUser = request.env['line.user'].sudo()
         line_user = LineUser.find_by_line_uid(line_uid)
 
@@ -369,7 +398,7 @@ class LineWebhookController(http.Controller):
         if msg_type != 'text' or not text:
             return
 
-        _logger.debug('收到文字訊息: user=%s, text=%s', line_uid, text[:50])
+        _logger.debug('Received text message: user=%s, text=%s', line_uid, text[:50])
 
         reply_token = event.get('replyToken')
         if not reply_token:
@@ -395,7 +424,7 @@ class LineWebhookController(http.Controller):
         """
         data_str = event.get('postback', {}).get('data', '')
         reply_token = event.get('replyToken')
-        _logger.info('收到 postback: user=%s, data=%s', line_uid, data_str)
+        _logger.info('Received postback: user=%s, data=%s', line_uid, data_str)
 
         if not data_str or not reply_token:
             return
@@ -411,7 +440,7 @@ class LineWebhookController(http.Controller):
         if handler:
             handler(event, line_uid, params, reply_token)
         else:
-            _logger.debug('未處理的 postback action: %s', action)
+            _logger.debug('Unhandled postback action: %s', action)
 
     # ------------------------------------------------------------------
     # Postback 處理器
@@ -421,7 +450,7 @@ class LineWebhookController(http.Controller):
         """取消預約（postback）— 需 appointment.booking 模型"""
         # 安全檢查：模型是否存在
         if 'appointment.booking' not in request.env:
-            _logger.debug('appointment.booking 模型不存在，跳過 cancel_booking')
+            _logger.debug('Model appointment.booking does not exist, skipping cancel_booking')
             return
 
         booking_id = params.get('booking_id')
@@ -437,7 +466,8 @@ class LineWebhookController(http.Controller):
         if not booking.exists() or booking.state != 'confirmed':
             request.env['line.api.service'].sudo().reply(reply_token, [{
                 'type': 'text',
-                'text': '此預約無法取消（可能已取消或不存在）',
+                'text': request.env._(
+                    'This booking cannot be cancelled (it may already be cancelled or not exist)'),
             }])
             return
 
@@ -449,14 +479,14 @@ class LineWebhookController(http.Controller):
         flex = request.env['line.flex.template'].sudo().build_booking_cancelled(booking)
         request.env['line.api.service'].sudo().reply(reply_token, [{
             'type': 'flex',
-            'altText': f'預約已取消 - {booking.name}',
+            'altText': request.env._('Booking Cancelled - %(booking)s', booking=booking.name),
             'contents': flex,
         }])
 
     def _postback_view_booking(self, event, line_uid, params, reply_token):
         """查看預約詳情（postback）— 需 appointment.booking 模型"""
         if 'appointment.booking' not in request.env:
-            _logger.debug('appointment.booking 模型不存在，跳過 view_booking')
+            _logger.debug('Model appointment.booking does not exist, skipping view_booking')
             return
 
         booking_id = params.get('booking_id')
@@ -480,7 +510,7 @@ class LineWebhookController(http.Controller):
         flex = request.env['line.flex.template'].sudo().build_booking_confirmed(booking)
         request.env['line.api.service'].sudo().reply(reply_token, [{
             'type': 'flex',
-            'altText': f'預約詳情 - {booking.name}',
+            'altText': request.env._('Booking Details - %(booking)s', booking=booking.name),
             'contents': flex,
         }])
 
@@ -494,7 +524,7 @@ class LineWebhookController(http.Controller):
         rebook_url = f'{base_url}{rebook_path}'
         request.env['line.api.service'].sudo().reply(reply_token, [{
             'type': 'text',
-            'text': f'請點擊連結重新預約：\n{rebook_url}',
+            'text': request.env._('Tap the link to book again:\n%(url)s', url=rebook_url),
         }])
 
     def _reply_shop_location(self, reply_token):
@@ -506,16 +536,19 @@ class LineWebhookController(http.Controller):
             stored = (getattr(config, field, '') or '') if config else ''
             return stored or ICP.get_param(f'woow_odoo_line_liff.{field}', '')
 
+        _ = request.env._
         name = value('shop_name')
-        lines = [f'店家位置：{name}' if name else '店家位置']
-        for label, field in (('地址', 'shop_address'), ('電話', 'shop_phone'), ('營業時間', 'shop_opening_hours')):
+        lines = [_('Store location: %(name)s', name=name) if name else _('Store location')]
+        for label, field in ((_('Address'), 'shop_address'), (_('Phone'), 'shop_phone'),
+                             (_('Opening Hours'), 'shop_opening_hours')):
             text = value(field)
             if text:
-                lines.append(f'{label}：{text}')
+                lines.append(_('%(label)s: %(value)s', label=label, value=text))
         coordinates = parse_shop_coordinates(value('shop_latitude'), value('shop_longitude'))
         if coordinates:
             lat, lng = coordinates
-            lines.append(f'Google 地圖導航：\nhttps://www.google.com/maps/dir/?api=1&destination={lat},{lng}')
+            nav_url = f'https://www.google.com/maps/dir/?api=1&destination={lat},{lng}'
+            lines.append(_('Google Maps Navigation:\n%(url)s', url=nav_url))
         request.env['line.api.service'].sudo().reply(reply_token, [{
             'type': 'text',
             'text': '\n'.join(lines),
@@ -536,7 +569,7 @@ class LineWebhookController(http.Controller):
             nav_url = f'https://www.google.com/maps/dir/?api=1&destination={lat},{lng}'
             request.env['line.api.service'].sudo().reply(reply_token, [{
                 'type': 'text',
-                'text': f'Google 地圖導航：\n{nav_url}',
+                'text': request.env._('Google Maps Navigation:\n%(url)s', url=nav_url),
             }])
 
     def _postback_richmenu(self, event, line_uid, params, reply_token):
@@ -550,7 +583,8 @@ class LineWebhookController(http.Controller):
                 reply_text = config.richmenu_contact_text
             else:
                 ICP = request.env['ir.config_parameter'].sudo()
-                reply_text = ICP.get_param('woow_odoo_line_liff.richmenu_contact_text', '歡迎直接傳訊息給我們，將由專人為您服務！')
+                reply_text = ICP.get_param('woow_odoo_line_liff.richmenu_contact_text') or request.env._(
+                    'Feel free to send us a message, our staff will be happy to help you!')
             request.env['line.api.service'].sudo().reply(reply_token, [{
                 'type': 'text',
                 'text': reply_text,
@@ -563,11 +597,11 @@ class LineWebhookController(http.Controller):
             return
 
         target_labels = {
-            'book': '立即預約',
-            'my-bookings': '我的預約',
-            'news': '最新消息',
+            'book': request.env._('Book Now'),
+            'my-bookings': request.env._('My Bookings'),
+            'news': request.env._('Latest News'),
         }
-        label = target_labels.get(target, '立即預約')
+        label = target_labels.get(target, target_labels['book'])
         if target == 'news':
             url = flex_tmpl._liff_url(target)
         else:
@@ -580,7 +614,7 @@ class LineWebhookController(http.Controller):
 
         request.env['line.api.service'].sudo().reply(reply_token, [{
             'type': 'text',
-            'text': f'請點擊連結前往{label}：\n{url}',
+            'text': request.env._('Tap the link to open %(page)s:\n%(url)s', page=label, url=url),
         }])
 
     # ------------------------------------------------------------------
@@ -626,7 +660,7 @@ class LineWebhookController(http.Controller):
                 # 資料裡的危險 pattern 要在真的拿去跑 re.search 之前再擋一次。
                 if not rule._is_safe_regex():
                     _logger.warning(
-                        '略過不安全的正規表達式自動回覆規則 id=%s', rule.id)
+                        'Skipping auto-reply rule with an unsafe regular expression, id=%s', rule.id)
                     continue
                 try:
                     matched = bool(re.search(

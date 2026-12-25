@@ -59,10 +59,10 @@
             <field name="value">/liff/redirect/book</field>
         </record>
 
-        <!-- Rich Menu 聯絡回覆文字 -->
+        <!-- Rich Menu 聯絡回覆文字（給客人看的內容：建立時用站點語言，之後由店家自行修改） -->
         <record id="config_richmenu_contact_text" model="ir.config_parameter">
             <field name="key">woow_odoo_line_liff.richmenu_contact_text</field>
-            <field name="value">歡迎直接傳訊息給我們，將由專人為您服務！</field>
+            <field name="value" model="line.liff.config" eval="obj()._default_contact_text()"/>
         </record>
 
     </data>

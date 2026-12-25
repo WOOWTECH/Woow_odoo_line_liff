@@ -17,26 +17,26 @@ class LineAudienceTag(models.Model):
     可同步到 LINE Audience API 用於 narrowcast 精準推播。
     """
     _name = 'line.audience.tag'
-    _description = 'LINE 分眾標籤'
+    _description = 'LINE Audience Tag'
     _order = 'sequence, name'
 
-    name = fields.Char('標籤名稱', required=True)
-    color = fields.Integer('顏色', default=0)
-    sequence = fields.Integer('排序', default=10)
+    name = fields.Char('Tag Name', required=True)
+    color = fields.Integer('Color', default=0)
+    sequence = fields.Integer('Sequence', default=10)
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         default=lambda self: self.env['line.liff.config']._get_default_config(),
     )
     line_audience_group_id = fields.Char(
         'LINE Audience Group ID', readonly=True,
-        help='LINE 平台上的 audience group ID，同步時自動填入')
+        help='Audience group ID on the LINE platform, filled in automatically when syncing')
     user_ids = fields.Many2many(
         'line.user', 'line_audience_tag_user_rel',
-        'tag_id', 'user_id', string='LINE 用戶')
+        'tag_id', 'user_id', string='LINE User')
     user_count = fields.Integer(
-        '用戶數', compute='_compute_user_count', store=True)
-    active = fields.Boolean('啟用', default=True)
-    description = fields.Text('說明')
+        'User Count', compute='_compute_user_count', store=True)
+    active = fields.Boolean('Active', default=True)
+    description = fields.Text('Description')
 
     @api.depends('user_ids')
     def _compute_user_count(self):
@@ -52,7 +52,7 @@ class LineAudienceTag(models.Model):
             and u.notification_enabled and u.line_user_id
         ).mapped('line_user_id')
         if not user_ids:
-            return self._notification('沒有可同步的用戶', 'warning')
+            return self._notification(self.env._('No users to sync'), 'warning')
 
         old_group_id = self.line_audience_group_id
         group_id = api.audience_create(
@@ -67,20 +67,25 @@ class LineAudienceTag(models.Model):
                 ok, status_code, body = api.audience_delete_ex(int(old_group_id))
                 if not ok and not self._audience_gone(status_code, body):
                     leftover = (old_group_id, self._line_error_text(status_code, body))
-                    _logger.warning('Audience 同步：舊名單 %s 未能從 LINE 刪除（%s）',
+                    _logger.warning('Audience sync: old audience %s could not be deleted from LINE (%s)',
                                     old_group_id, leftover[1])
             self.write({'line_audience_group_id': str(group_id)})
-            _logger.info('Audience 同步成功: %s → %s (%d users)',
+            _logger.info('Audience synced: %s → %s (%d users)',
                          self.name, group_id, len(user_ids))
             if leftover:
                 # 新名單已生效；舊名單還在 LINE 上，必須讓操作者知道編號才清得掉
                 return self._notification(
-                    f'已同步 {len(user_ids)} 位用戶到 LINE Audience，但舊名單 {leftover[0]} '
-                    f'未能從 LINE 刪除（{leftover[1]}），請稍後到 LINE 後台刪除。', 'warning')
+                    self.env._(
+                        '%(count)s users were synced to the LINE audience, but the old audience '
+                        '%(audience)s could not be deleted from LINE (%(error)s). '
+                        'Please delete it later in the LINE back office.',
+                        count=len(user_ids), audience=leftover[0], error=leftover[1]), 'warning')
             return self._notification(
-                f'已同步 {len(user_ids)} 位用戶到 LINE Audience', 'success')
+                self.env._('%(count)s users were synced to the LINE audience', count=len(user_ids)),
+                'success')
 
-        return self._notification('同步失敗，請檢查 Access Token', 'danger')
+        return self._notification(
+            self.env._('Sync failed, please check the access token'), 'danger')
 
     def action_delete_from_line(self):
         """從 LINE 刪除 Audience Group
@@ -89,17 +94,19 @@ class LineAudienceTag(models.Model):
         上、Odoo 卻再也指不到它（跟 H-8 的圖文選單孤兒同一類）。
         """
         self.ensure_one()
-        message = '已從 LINE 刪除'
+        message = self.env._('Deleted from LINE')
         if self.line_audience_group_id:
             ok, status_code, body = self.env['line.api.service'].audience_delete_ex(
                 int(self.line_audience_group_id))
             if self._audience_gone(status_code, body):
                 # LINE 上本來就沒有了：舊連結留著只會誤導，清掉即可
-                message = 'LINE 上已不存在這份名單，已清除 Odoo 裡的連結'
+                message = self.env._(
+                    'This audience no longer exists on LINE; the link in Odoo has been cleared')
             elif not ok:
-                raise UserError(
-                    f'從 LINE 刪除分眾名單失敗：{self._line_error_text(status_code, body)}。'
-                    '名單仍保留在 LINE 上，Odoo 也保留它的編號，可以稍後再試一次。')
+                raise UserError(self.env._(
+                    'Deleting the audience from LINE failed: %(error)s. The audience is still on '
+                    'LINE and Odoo keeps its ID, so you can try again later.',
+                    error=self._line_error_text(status_code, body)))
             self.write({'line_audience_group_id': False})
         return self._notification(message, 'success')
 
@@ -121,8 +128,7 @@ class LineAudienceTag(models.Model):
             message = body
         return 'not found' in str(message).lower()
 
-    @staticmethod
-    def _line_error_text(status_code, body):
+    def _line_error_text(self, status_code, body):
         """把 LINE 的錯誤回應（通常是 {"message": "..."}）轉成一句話"""
         message = ''
         if body:
@@ -131,8 +137,12 @@ class LineAudienceTag(models.Model):
             except (ValueError, AttributeError, TypeError):
                 message = body
         if not status_code:
-            return f'無法連線到 LINE（{message or "網路錯誤"}）'
-        return f'LINE 回應 {status_code}：{message}' if message else f'LINE 回應 {status_code}'
+            return self.env._('Could not connect to LINE (%(error)s)',
+                              error=message or self.env._('network error'))
+        if message:
+            return self.env._('LINE responded %(status)s: %(message)s',
+                              status=status_code, message=message)
+        return self.env._('LINE responded %(status)s', status=status_code)
 
     def _notification(self, message, ntype):
         return {

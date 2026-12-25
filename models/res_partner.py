@@ -5,7 +5,7 @@
 import logging
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -16,10 +16,10 @@ class ResPartner(models.Model):
     # line_user_ids 已在 woow_line_base 定義，不重複宣告
 
     has_line_bound = fields.Boolean(
-        string='已綁定 LINE',
+        string='LINE Linked',
         compute='_compute_has_line_bound',
         store=True,
-        help='是否已綁定至少一個追蹤中的 LINE 帳號',
+        help='Whether at least one following LINE account is linked',
     )
 
     @api.depends('line_user_ids', 'line_user_ids.is_follower')
@@ -74,15 +74,17 @@ class ResPartner(models.Model):
             return
         try:
             with self.env.cr.savepoint():
+                user = self.env['line.bridge']._with_message_lang(user, self)
                 user._notify_security_setting_update(
-                    _('帳號安全通知：Email 已變更'),
-                    _('您的帳號 Email 已由 %(old)s 改為 %(new)s。若不是您本人操作，請立即聯絡管理員。',
-                      old=old_email, new=self.email or _('（空白）')),
+                    user.env._('Account security notice: email changed'),
+                    user.env._('The email of your account was changed from %(old)s to %(new)s. '
+                               'If you did not do this, please contact the administrator immediately.',
+                               old=old_email, new=self.email or user.env._('(empty)')),
                     mail_values={'email_to': old_email},
                     suggest_password_reset=False,
                 )
         except Exception:
-            _logger.exception('LINE：員工聯絡人 id=%s 的 Email 變更通知沒有寄出（不影響存檔）', self.id)
+            _logger.exception('LINE: email change notice for staff contact id=%s was not sent (the record was saved)', self.id)
 
     def _get_signup_url_for_action(self, url=None, action=None, view_type=None, menu_id=None,
                                    res_id=None, model=None):
@@ -147,7 +149,8 @@ class ResPartner(models.Model):
         elif isinstance(msg_or_flex, dict):
             messages = [{
                 'type': 'flex',
-                'altText': msg_or_flex.get('altText', '通知'),
+                'altText': msg_or_flex.get('altText') or self.env['line.bridge']._with_message_lang(
+                    self, self).env._('Notification'),
                 'contents': msg_or_flex.get('contents', msg_or_flex),
             }]
         else:

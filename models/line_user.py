@@ -33,28 +33,28 @@ class LineUserBridge(models.Model):
     # LIFF 設定檔來源
     liff_config_id = fields.Many2one(
         'line.liff.config',
-        string='LIFF 設定檔',
+        string='LIFF Configuration',
         ondelete='set null', index=True,
-        help='此用戶來自的 LINE LIFF 設定檔',
+        help='LINE LIFF configuration this user came from',
     )
 
     # 分眾標籤
     audience_tag_ids = fields.Many2many(
         'line.audience.tag', 'line_audience_tag_user_rel',
-        'user_id', 'tag_id', string='分眾標籤')
+        'user_id', 'tag_id', string='Audience Tags')
 
     # 以 email 綁定既有聯絡人的確認流程（見 _request_bind_confirmation）
     pending_bind_partner_id = fields.Many2one(
-        'res.partner', string='待確認綁定聯絡人', ondelete='set null', copy=False,
+        'res.partner', string='Contact Pending Confirmation', ondelete='set null', copy=False,
         groups='woow_line_base.group_line_manager',
-        help='LINE email 對應到這位既有聯絡人；收信確認後才會綁定')
+        help='The LINE email matches this existing contact; they are linked only after confirmation by email')
     pending_bind_sent_at = fields.Datetime(
-        '確認信寄出時間', copy=False, groups='woow_line_base.group_line_manager')
+        'Confirmation Email Sent At', copy=False, groups='woow_line_base.group_line_manager')
 
     # Rich Menu（richmenu model 從 base 搬到 bridge）
     current_richmenu_id = fields.Many2one(
         'line.richmenu',
-        string='目前 Rich Menu',
+        string='Current Rich Menu',
         ondelete='set null',
     )
 
@@ -81,14 +81,14 @@ class LineUserBridge(models.Model):
                 self.line_user_id,
             )
             if success:
-                _logger.info('Rich Menu 已綁定: %s → %s',
+                _logger.info('Rich Menu linked: %s → %s',
                              self.display_name, self.current_richmenu_id.name)
             else:
-                _logger.warning('Rich Menu 綁定失敗: %s', self.display_name)
+                _logger.warning('Rich Menu link failed: %s', self.display_name)
         else:
             # 解除個人綁定 → 回到預設
             api.richmenu_unlink_from_user(self.line_user_id)
-            _logger.info('Rich Menu 已解除: %s → 回到預設', self.display_name)
+            _logger.info('Rich Menu unlinked: %s → back to the default menu', self.display_name)
 
     # ------------------------------------------------------------------
     # 推播快捷方法（使用 line.api.service）
@@ -97,14 +97,15 @@ class LineUserBridge(models.Model):
     def action_push_test(self):
         """View 按鈕：發送測試訊息"""
         if not self.env.su and not self.env.user.has_group('woow_line_base.group_line_manager'):
-            raise AccessError('Only LINE managers can send test messages.')
+            raise AccessError(self.env._('Only LINE managers can send test messages.'))
         self.check_access('write')
         self.ensure_one()
-        self.push_text('這是測試訊息')
+        self.push_text(self.env['line.bridge']._with_message_lang(self, self).env._(
+            'This is a test message'))
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
-            'params': {'title': 'LINE', 'message': '已發送測試訊息', 'type': 'success', 'sticky': False},
+            'params': {'title': 'LINE', 'message': self.env._('Test message sent'), 'type': 'success', 'sticky': False},
         }
 
     @api.private
@@ -231,11 +232,11 @@ class LineUserBridge(models.Model):
         partner = partner.with_env(env).sudo()
         email_hint = mask_email(email_normalize(partner.email or '') or '')
         if not partner.email or self._is_staff_partner(partner):
-            _logger.info('LINE %s：email 對應到員工或無信箱的聯絡人 id=%s，不寄自助確認信',
+            _logger.info('LINE %s: the email matches a staff contact or one without email (id=%s), no confirmation sent',
                          line_user.line_user_id, partner.id)
             return False, email_hint
         if line_user._partner_bound_to_other_line_user(partner):
-            _logger.info('LINE %s：聯絡人 id=%s 已綁定其他 LINE 帳號，不寄自助確認信',
+            _logger.info('LINE %s: contact id=%s is linked to another LINE account, no confirmation sent',
                          line_user.line_user_id, partner.id)
             return False, email_hint
         now = fields.Datetime.now()
@@ -250,8 +251,11 @@ class LineUserBridge(models.Model):
         token = line_user._make_bind_confirmation_token(partner)
         confirm_url = '%s/liff/bind/confirm?%s' % (
             line_user.get_base_url(), urlencode({'token': token}))
-        body = env['ir.qweb']._render(
+        # 信寄給既有聯絡人，用那位聯絡人的語言
+        qweb = env['line.bridge']._with_message_lang(env['ir.qweb'], partner)
+        body = qweb._render(
             'woow_odoo_line_liff.liff_bind_confirm_email', {
+                'greeting': qweb.env._('Hello %(name)s,', name=partner.name or ''),
                 'confirm_url': confirm_url,
                 'line_name': line_user.display_name or '',
                 'partner_name': partner.name or '',
@@ -260,7 +264,7 @@ class LineUserBridge(models.Model):
         email_from = (env['ir.mail_server']._get_default_from_address()
                       or env.company.email_formatted)
         mail = env['mail.mail'].create({
-            'subject': '確認綁定 LINE 帳號',
+            'subject': qweb.env._('Confirm LINE Account Link'),
             'email_from': email_from,
             'email_to': partner.email,
             'body_html': body,
@@ -268,11 +272,11 @@ class LineUserBridge(models.Model):
         })
         mail.send(raise_exception=False)
         if mail.exists() and mail.state == 'exception':
-            _logger.warning('LINE %s：綁定確認信寄送失敗（partner id=%s）',
+            _logger.warning('LINE %s: sending the link confirmation failed (partner id=%s)',
                             line_user.line_user_id, partner.id)
             line_user.write({'pending_bind_partner_id': False, 'pending_bind_sent_at': False})
             return False, email_hint
-        _logger.info('LINE %s：已寄綁定確認信給 partner id=%s',
+        _logger.info('LINE %s: link confirmation sent to partner id=%s',
                      line_user.line_user_id, partner.id)
         return True, email_hint
 
@@ -282,10 +286,10 @@ class LineUserBridge(models.Model):
         line_user = self.sudo()
         if line_user._partner_bound_to_other_line_user(partner):
             line_user.write({'pending_bind_partner_id': False, 'pending_bind_sent_at': False})
-            _logger.info('LINE %s：聯絡人 id=%s 已綁定其他 LINE 帳號，不綁定',
+            _logger.info('LINE %s: contact id=%s is linked to another LINE account, not linked',
                          line_user.line_user_id, partner.id)
             return False
         line_user.bind_partner(partner.id)
         line_user.write({'pending_bind_partner_id': False, 'pending_bind_sent_at': False})
-        _logger.info('LINE %s：信箱確認後綁定 partner id=%s', line_user.line_user_id, partner.id)
+        _logger.info('LINE %s: linked to partner id=%s after email confirmation', line_user.line_user_id, partner.id)
         return True

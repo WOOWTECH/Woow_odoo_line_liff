@@ -28,6 +28,8 @@ class LiffApiController(http.Controller):
                  成功時 error_response 為 None，失敗時 line_user 為 None
         """
         id_token = None
+        # No LINE user is known yet: site language, not the caller's browser
+        _ = request.env['line.bridge']._with_message_lang(request.env['line.bridge']).env._
 
         # 優先從 Authorization header 讀取
         auth_header = request.httprequest.headers.get('Authorization', '')
@@ -44,7 +46,7 @@ class LiffApiController(http.Controller):
 
         if not id_token:
             return None, Response(
-                json.dumps({'error': 'missing_token', 'message': '缺少 ID Token'}),
+                json.dumps({'error': 'missing_token', 'message': _('Missing ID token')}),
                 status=401, content_type='application/json',
             )
 
@@ -53,14 +55,14 @@ class LiffApiController(http.Controller):
         payload = line_service.verify_id_token(id_token)
         if not payload:
             return None, Response(
-                json.dumps({'error': 'invalid_token', 'message': 'ID Token 驗證失敗'}),
+                json.dumps({'error': 'invalid_token', 'message': _('ID token verification failed')}),
                 status=401, content_type='application/json',
             )
 
         line_uid = payload.get('sub')
         if not line_uid:
             return None, Response(
-                json.dumps({'error': 'no_uid', 'message': '無法取得 LINE User ID'}),
+                json.dumps({'error': 'no_uid', 'message': _('Could not get the LINE User ID')}),
                 status=401, content_type='application/json',
             )
 
@@ -69,7 +71,7 @@ class LiffApiController(http.Controller):
         line_user = LineUser.create_or_update_from_liff(payload)
         if not line_user:
             return None, Response(
-                json.dumps({'error': 'user_error', 'message': '無法建立用戶記錄'}),
+                json.dumps({'error': 'user_error', 'message': _('Could not create the user record')}),
                 status=500, content_type='application/json',
             )
 

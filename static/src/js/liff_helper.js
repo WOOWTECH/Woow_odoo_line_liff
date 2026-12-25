@@ -15,17 +15,17 @@
      */
     WoowLiff.init = function (liffId) {
         if (!liffId) {
-            console.error('[WoowLiff] LIFF ID 未提供');
+            console.error('[WoowLiff] LIFF ID is missing');
             return Promise.reject(new Error('LIFF ID is required'));
         }
 
         if (typeof liff === 'undefined') {
-            console.error('[WoowLiff] LIFF SDK 未載入');
+            console.error('[WoowLiff] LIFF SDK is not loaded');
             return Promise.reject(new Error('LIFF SDK not loaded'));
         }
 
         return liff.init({ liffId: liffId }).then(function () {
-            console.log('[WoowLiff] LIFF 初始化成功');
+            console.log('[WoowLiff] LIFF initialized');
         });
     };
 
@@ -54,7 +54,7 @@
         try {
             return liff.getIDToken();
         } catch (e) {
-            console.error('[WoowLiff] 取得 ID Token 失敗', e);
+            console.error('[WoowLiff] Could not get the ID token', e);
             return null;
         }
     };
@@ -106,7 +106,7 @@
     WoowLiff.redirectTo = function (target) {
         var idToken = WoowLiff.getIdToken();
         if (!idToken) {
-            console.error('[WoowLiff] 無 ID Token，無法導向');
+            console.error('[WoowLiff] No ID token, cannot redirect');
             return;
         }
 

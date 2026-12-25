@@ -6,11 +6,14 @@ from unittest.mock import MagicMock
 
 from odoo.tests.common import TransactionCase
 
+from .common import use_zh_tw
+
 
 class TestFlexTemplate(TransactionCase):
 
     def setUp(self):
         super().setUp()
+        use_zh_tw(self.env)  # LINE customers of a zh_TW site read Chinese
         self.tmpl = self.env['line.flex.template']
         ICP = self.env['ir.config_parameter'].sudo()
         ICP.set_param('woow_odoo_line_liff.shop_name', 'Test Studio')

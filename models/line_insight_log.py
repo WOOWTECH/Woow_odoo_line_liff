@@ -19,7 +19,7 @@ class LineInsightLog(models.Model):
     由 ir.cron 每日凌晨自動抓取 LINE Insight API。
     """
     _name = 'line.insight.log'
-    _description = 'LINE 統計紀錄'
+    _description = 'LINE Statistics'
     _order = 'date desc'
     _rec_name = 'date'
 
@@ -36,28 +36,28 @@ class LineInsightLog(models.Model):
     ]
 
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         required=True, ondelete='cascade', index=True)
-    date = fields.Date('日期', required=True, index=True)
+    date = fields.Date('Date', required=True, index=True)
 
     # 送達統計
-    delivery_broadcast = fields.Integer('Broadcast 送達')
-    delivery_push = fields.Integer('Push 送達')
-    delivery_multicast = fields.Integer('Multicast 送達')
-    delivery_narrowcast = fields.Integer('Narrowcast 送達')
-    delivery_reply = fields.Integer('Reply 送達')
+    delivery_broadcast = fields.Integer('Broadcast Delivered')
+    delivery_push = fields.Integer('Push Delivered')
+    delivery_multicast = fields.Integer('Multicast Delivered')
+    delivery_narrowcast = fields.Integer('Narrowcast Delivered')
+    delivery_reply = fields.Integer('Reply Delivered')
     delivery_total = fields.Integer(
-        '總送達', compute='_compute_delivery_total', store=True)
+        'Total Delivered', compute='_compute_delivery_total', store=True)
 
     # 好友統計
-    followers = fields.Integer('好友數')
-    targeted_reaches = fields.Integer('可觸及人數')
-    blocks = fields.Integer('封鎖數')
+    followers = fields.Integer('Friend Count')
+    targeted_reaches = fields.Integer('Reachable Users')
+    blocks = fields.Integer('Block Count')
 
     # 互動統計（聚合）
-    impressions = fields.Integer('曝光數')
-    clicks = fields.Integer('點擊數')
-    click_rate = fields.Float('點擊率 (%)', digits=(5, 2))
+    impressions = fields.Integer('Impressions')
+    clicks = fields.Integer('Clicks')
+    click_rate = fields.Float('Click Rate (%)', digits=(5, 2))
 
     # 抓取狀態。數值欄位只在對應 API 回傳 ready 時才更新；LINE 會省略
     # 零計數欄位，缺欄在 ready payload 中才是有效 0。非 ready 的列即使顯示
@@ -69,24 +69,24 @@ class LineInsightLog(models.Model):
         ('unready', 'Unready'),
         ('out_of_service', 'Out of service'),
         ('error', 'Error'),
-    ], string='抓取狀態', readonly=True, required=True, default='unknown', index=True)
+    ], string='Fetch Status', readonly=True, required=True, default='unknown', index=True)
     delivery_fetch_state = fields.Selection(
-        _FETCH_STATES, string='送達抓取狀態', readonly=True,
+        _FETCH_STATES, string='Delivery Fetch Status', readonly=True,
         required=True, default='unknown')
     followers_fetch_state = fields.Selection(
-        _FETCH_STATES, string='好友抓取狀態', readonly=True,
+        _FETCH_STATES, string='Friend Fetch Status', readonly=True,
         required=True, default='unknown')
-    last_fetch_attempt_at = fields.Datetime('最後嘗試時間', readonly=True)
+    last_fetch_attempt_at = fields.Datetime('Last Attempt', readonly=True)
     last_fetch_success_at = fields.Datetime(
-        '最後完整成功時間', readonly=True,
-        help='送達及好友兩個 Insight API 均回傳 ready 的時間。')
+        'Last Full Success', readonly=True,
+        help='Time at which both the delivery and the friend Insight APIs returned ready.')
     fetch_error_summary = fields.Char(
-        '抓取錯誤摘要', readonly=True, size=512,
-        help='不含憑證或 API 原始回應內容的安全摘要。')
+        'Fetch Error Summary', readonly=True, size=512,
+        help='Safe summary without credentials or raw API responses.')
 
     _sql_constraints = [
         ('date_config_unique', 'UNIQUE(date, config_id)',
-         '同一天同一設定檔只能有一筆統計'),
+         'There can be only one statistics record per day and configuration'),
     ]
 
     def init(self):
@@ -297,14 +297,14 @@ class LineInsightLog(models.Model):
         scalar summaries.  No credentials are returned.
         """
         if not self.env.user.has_group('woow_line_base.group_line_manager'):
-            raise AccessError('Only LINE managers may backfill LINE Insight data.')
+            raise AccessError(self.env._('Only LINE managers may backfill LINE Insight data.'))
 
         date_values = self._parse_backfill_dates(dates)
         configs = self._backfill_configs(config_ids)
         if len(date_values) * len(configs) > self._MAX_BACKFILL_REQUESTS:
-            raise ValidationError(
-                'Too many Insight backfill requests (maximum %d config-date pairs).'
-                % self._MAX_BACKFILL_REQUESTS)
+            raise ValidationError(self.env._(
+                'Too many Insight backfill requests (maximum %(max)s config-date pairs).',
+                max=self._MAX_BACKFILL_REQUESTS))
 
         api = self.env['line.api.service']
         summaries = []
@@ -333,23 +333,23 @@ class LineInsightLog(models.Model):
     @api.model
     def _parse_backfill_dates(self, dates):
         if not isinstance(dates, (list, tuple)) or not dates:
-            raise ValidationError('dates must be a non-empty list of YYYY-MM-DD strings.')
+            raise ValidationError(self.env._('dates must be a non-empty list of YYYY-MM-DD strings.'))
         if len(dates) > self._MAX_BACKFILL_DATES:
-            raise ValidationError('At most %d dates may be backfilled at once.' %
-                                  self._MAX_BACKFILL_DATES)
+            raise ValidationError(self.env._('At most %(max)s dates may be backfilled at once.',
+                                             max=self._MAX_BACKFILL_DATES))
 
         today = self._tokyo_today()
         result = []
         seen = set()
         for value in dates:
             if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
-                raise ValidationError('Each date must use the YYYY-MM-DD format.')
+                raise ValidationError(self.env._('Each date must use the YYYY-MM-DD format.'))
             try:
                 date_val = datetime.strptime(value, '%Y-%m-%d').date()
             except ValueError as error:
-                raise ValidationError('Each date must be a valid calendar date.') from error
+                raise ValidationError(self.env._('Each date must be a valid calendar date.')) from error
             if date_val > today:
-                raise ValidationError('Future Asia/Tokyo dates cannot be backfilled.')
+                raise ValidationError(self.env._('Future Asia/Tokyo dates cannot be backfilled.'))
             if date_val not in seen:
                 seen.add(date_val)
                 result.append(date_val)
@@ -361,17 +361,19 @@ class LineInsightLog(models.Model):
         if config_ids is None:
             configs = config_model.search([('active', '=', True)])
             if not configs:
-                raise ValidationError('No active LINE configuration is available.')
+                raise ValidationError(self.env._('No active LINE configuration is available.'))
             return configs
 
         if not isinstance(config_ids, (list, tuple)) or not config_ids:
-            raise ValidationError('config_ids must be a non-empty list of active configuration IDs.')
+            raise ValidationError(self.env._(
+                'config_ids must be a non-empty list of active configuration IDs.'))
         if len(config_ids) > self._MAX_BACKFILL_CONFIGS:
-            raise ValidationError('At most %d configurations may be backfilled at once.' %
-                                  self._MAX_BACKFILL_CONFIGS)
+            raise ValidationError(self.env._(
+                'At most %(max)s configurations may be backfilled at once.',
+                max=self._MAX_BACKFILL_CONFIGS))
         if any(isinstance(config_id, bool) or not isinstance(config_id, int) or config_id <= 0
                for config_id in config_ids):
-            raise ValidationError('config_ids must contain positive integer IDs.')
+            raise ValidationError(self.env._('config_ids must contain positive integer IDs.'))
 
         requested_ids = list(dict.fromkeys(config_ids))
         configs = config_model.search([
@@ -379,5 +381,6 @@ class LineInsightLog(models.Model):
             ('active', '=', True),
         ])
         if set(configs.ids) != set(requested_ids):
-            raise ValidationError('Every requested LINE configuration must exist and be active.')
+            raise ValidationError(self.env._(
+                'Every requested LINE configuration must exist and be active.'))
         return configs

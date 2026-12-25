@@ -34,15 +34,15 @@ class LineLiffConfig(models.Model):
     類似 POS 的 pos.config 多門市架構。
     """
     _name = 'line.liff.config'
-    _description = 'LINE LIFF 設定檔'
+    _description = 'LINE LIFF Configuration'
     _order = 'sequence, id'
 
     # ── 基本 ──
-    name = fields.Char('名稱', required=True, help='例如「Mark Studio LINE」')
-    sequence = fields.Integer('排序', default=10)
-    active = fields.Boolean('啟用', default=True)
+    name = fields.Char('Name', required=True, help='e.g. "Mark Studio LINE"')
+    sequence = fields.Integer('Sequence', default=10)
+    active = fields.Boolean('Active', default=True)
     company_id = fields.Many2one(
-        'res.company', string='公司',
+        'res.company', string='Company',
         default=lambda self: self.env.company, required=True)
 
     # ── LINE Messaging API 憑證 ──
@@ -55,43 +55,55 @@ class LineLiffConfig(models.Model):
     login_channel_secret = fields.Char('Login Channel Secret', groups='base.group_system')
 
     # ── LIFF IDs ──
-    liff_id_member = fields.Char('LIFF ID - 會員中心',
-        help='用於 Portal 登入跳轉的 LIFF App ID')
-    liff_id_news = fields.Char('LIFF ID - 最新消息')
+    liff_id_member = fields.Char('LIFF ID - Member Center',
+        help='LIFF app ID used for the portal login redirect')
+    liff_id_news = fields.Char('LIFF ID - Latest News')
 
     # ── 店家資訊 ──
-    shop_name = fields.Char('店家名稱')
-    shop_address = fields.Char('店家地址')
-    shop_phone = fields.Char('店家電話')
-    shop_latitude = fields.Char('緯度')
-    shop_longitude = fields.Char('經度')
-    shop_opening_hours = fields.Char('營業時間')
+    shop_name = fields.Char('Store Name')
+    shop_address = fields.Char('Store Address')
+    shop_phone = fields.Char('Store Phone')
+    shop_latitude = fields.Char('Latitude')
+    shop_longitude = fields.Char('Longitude')
+    shop_opening_hours = fields.Char('Opening Hours')
 
     @api.constrains('shop_latitude', 'shop_longitude')
     def _check_shop_coordinates(self):
         for config in self:
             if (config.shop_latitude or config.shop_longitude) and not parse_shop_coordinates(
                     config.shop_latitude, config.shop_longitude):
-                raise ValidationError('店家緯度／經度必須是數字（緯度 -90～90、經度 -180～180），且兩者都要填。')
+                raise ValidationError(self.env._(
+                    'The store latitude / longitude must be numbers (latitude -90 to 90, '
+                    'longitude -180 to 180), and both must be filled in.'))
+
+    @api.model
+    def _default_contact_text(self):
+        """Reply to the rich menu's "contact us" button, in the site language.
+
+        Customers read this text, so a new configuration does not take the
+        language of the administrator who creates it.
+        """
+        return self.env['line.bridge']._with_message_lang(self).env._(
+            'Feel free to send us a message, our staff will be happy to help you!')
 
     # ── 行為設定 ──
-    auto_line_notify = fields.Boolean('自動 LINE 推播', default=False,
-        help='追蹤欄位變更時自動推播 LINE 通知')
-    admin_line_user_id = fields.Char('管理員 LINE User ID',
-        help='用於 Rich Menu 預覽')
-    rebook_path = fields.Char('重新預約路徑', default='/liff/redirect/book')
-    richmenu_contact_text = fields.Text('聯絡回覆文字',
-        default='歡迎直接傳訊息給我們，將由專人為您服務！')
+    auto_line_notify = fields.Boolean('Automatic LINE Push', default=False,
+        help='Automatically push a LINE notification when a tracked field changes')
+    admin_line_user_id = fields.Char('Administrator LINE User ID',
+        help='Used for the Rich Menu preview')
+    rebook_path = fields.Char('Rebooking Path', default='/liff/redirect/book')
+    richmenu_contact_text = fields.Text('Contact Reply Text',
+        default=lambda self: self._default_contact_text())
 
     # ── 好友統計（LINE Insight API 同步） ──
-    follower_count = fields.Integer('好友數', readonly=True)
-    target_reach = fields.Integer('可觸及人數', readonly=True)
-    blocked_count = fields.Integer('封鎖數', readonly=True)
-    follower_updated_at = fields.Datetime('統計更新時間', readonly=True)
+    follower_count = fields.Integer('Friend Count', readonly=True)
+    target_reach = fields.Integer('Reachable Users', readonly=True)
+    blocked_count = fields.Integer('Block Count', readonly=True)
+    follower_updated_at = fields.Datetime('Statistics Updated At', readonly=True)
 
     # ── 計算欄位（URL） ──
     webhook_url = fields.Char('Webhook URL', compute='_compute_urls')
-    liff_endpoint_news = fields.Char('最新消息端點', compute='_compute_urls')
+    liff_endpoint_news = fields.Char('Latest News Endpoint', compute='_compute_urls')
 
     def _compute_urls(self):
         base_url = self.env['ir.config_parameter'].sudo().get_param(
@@ -139,9 +151,10 @@ class LineLiffConfig(models.Model):
             if not rec.active:
                 continue
             if self.search_count([('active', '=', True), ('id', '!=', rec.id)]):
-                raise UserError(
-                    '本版本僅支援單一 LINE 官方帳號：已存在另一筆啟用中的 LINE 設定檔，'
-                    '請先停用/刪除舊設定檔，再啟用這一筆。')
+                raise UserError(self.env._(
+                    'This version supports a single LINE Official Account only: another active '
+                    'LINE configuration already exists. Please deactivate/delete the old '
+                    'configuration first, then activate this one.'))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -193,7 +206,7 @@ class LineLiffConfig(models.Model):
             ICP.set_param(param_key, value)
             synced += 1
         if synced:
-            _logger.info('LINE config %s: 已同步 %d 個參數到 ir.config_parameter',
+            _logger.info('LINE config %s: synced %d parameters to ir.config_parameter',
                          self.name, synced)
 
     # ── Helper 方法 ──
