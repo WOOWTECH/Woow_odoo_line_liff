@@ -4,7 +4,7 @@
         <field name="name">line.audience.tag.tree</field>
         <field name="model">line.audience.tag</field>
         <field name="arch" type="xml">
-            <list string="分眾標籤">
+            <list string="Audience Tags">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="color" widget="color_picker"/>
@@ -19,19 +19,19 @@
         <field name="name">line.audience.tag.form</field>
         <field name="model">line.audience.tag</field>
         <field name="arch" type="xml">
-            <form string="分眾標籤">
+            <form string="Audience Tags">
                 <header>
                     <button name="action_sync_to_line" type="object"
-                            string="同步到 LINE" class="btn-primary"
+                            string="Sync to LINE" class="btn-primary"
                             groups="woow_line_base.group_line_manager"/>
                     <button name="action_delete_from_line" type="object"
-                            string="從 LINE 刪除" class="btn-secondary"
+                            string="Delete from LINE" class="btn-secondary"
                             invisible="not line_audience_group_id"
                             groups="woow_line_base.group_line_manager"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="name" placeholder="標籤名稱"/></h1>
+                        <h1><field name="name" placeholder="Tag Name"/></h1>
                     </div>
                     <group>
                         <group>
@@ -45,7 +45,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="用戶" name="users">
+                        <page string="Users" name="users">
                             <field name="user_ids" widget="many2many_tags"
                                    />
                         </page>
@@ -56,7 +56,7 @@
     </record>
 
     <record id="action_line_audience_tag" model="ir.actions.act_window">
-        <field name="name">分眾標籤</field>
+        <field name="name">Audience Tags</field>
         <field name="res_model">line.audience.tag</field>
         <field name="view_mode">list,form</field>
     </record>

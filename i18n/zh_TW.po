@@ -1,0 +1,3515 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_odoo_line_liff
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 08:18+0000\n"
+"PO-Revision-Date: 2026-12-25 08:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Traditional, Taiwan)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "\" asks to be linked to"
+msgstr "」要求綁定到"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+msgid ""
+"\" asks to link the LINE account to your member record. If this was you, "
+"please use the link below within"
+msgstr "」要求把 LINE 帳號綁定到您的會員資料。 若是您本人操作，請在"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(area)s %(field)s (%(property)s)"
+msgstr "%(area)s%(field)s（%(property)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"%(area)s is outside the menu: x %(x)s + width %(width)s = %(total)s, menu "
+"width %(menu_width)s"
+msgstr "%(area)s超出選單範圍：x %(x)s + 寬 %(width)s = %(total)s，選單寬 %(menu_width)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"%(area)s is outside the menu: y %(y)s + height %(height)s = %(total)s, menu "
+"height %(menu_height)s"
+msgstr "%(area)s超出選單範圍：y %(y)s + 高 %(height)s = %(total)s，選單高 %(menu_height)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(area)s: the position cannot be negative (x %(x)s, y %(y)s)"
+msgstr "%(area)s的位置不能是負數（x %(x)s、y %(y)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"%(area)s: width and height must be greater than 0 (width %(width)s, height "
+"%(height)s)"
+msgstr "%(area)s的寬、高必須大於 0（寬 %(width)s、高 %(height)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "%(count)s users were synced to the LINE audience"
+msgstr "已同步 %(count)s 位用戶到 LINE Audience"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid ""
+"%(count)s users were synced to the LINE audience, but the old audience "
+"%(audience)s could not be deleted from LINE (%(error)s). Please delete it "
+"later in the LINE back office."
+msgstr ""
+"已同步 %(count)s 位用戶到 LINE Audience，但舊名單 %(audience)s 未能從 LINE "
+"刪除（%(error)s），請稍後到 LINE 後台刪除。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "%(date)s %(time)s"
+msgstr "%(date)s%(time)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "%(date)s all day"
+msgstr "%(date)s 全天"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(first)s, %(second)s"
+msgstr "%(first)s、%(second)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(first)s; %(second)s"
+msgstr "%(first)s；%(second)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "%(label)s: %(value)s"
+msgstr "%(label)s：%(value)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "%(month)s/%(day)s (%(weekday)s)"
+msgstr "%(month)s/%(day)s（%(weekday)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(position)s \"%(label)s\""
+msgstr "%(position)s「%(label)s」"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(text)s (HTTP %(status)s)"
+msgstr "%(text)s（HTTP %(status)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "%(used)s / %(total)s messages (%(left)s left)"
+msgstr "%(used)s / %(total)s 則（剩餘 %(left)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "%(used)s messages used (no limit)"
+msgstr "已用 %(used)s 則（無上限）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "%(where)s: %(reasons)s"
+msgstr "%(where)s：%(reasons)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid "(empty)"
+msgstr "（空白）"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "(member record)."
+msgstr "的會員資料。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "(not specified)"
+msgstr "(未指定)"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "+ New Configuration"
+msgstr "+新增設定檔"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ", please check that inbox."
+msgstr "。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid ""
+"<span class=\"col-lg-6 text-muted\">Automatically push a LINE notification "
+"when a tracked field changes</span>"
+msgstr "<span class=\"col-lg-6 text-muted\">追蹤欄位變更時自動推播 LINE 通知</span>"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid ""
+"<span class=\"col-lg-9 text-muted\">\n"
+"                                        This version supports a single LINE Official Account only. Please do not create a second active configuration.\n"
+"                                    </span>"
+msgstr ""
+"<span class=\"col-lg-9 text-muted\">\n"
+"                                        本版本僅支援單一 LINE 官方帳號，請勿建立第二筆啟用中的設定檔。\n"
+"                                    </span>"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "<span class=\"o_stat_text\">Contact</span>"
+msgstr "<span class=\"o_stat_text\">聯絡人</span>"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_form_line
+msgid "<span class=\"o_stat_text\">LINE</span>"
+msgstr "<span class=\"o_stat_text\">LINE</span>"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_richmenu
+msgid ""
+"A Rich Menu is the custom menu at the bottom of the LINE chat room; its "
+"buttons can link to all kinds of features."
+msgstr "Rich Menu 是 LINE 聊天室底部的自訂選單，可設定按鈕連結到各種功能。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "A targeted push (Narrowcast) needs at least one audience tag."
+msgstr "精準推播 (Narrowcast) 必須至少指定一個分眾標籤。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "API Credentials"
+msgstr "API 憑證"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_tree
+msgid "Accepted by API"
+msgstr "API 已受理"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__accepted
+msgid "Accepted by LINE"
+msgstr "LINE 已受理"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+msgid ""
+"Accepted by the API does not mean the recipient has read it. New logs only "
+"keep a message summary; older logs may still contain the original content."
+msgstr "API 受理不代表收件者已讀。新式日誌僅保存訊息摘要，歷史記錄可能仍含原內容。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Access Token"
+msgstr "Access Token"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__accountlink
+msgid "Account Link"
+msgstr "帳號連結"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid "Account security notice: email changed"
+msgstr "帳號安全通知：Email 已變更"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_needaction
+msgid "Action Needed"
+msgstr "需要採取行動"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_type
+msgid "Action Type"
+msgstr "動作類型"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__active
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__active
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__active
+msgid "Active"
+msgstr "啟用"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_ids
+msgid "Activities"
+msgstr "活動"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "活動異常圖示"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_state
+msgid "Activity State"
+msgstr "活動狀態"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "活動類型圖示"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_auto_reply
+msgid "Add a keyword auto-reply rule"
+msgstr "新增關鍵字自動回覆規則"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Address"
+msgstr "地址"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Administrator"
+msgstr "管理員"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Administrator LINE UID"
+msgstr "管理員 LINE UID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__admin_line_user_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_admin_line_user_id
+msgid "Administrator LINE User ID"
+msgstr "管理員 LINE User ID"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "After changing the menu to %(width)s×%(height)s: %(error)s"
+msgstr "選單改成 %(width)s×%(height)s 後，%(error)s"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_richmenu_alias
+msgid "Alias (old)"
+msgstr "Alias (舊)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__alias_id
+msgid "Alias ID"
+msgstr "別名 ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__alias_ids
+msgid "Aliases"
+msgstr "別名"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Aliases (tab switching)"
+msgstr "別名（Tab 切換）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "All individual pushes failed"
+msgstr "所有個別推播皆失敗"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Amount"
+msgstr "金額"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__result_state
+msgid ""
+"An HTTP timeout or network error means the result is unknown; it does not "
+"mean LINE did not deliver the message."
+msgstr "HTTP timeout/網路例外為結果未知，不代表 LINE 必然未送達。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Archive"
+msgstr "封存"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__archived
+msgid "Archived"
+msgstr "已封存"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Are you sure you want to delete it from LINE and archive it?"
+msgstr "確定要從 LINE 刪除並封存嗎？"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Are you sure you want to push this?"
+msgstr "確定要推播嗎？"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Area %(number)s"
+msgstr "第 %(number)s 格"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Article Title"
+msgstr "文章標題"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "At most %(max)s configurations may be backfilled at once."
+msgstr "一次最多回補 %(max)s 個設定檔。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "At most %(max)s dates may be backfilled at once."
+msgstr "一次最多回補 %(max)s 個日期。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件數目"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_audience_tag
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__push_audience_tag_ids
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__audience_tag_ids
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_audience_tag
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_tree
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Audience Tags"
+msgstr "分眾標籤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_audience_tag__line_audience_group_id
+msgid ""
+"Audience group ID on the LINE platform, filled in automatically when syncing"
+msgstr "LINE 平台上的 audience group ID，同步時自動填入"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Audience tag not synced or not set"
+msgstr "分眾標籤未同步或未指定"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__audio
+msgid "Audio"
+msgstr "音訊"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__author_id
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Author"
+msgstr "作者"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__auto_line_notify
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_auto_line_notify
+msgid "Automatic LINE Push"
+msgstr "自動 LINE 推播"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Automatic Push"
+msgstr "自動推播"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__auto_line_notify
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_config_settings__cfg_auto_line_notify
+msgid "Automatically push a LINE notification when a tracked field changes"
+msgstr "追蹤欄位變更時自動推播 LINE 通知"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__response_text
+msgid ""
+"Available placeholders: {shop_name}, {shop_phone}, {shop_address}, "
+"{shop_hours}"
+msgstr "可用佔位符：{shop_name}, {shop_phone}, {shop_address}, {shop_hours}"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_pages.py:0
+msgid "Back to list"
+msgstr "返回列表"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Basic Information"
+msgstr "基本資訊"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__beacon
+msgid "Beacon"
+msgstr "Beacon"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Behavior"
+msgstr "行為設定"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__blocks
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__blocked_count
+msgid "Block Count"
+msgstr "封鎖數"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Book Now"
+msgstr "立即預約"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking"
+msgstr "預約"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking Cancelled"
+msgstr "預約已取消"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Booking Cancelled - %(booking)s"
+msgstr "預約已取消 - %(booking)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking Confirmed"
+msgstr "預約確認"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Booking Details - %(booking)s"
+msgstr "預約詳情 - %(booking)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking No."
+msgstr "預約編號"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Booking Reminder"
+msgstr "預約提醒"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__chat_bar_text
+msgid "Bottom Button Text"
+msgstr "底部按鈕文字"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_broadcast
+msgid "Broadcast Delivered"
+msgstr "Broadcast 送達"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__push_method
+msgid ""
+"Broadcast: send to all friends (60 times/hour)\n"
+"Multicast: send to selected users in batches (200 times/second, 500 users each)\n"
+"Push: send to selected users one by one (200 times/second)\n"
+"Narrowcast: targeted push by audience tag (60 times/hour)"
+msgstr ""
+"Broadcast: 發給所有好友（60次/小時）\n"
+"Multicast: 批量發給指定用戶（200次/秒，每次500人）\n"
+"Push: 逐一發給指定用戶（200次/秒）\n"
+"Narrowcast: 按分眾標籤精準推播（60次/小時）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu_area__label
+msgid "Button name (for identification in the back office)"
+msgstr "按鈕名稱（用於後台辨識）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Cancel Booking"
+msgstr "取消預約"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Channel ID"
+msgstr "Channel ID"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Channel Secret"
+msgstr "Channel Secret"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid "Check Your Inbox"
+msgstr "請到信箱確認"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid "Check your inbox to confirm the link"
+msgstr "請到信箱確認綁定"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__click_rate
+msgid "Click Rate (%)"
+msgstr "點擊率 (%)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__clicks
+msgid "Clicks"
+msgstr "點擊數"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__color
+msgid "Color"
+msgstr "顏色"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置設定"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Configuration"
+msgstr "設定檔"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "Confirm LINE Account Link"
+msgstr "確認綁定 LINE 帳號"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "Confirm Link"
+msgstr "確認綁定"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__pending_bind_sent_at
+msgid "Confirmation Email Sent At"
+msgstr "確認信寄出時間"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Confirmed"
+msgstr "已確認"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_res_partner
+msgid "Contact"
+msgstr "聯絡人"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__pending_bind_partner_id
+msgid "Contact Pending Confirmation"
+msgstr "待確認綁定聯絡人"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__richmenu_contact_text
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_richmenu_contact_text
+msgid "Contact Reply Text"
+msgstr "聯絡回覆文字"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid "Contact the Store"
+msgstr "請聯絡店家"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_auto_reply__match_type__contains
+msgid "Contains"
+msgstr "包含"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__body
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Content"
+msgstr "內容"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__clipboard
+msgid "Copy Text"
+msgstr "複製文字"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_clipboard_text
+msgid "Copy Text (old)"
+msgstr "複製文字 (舊)"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "Could not connect to LINE (%(error)s)"
+msgstr "無法連線到 LINE（%(error)s）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "Could not create the user record"
+msgstr "無法建立用戶記錄"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid ""
+"Could not get a LINE token (both the ID token and the access token are "
+"empty)"
+msgstr "無法取得 LINE Token（ID Token 和 Access Token 皆為空）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "Could not get the LINE User ID"
+msgstr "無法取得 LINE User ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__image
+msgid "Cover Image"
+msgstr "封面圖片"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_liff_config
+msgid "Create your first LINE configuration"
+msgstr "建立您的第一個 LINE 設定檔"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_richmenu
+msgid "Create your first Rich Menu"
+msgstr "建立您的第一個 Rich Menu"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_news
+msgid "Create your first news article"
+msgstr "建立第一篇最新消息"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__create_date
+msgid "Created At"
+msgstr "建立時間"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Created and uploaded to LINE (%(menu)s)"
+msgstr "已成功建立並上傳到 LINE（%(menu)s）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__create_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__create_uid
+msgid "Created by"
+msgstr "建立人員"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__create_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__create_date
+msgid "Created on"
+msgstr "建立於"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Creating/updating the alias failed"
+msgstr "Alias 建立/更新失敗"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Credit Note"
+msgstr "折讓單"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__current_richmenu_id
+msgid "Current Rich Menu"
+msgstr "目前 Rich Menu"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__date
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_mode__date
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Date"
+msgstr "日期"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__datetimepicker
+msgid "Date Picker"
+msgstr "日期選擇"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_mode__datetime
+msgid "Date and Time"
+msgstr "日期時間"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__is_default
+msgid "Default Menu"
+msgstr "預設選單"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_auto_reply
+msgid ""
+"Define the message sent back automatically when a user sends a given "
+"keyword."
+msgstr "設定當用戶傳送特定關鍵字時，自動回覆的訊息內容。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+msgid "Delete from LINE"
+msgstr "從 LINE 刪除"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "Deleted from LINE"
+msgstr "已從 LINE 刪除"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Deleting the LINE Rich Menu failed: %(error)s"
+msgstr "刪除 LINE Rich Menu 失敗：%(error)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid ""
+"Deleting the audience from LINE failed: %(error)s. The audience is still on "
+"LINE and Odoo keeps its ID, so you can try again later."
+msgstr "從 LINE 刪除分眾名單失敗：%(error)s。名單仍保留在 LINE 上，Odoo 也保留它的編號，可以稍後再試一次。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_fetch_state
+msgid "Delivery Fetch Status"
+msgstr "送達抓取狀態"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Delivery Statistics"
+msgstr "送達統計"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__description
+msgid "Description"
+msgstr "說明"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.view_line_auto_reply_search
+msgid "Disabled"
+msgstr "已停用"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__display_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__state__draft
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__draft
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Draft"
+msgstr "草稿"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Due Date"
+msgstr "付款期限"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_liff_config
+msgid ""
+"Each configuration holds the complete setup of one LINE Official Account: "
+"API credentials, LIFF and store information."
+msgstr "每個設定檔代表一個 LINE 官方帳號的完整設定，包含 API 憑證、LIFF、店家資訊。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Each date must be a valid calendar date."
+msgstr "每個日期都必須是有效的日期。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Each date must use the YYYY-MM-DD format."
+msgstr "每個日期都必須使用 YYYY-MM-DD 格式。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__active
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.view_line_auto_reply_search
+msgid "Enabled"
+msgstr "啟用中"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Endpoint URL"
+msgstr "端點 URL"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+msgid "Endpoint URL (read-only)"
+msgstr "端點 URL（唯讀）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__error
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__error
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__error
+msgid "Error"
+msgstr "錯誤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__error_msg
+msgid "Error Message"
+msgstr "錯誤訊息"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__error_msg
+msgid "Error raised while handling this event"
+msgstr "處理此事件時發生的錯誤"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Event Cancelled"
+msgstr "活動已取消"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Event Invitation"
+msgstr "活動邀請"
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_event_log
+msgid "Event Logs"
+msgstr "事件記錄"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Event Reminder"
+msgstr "活動提醒"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__event_type
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Event Type"
+msgstr "事件類型"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Events"
+msgstr "事件"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_push_log
+msgid "Every push is recorded here automatically."
+msgstr "每次推播都會自動記錄在這裡。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Every requested LINE configuration must exist and be active."
+msgstr "指定的 LINE 設定檔都必須存在且為啟用中。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__broadcast
+msgid "Everyone (Broadcast)"
+msgstr "全員推播 (Broadcast)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_auto_reply__match_type__exact
+msgid "Exact Match"
+msgstr "完全比對"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_liff_config.py:0
+msgid "Feel free to send us a message, our staff will be happy to help you!"
+msgstr "歡迎直接傳訊息給我們，將由專人為您服務！"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__fetch_error_summary
+msgid "Fetch Error Summary"
+msgstr "抓取錯誤摘要"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__fetch_state
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Fetch Status"
+msgstr "抓取狀態"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Fetched Successfully"
+msgstr "抓取成功"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__file
+msgid "File"
+msgstr "檔案"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__follow
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Follow"
+msgstr "追蹤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_follower_ids
+msgid "Followers"
+msgstr "關注人"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "關注人（業務夥伴）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font awesome 圖示，例如，fa-task"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Form"
+msgstr "表單"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Fri"
+msgstr "五"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__followers
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__follower_count
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_tree
+msgid "Friend Count"
+msgstr "好友數"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__followers_fetch_state
+msgid "Friend Fetch Status"
+msgstr "好友抓取狀態"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Friends"
+msgstr "好友"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__raw_payload
+msgid "Full JSON of the LINE webhook event"
+msgstr "完整的 LINE Webhook 事件 JSON"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Future Asia/Tokyo dates cannot be backfilled."
+msgstr "不能回補未來的日期（以東京時區為準）。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "General"
+msgstr "基本"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_flex_factory
+msgid "Generic LINE Flex Message Factory"
+msgstr "通用 LINE Flex Message 工廠"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid ""
+"Go back to LINE and open the menu again; a new confirmation email will be "
+"sent."
+msgstr "請回到 LINE 重新開啟選單，系統會再寄一封新的確認信。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid ""
+"Go back to LINE and open the menu again; you will be logged in with this "
+"member record."
+msgstr "請回到 LINE 重新開啟選單，就會以這份會員資料登入。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Google Maps Navigation"
+msgstr "Google 地圖導航"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"Google Maps Navigation:\n"
+"%(url)s"
+msgstr ""
+"Google 地圖導航：\n"
+"%(url)s"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Group By"
+msgstr "分組"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__status_code
+msgid "HTTP Status Code"
+msgstr "HTTP 狀態碼"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__status_code
+msgid "HTTP status code returned by the LINE API"
+msgstr "LINE API 回傳的 HTTP 狀態碼"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__has_message
+msgid "Has Message"
+msgstr "有訊息"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__height
+msgid "Height"
+msgstr "高"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Hello %(name)s!"
+msgstr "%(name)s 您好！"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "Hello %(name)s,"
+msgstr "%(name)s 您好："
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Hello!"
+msgstr "您好！"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid ""
+"Hello! Welcome to {shop_name}\n"
+"Please feel free to ask us anything!"
+msgstr ""
+"您好！歡迎來到{shop_name}\n"
+"有任何問題歡迎隨時詢問！"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__operation_source__push
+msgid "High-level Push"
+msgstr "高階 Push"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "ID token verification failed"
+msgstr "ID Token 驗證失敗"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_exception_icon
+msgid "Icon"
+msgstr "圖示"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "用於指示異常活動的圖示。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "勾選代表有新訊息需要您留意。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_has_error
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "勾選代表有訊息發生傳送錯誤。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+msgid "If this was not you, please ignore this email; nothing will change."
+msgstr "若不是您本人操作，請忽略這封信，您的資料不會有任何變動。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ""
+"If you did not receive the email, or this is not your inbox, please contact "
+"the store to have the account linked."
+msgstr "沒有收到信，或這不是你的信箱，請聯絡店家協助綁定。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__image
+msgid "Image"
+msgstr "圖片"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__image_filename
+msgid "Image Filename"
+msgstr "圖片檔名"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"Image upload failed: %(error)s. The image must be a PNG or JPEG of 2500×1686"
+" or 2500×843, 1 MB at most."
+msgstr "圖片上傳失敗：%(error)s。圖片須為 2500×1686 或 2500×843、1 MB 以內的 PNG 或 JPEG。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__impressions
+msgid "Impressions"
+msgstr "曝光數"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid "Interaction Statistics"
+msgstr "互動統計"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid "Invalid Link"
+msgstr "連結無效"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Invoice"
+msgstr "發票"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__things
+msgid "IoT Device"
+msgstr "IoT 裝置"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_is_follower
+msgid "Is Follower"
+msgstr "是關注人"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__join
+msgid "Join Group"
+msgstr "加入群組"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__keyword
+msgid "Keyword"
+msgstr "關鍵字"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_auto_reply
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_auto_reply
+msgid "Keyword Auto Replies"
+msgstr "關鍵字自動回覆"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__keyword
+msgid "Keyword or regular expression to match"
+msgstr "比對的關鍵字或正規表達式"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LIFF App IDs"
+msgstr "LIFF App IDs"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_user__liff_config_id
+msgid "LIFF Configuration"
+msgstr "LIFF 設定檔"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__liff_id_news
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_liff_id_news
+msgid "LIFF ID - Latest News"
+msgstr "LIFF ID - 最新消息"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__liff_id_member
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_liff_id_member
+msgid "LIFF ID - Member Center"
+msgstr "LIFF ID - 會員中心"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LIFF Settings"
+msgstr "LIFF 設定"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__liff_id_member
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_config_settings__cfg_liff_id_member
+msgid "LIFF app ID used for the portal login redirect"
+msgstr "用於 Portal 登入跳轉的 LIFF App ID"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "LIFF initialization failed"
+msgstr "LIFF 初始化失敗"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_tree_line
+msgid "LINE"
+msgstr "LINE"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__line_alias_id
+msgid "LINE Alias ID"
+msgstr "LINE Alias ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__line_audience_group_id
+msgid "LINE Audience Group ID"
+msgstr "LINE Audience Group ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_audience_tag
+msgid "LINE Audience Tag"
+msgstr "LINE 分眾標籤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_bridge_root
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LINE Bridge"
+msgstr "LINE 整合"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_bridge
+msgid "LINE Business Event Hook Hub"
+msgstr "LINE 業務事件 Hook 中樞"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_liff_config
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__config_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__line_liff_config_id
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_liff_config
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_list
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LINE Configuration"
+msgstr "LINE 設定檔"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_event_log
+#: model:ir.model,name:woow_odoo_line_liff.model_line_event_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_tree
+msgid "LINE Event Log"
+msgstr "LINE 事件記錄"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_flex_template
+msgid "LINE Flex Message Template Factory"
+msgstr "LINE Flex Message 模板工廠"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_auto_reply
+msgid "LINE Keyword Auto Reply"
+msgstr "LINE 關鍵字自動回覆"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_liff_config
+msgid "LINE LIFF Configuration"
+msgstr "LINE LIFF 設定檔"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_user__liff_config_id
+msgid "LINE LIFF configuration this user came from"
+msgstr "此用戶來自的 LINE LIFF 設定檔"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_partner__has_line_bound
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_users__has_line_bound
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_search_line
+msgid "LINE Linked"
+msgstr "已綁定 LINE"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "LINE Login"
+msgstr "LINE Login"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_partner_view_search_line
+msgid "LINE Not Linked"
+msgstr "未綁定 LINE"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "LINE Official Account"
+msgstr "LINE 官方帳號"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "LINE Push"
+msgstr "LINE 推播"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_push_count
+msgid "LINE Push Count"
+msgstr "LINE 推播次數"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_push_log
+#: model:ir.model,name:woow_odoo_line_liff.model_line_push_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_tree
+msgid "LINE Push Log"
+msgstr "LINE 推播記錄"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_richmenu
+msgid "LINE Rich Menu"
+msgstr "LINE Rich Menu"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__line_richmenu_id
+msgid "LINE Rich Menu ID"
+msgstr "LINE Rich Menu ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_insight_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_tree
+msgid "LINE Statistics"
+msgstr "LINE 統計紀錄"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__user_ids
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__line_user_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__line_user_id
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_users
+msgid "LINE User"
+msgstr "LINE 用戶"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu__config_id
+msgid "LINE configuration this Rich Menu belongs to"
+msgstr "此 Rich Menu 屬於的 LINE 設定檔"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "LINE refused to create the rich menu: %(error)s"
+msgstr "LINE 拒絕建立圖文選單：%(error)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "LINE responded %(status)s"
+msgstr "LINE 回應 %(status)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "LINE responded %(status)s: %(message)s"
+msgstr "LINE 回應 %(status)s：%(message)s"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid "LINE user \""
+msgstr "LINE 使用者「"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__line_user_id
+msgid "LINE user who triggered this event"
+msgstr "觸發此事件的 LINE 用戶"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.portal_my_security_line
+msgid "LINE users can leave this empty"
+msgstr "LINE 用戶可留空"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__event_type
+msgid "LINE webhook event type"
+msgstr "LINE Webhook 事件類型"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_event_log
+msgid "LINE webhook events are recorded here automatically."
+msgstr "LINE Webhook 事件會自動記錄在這裡。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.server,name:woow_odoo_line_liff.ir_cron_line_insight_ir_actions_server
+msgid "LINE: Fetch Daily Statistics"
+msgstr "LINE: 每日統計抓取"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__label
+msgid "Label"
+msgstr "標籤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__size__full
+msgid "Large (2500×1686)"
+msgstr "大 (2500×1686)"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Last 30 Days"
+msgstr "近 30 天"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Last 7 Days"
+msgstr "近 7 天"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__last_fetch_attempt_at
+msgid "Last Attempt"
+msgstr "最後嘗試時間"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__last_fetch_success_at
+msgid "Last Full Success"
+msgstr "最後完整成功時間"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+msgid "Last Push"
+msgstr "最近推播"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_last_push_method
+msgid "Last Push Method"
+msgstr "最近推播方式"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_last_push_sent
+msgid "Last Push Recipients"
+msgstr "最近送達人數"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__line_last_push
+msgid "Last Push Time"
+msgstr "最近推播時間"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__write_uid
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__write_date
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__write_date
+msgid "Last Updated on"
+msgstr "最後更新於"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_pages.py:0
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_news
+#: model:ir.model,name:woow_odoo_line_liff.model_line_news
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_news
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Latest News"
+msgstr "最新消息"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Latest News - %(title)s"
+msgstr "最新消息 - %(title)s"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__liff_endpoint_news
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_liff_endpoint_news
+msgid "Latest News Endpoint"
+msgstr "最新消息端點"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_latitude
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_latitude
+msgid "Latitude"
+msgstr "緯度"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__leave
+msgid "Leave Group"
+msgstr "離開群組"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Leave empty = all current followers"
+msgstr "留空 = 所有追蹤中的用戶"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid "Link Completed"
+msgstr "綁定完成"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__card_url
+msgid ""
+"Link of the \"Read More\" button on the LINE Flex card (filled in on "
+"creation, can be changed)"
+msgstr "LINE Flex 卡片「閱讀全文」按鈕連結（建立時自動填入，可自行修改）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__linked_user_count
+msgid "Linked User Count"
+msgstr "綁定用戶數"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Linked Users"
+msgstr "綁定用戶"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Linked to your LINE account, please check it"
+msgstr "已綁定到您的 LINE 帳號，請查看"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Linking failed, please check that the LINE User ID is correct"
+msgstr "綁定失敗，請確認 LINE User ID 正確"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__location
+msgid "Location"
+msgstr "位置"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Logging in..."
+msgstr "正在登入中..."
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "Login Change Notice"
+msgstr "登入帳號變更通知"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__login_channel_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_login_channel_id
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Login Channel ID"
+msgstr "Login Channel ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__login_channel_secret
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_login_channel_secret
+msgid "Login Channel Secret"
+msgstr "Login Channel Secret"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Login Secret"
+msgstr "Login Secret"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Login failed"
+msgstr "登入失敗"
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_logs
+msgid "Logs"
+msgstr "記錄"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_longitude
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_longitude
+msgid "Longitude"
+msgstr "經度"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__operation_source__push_message
+msgid "Low-level Push Message"
+msgstr "低階 Push Message"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__sequence
+msgid "Lower numbers have higher priority"
+msgstr "數字越小優先度越高"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__match_type
+msgid "Match Type"
+msgstr "比對方式"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Member Center"
+msgstr "會員中心"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__memberjoined
+msgid "Member Joined"
+msgstr "成員加入"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__memberleft
+msgid "Member Left"
+msgstr "成員離開"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Menu"
+msgstr "選單"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__image
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Menu Image"
+msgstr "選單圖片"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__message
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Message"
+msgstr "訊息"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_has_error
+msgid "Message Delivery error"
+msgstr "訊息遞送錯誤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_mail_notification
+msgid "Message Notifications"
+msgstr "訊息通知"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__messages
+msgid "Message Summary"
+msgstr "訊息摘要"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+msgid "Message Summary / Historical Content"
+msgstr "訊息摘要／歷史內容"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Message Text"
+msgstr "訊息文字"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_text
+msgid "Message Text (old)"
+msgstr "訊息文字 (舊)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__message_type
+msgid "Message Type"
+msgstr "訊息類型"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__message_type
+msgid "Message subtype when the event type is message"
+msgstr "當事件類型為 message 時的訊息子類型"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_ids
+msgid "Messages"
+msgstr "訊息"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Messaging API"
+msgstr "Messaging API"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__messaging_access_token
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_messaging_access_token
+msgid "Messaging Access Token"
+msgstr "Messaging Access Token"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__messaging_channel_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_messaging_channel_id
+msgid "Messaging Channel ID"
+msgstr "Messaging Channel ID"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__messaging_channel_secret
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_messaging_channel_secret
+msgid "Messaging Channel Secret"
+msgstr "Messaging Channel Secret"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Missing Configuration"
+msgstr "缺設定檔歸屬"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_api.py:0
+msgid "Missing ID token"
+msgstr "缺少 ID Token"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_mode
+msgid "Mode"
+msgstr "模式"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Mon"
+msgstr "一"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_multicast
+msgid "Multicast Delivered"
+msgstr "Multicast 送達"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "My Account"
+msgstr "我的帳戶"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "我的活動截止時間"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "My Bookings"
+msgstr "我的預約"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__name
+msgid "Name"
+msgstr "名稱"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_narrowcast
+msgid "Narrowcast Delivered"
+msgstr "Narrowcast 送達"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Needs Attention"
+msgstr "需要注意"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__messages
+msgid ""
+"New push logs only keep the number and types of messages, not the full "
+"content."
+msgstr "新式 push 日誌只保存 messages 數量與類型，不保存完整內容。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "下一活動截止日期"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_summary
+msgid "Next Activity Summary"
+msgstr "下一活動摘要"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_type_id
+msgid "Next Activity Type"
+msgstr "下一活動類型"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "No active LINE configuration is available."
+msgstr "沒有啟用中的 LINE 設定檔。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_event_log
+msgid "No event logs yet"
+msgstr "尚無事件記錄"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "No matching push recipients"
+msgstr "沒有符合條件的推播對象"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_push_log
+msgid "No push logs yet"
+msgstr "尚無推播記錄"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "No users to sync"
+msgstr "沒有可同步的用戶"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Not Accepted / Needs Review"
+msgstr "未受理／需檢查"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__not_attempted
+msgid "Not Sent"
+msgstr "未發送"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_bridge.py:0
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid "Notification"
+msgstr "通知"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_needaction_counter
+msgid "Number of Actions"
+msgstr "動作數量"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_has_error_counter
+msgid "Number of errors"
+msgstr "錯誤數量"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要採取行動的訊息數目"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "有發送錯誤的郵件數量"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_page
+msgid ""
+"Once linked, this LINE account can see the orders, bookings and "
+"notifications of this member. If this was not you, simply close this page."
+msgstr "綁定後，這個 LINE 帳號就能查看此會員的訂單、預約與通知。若不是你本人操作，請直接關閉此頁。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__push
+msgid "One by One (Push)"
+msgstr "個別推播 (Push)"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "Only LINE managers can send test messages."
+msgstr "只有 LINE 管理員可以發送測試訊息。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "Only LINE managers may backfill LINE Insight data."
+msgstr "只有 LINE 管理員可以回補 LINE Insight 資料。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__liff_portal
+msgid "Open Portal Page"
+msgstr "開啟 Portal 頁面"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__uri
+msgid "Open URL"
+msgstr "開啟 URL"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__selected
+msgid "Open by Default"
+msgstr "預設展開"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_opening_hours
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_opening_hours
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Opening Hours"
+msgstr "營業時間"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__other
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__other
+msgid "Other"
+msgstr "其他"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__out_of_service
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__out_of_service
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__out_of_service
+msgid "Out of service"
+msgstr "服務停用"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__partial
+msgid "Partial"
+msgstr "部分完成"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "Password Change Notice"
+msgstr "密碼變更通知"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Paste into the LINE Developer Console"
+msgstr "貼到 LINE Developer Console"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Pay Now"
+msgstr "立即付款"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Payment Required"
+msgstr "待付款通知"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Phone"
+msgstr "電話"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Place"
+msgstr "地點"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid "Please contact the store to link your account"
+msgstr "請聯絡店家協助綁定"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please define at least one tap area"
+msgstr "請至少定義一個觸按區域"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please enter the LINE User ID of the administrator in the settings"
+msgstr "請在設定中填入管理員的 LINE User ID"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Please publish the article before pushing it"
+msgstr "請先發佈文章再推播"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid "Please send us a message and our staff will help you."
+msgstr "請直接傳訊息給我們，由專人協助處理。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid ""
+"Please tap \"Book Now\" in the menu below, or go directly to our booking "
+"page"
+msgstr "請點擊下方選單的「立即預約」，或直接前往我們的預約頁面"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please upload it to LINE first"
+msgstr "請先上傳到 LINE"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Please upload the menu image"
+msgstr "請上傳選單圖片"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"Pointing the alias \"%(alias)s\" to the new menu failed. This re-upload was "
+"cancelled and the old menu is unchanged."
+msgstr "別名「%(alias)s」改指到新選單失敗，已取消這次重新上傳，舊選單維持不變。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_portal_path
+msgid "Portal Path (old)"
+msgstr "Portal 路徑 (舊)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__postback
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__postback
+msgid "Postback"
+msgstr "Postback"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Postback Data"
+msgstr "Postback 資料"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_data
+msgid "Postback Data (old)"
+msgstr "Postback Data (舊)"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Preview (link to the administrator)"
+msgstr "預覽（綁定到管理員）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__sequence
+msgid "Priority"
+msgstr "優先順序"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__processed
+msgid "Processed"
+msgstr "已處理"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Publish"
+msgstr "確認發佈"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__is_published
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__state__published
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Published"
+msgstr "已發佈"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__published_date
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Published Date"
+msgstr "發佈日期"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+msgid "Push Count"
+msgstr "推播次數"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_push
+msgid "Push Delivered"
+msgstr "Push 送達"
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_push_log
+msgid "Push Logs"
+msgstr "推播記錄"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__push_method
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_tree
+msgid "Push Method"
+msgstr "推播方式"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__push_target_ids
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Push Recipients"
+msgstr "推播對象"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Push Settings"
+msgstr "推播設定"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Push failed, please check the system log"
+msgstr "推播失敗，請查看系統日誌"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Push failed: %(error)s"
+msgstr "推播失敗：%(error)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid ""
+"Push failed: the LINE API returned an error. Please check the access token "
+"or use Multicast instead"
+msgstr "推播失敗：LINE API 回傳錯誤，請檢查 Access Token 或改用 Multicast"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Push to LINE"
+msgstr "推播到 LINE"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+msgid "Pushed"
+msgstr "已推播"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Pushed to %(sent)s friends via %(method)s (push no. %(count)s)"
+msgstr "已透過%(method)s推播給 %(sent)s 位好友（第 %(count)s 次）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Pushed to all friends via %(method)s (push no. %(count)s)"
+msgstr "已透過%(method)s推播給所有好友（第 %(count)s 次）"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Pushes"
+msgstr "推播"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Quota / Push History"
+msgstr "配額 / 推播紀錄"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Quota This Month"
+msgstr "本月配額"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__quota_display
+msgid "Quota Usage"
+msgstr "配額使用量"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Quotation"
+msgstr "報價單"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__raw_payload
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_form
+msgid "Raw Payload"
+msgstr "原始 Payload"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Re-upload to LINE"
+msgstr "重新上傳到 LINE"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__targeted_reaches
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__target_reach
+msgid "Reachable Users"
+msgstr "可觸及人數"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Read More"
+msgstr "閱讀全文"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__card_url
+msgid "Read More URL"
+msgstr "閱讀全文 URL"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__ready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__ready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__ready
+msgid "Ready"
+msgstr "就緒"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Reason"
+msgstr "原因"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__rebook_path
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_rebook_path
+msgid "Rebooking Path"
+msgstr "重新預約路徑"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__push_target_ids
+msgid ""
+"Recipients in Multicast / Push mode. Leave empty to send to all current "
+"followers."
+msgstr "Multicast / Push 模式的推播目標。留空則發給所有追蹤中的用戶。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Redirecting to LINE login..."
+msgstr "正在跳轉 LINE 登入..."
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_auto_reply__match_type__regex
+msgid "Regular Expression"
+msgstr "正規表達式"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__failed
+msgid "Rejected by LINE"
+msgstr "LINE 明確拒絕"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_reply
+msgid "Reply Delivered"
+msgstr "Reply 送達"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_auto_reply__response_text
+msgid "Reply Text"
+msgstr "回覆文字"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Reset to Draft"
+msgstr "退回草稿"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__response_body
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_form
+msgid "Response Body"
+msgstr "回應內容"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__response_body
+msgid "Response body returned by the LINE API"
+msgstr "LINE API 回傳的 response body"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__activity_user_id
+msgid "Responsible User"
+msgstr "責任使用者"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__result_state
+msgid "Result"
+msgstr "結果狀態"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_push_log__result_state__unknown
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Result Unknown"
+msgstr "結果未知"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_richmenu
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_alias__richmenu_id
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__richmenu_id
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_richmenu
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_tree
+msgid "Rich Menu"
+msgstr "Rich Menu"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_richmenu_alias
+#: model:ir.model,name:woow_odoo_line_liff.model_line_richmenu_alias
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_alias_view_tree
+msgid "Rich Menu Alias"
+msgstr "Rich Menu 別名"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_line_richmenu_area
+msgid "Rich Menu Tap Area"
+msgstr "Rich Menu 觸按區域"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_auto_reply__config_id
+msgid "Rule reserved for this configuration (empty = global rule)"
+msgstr "指定設定檔專用規則（留空=全域規則）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "簡訊傳送錯誤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_insight_log__fetch_error_summary
+msgid "Safe summary without credentials or raw API responses."
+msgstr "不含憑證或 API 原始回應內容的安全摘要。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Sales Order"
+msgstr "銷售訂單"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Sat"
+msgstr "六"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Search Event Logs"
+msgstr "搜尋事件記錄"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Search Push Logs"
+msgstr "搜尋推播記錄"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Select audience groups"
+msgstr "選擇分眾群組"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Select the LINE configuration to view/edit, or add a new one"
+msgstr "選擇要檢視/編輯的 LINE 設定檔，或新增一個"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Select the LINE users to link"
+msgstr "選擇要綁定的 LINE 用戶"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__multicast
+msgid "Selected Users (Multicast)"
+msgstr "指定推播 (Multicast)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__message
+msgid "Send Message"
+msgstr "傳送訊息"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_user_view_form_bridge
+msgid "Send Test Message"
+msgstr "發送測試訊息"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__operation_source
+msgid ""
+"Sending entry point recorded by line.api.service; may be empty on older "
+"logs."
+msgstr "由 line.api.service 記錄的發送入口；舊有記錄可為空。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "Sent as a targeted push (audience: %(audience)s, push no. %(count)s)"
+msgstr "已透過精準推播送出（分眾：%(audience)s，第 %(count)s 次）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__sequence
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__sequence
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__sequence
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__sequence
+msgid "Sequence"
+msgstr "排序"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Service"
+msgstr "服務"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Set as Default"
+msgstr "設為預設"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Setting the default Rich Menu failed"
+msgstr "設定預設 Rich Menu 失敗"
+
+#. module: woow_odoo_line_liff
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_config
+msgid "Settings"
+msgstr "設定"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_form
+msgid "Short summary (shown on the list page)"
+msgstr "簡短摘要（在列表頁顯示）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__summary
+msgid "Short summary shown on the list page"
+msgstr "在列表頁顯示的簡短摘要"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__size
+msgid "Size"
+msgstr "尺寸"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__size__compact
+msgid "Small (2500×843)"
+msgstr "小 (2500×843)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__operation_source
+msgid "Source"
+msgstr "發送來源"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Stage"
+msgstr "階段"
+
+#. module: woow_odoo_line_liff
+#: model:ir.actions.act_window,name:woow_odoo_line_liff.action_line_insight_log
+#: model:ir.ui.menu,name:woow_odoo_line_liff.menu_line_insight_log
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_search
+msgid "Statistics"
+msgstr "統計紀錄"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__follower_updated_at
+msgid "Statistics Updated At"
+msgstr "統計更新時間"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__state
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__state
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_news_view_search
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_push_log_view_search
+msgid "Status"
+msgstr "狀態"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"根據活動的狀態 \n"
+" 逾期：已經超過截止日期 \n"
+" 現今：活動日期是當天 \n"
+" 計劃：未來活動。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__sticker
+msgid "Sticker"
+msgstr "貼圖"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_address
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_address
+msgid "Store Address"
+msgstr "店家地址"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Store Information"
+msgstr "店家資訊"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_name
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_name
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Store Name"
+msgstr "店家名稱"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__shop_phone
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_shop_phone
+msgid "Store Phone"
+msgstr "店家電話"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Store location"
+msgstr "店家位置"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid "Store location: %(name)s"
+msgstr "店家位置：%(name)s"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_push_log__success
+msgid "Success"
+msgstr "成功"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__summary
+msgid "Summary"
+msgstr "摘要"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Sun"
+msgstr "日"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_type__richmenuswitch
+msgid "Switch Rich Menu"
+msgstr "切換 Rich Menu"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Switch Target"
+msgstr "切換目標"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "Sync failed, please check the access token"
+msgstr "同步失敗，請檢查 Access Token"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_alias_view_tree
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Sync to LINE"
+msgstr "同步到 LINE"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__name
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+msgid "Tag Name"
+msgstr "標籤名稱"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu__area_ids
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Tap Areas"
+msgstr "觸按區域"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"Tap the link to book again:\n"
+"%(url)s"
+msgstr ""
+"請點擊連結重新預約：\n"
+"%(url)s"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"Tap the link to open %(page)s:\n"
+"%(url)s"
+msgstr ""
+"請點擊連結前往%(page)s：\n"
+"%(url)s"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__line_user_id
+msgid "Target LINE user of the push (may be empty for multicast/broadcast)"
+msgstr "推播目標 LINE 用戶（multicast/broadcast 時可為空）"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__push_audience_tag_ids
+msgid "Target audience groups in Narrowcast mode"
+msgstr "Narrowcast 模式的目標分眾群組"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_news__push_method__narrowcast
+msgid "Targeted (Narrowcast)"
+msgstr "精準推播 (Narrowcast)"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "Test message sent"
+msgstr "已發送測試訊息"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__text
+msgid "Text"
+msgstr "文字"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_event_log__text_content
+msgid "Text Content"
+msgstr "文字內容"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__text_content
+msgid "Text content when the message type is text"
+msgstr "當訊息類型為 text 時的文字內容"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu__chat_bar_text
+msgid "Text shown at the bottom of the chat room"
+msgstr "聊天室底部顯示的文字"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid ""
+"Thank you for adding us as a friend on LINE!\n"
+"Tap a button below to get started."
+msgstr ""
+"感謝您加入我們的 LINE 好友！\n"
+"點擊下方按鈕開始使用服務。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "The LIFF ID is not configured"
+msgstr "LIFF ID 未設定"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "The LIFF SDK could not be loaded"
+msgstr "LIFF SDK 載入失敗"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_user__pending_bind_partner_id
+msgid ""
+"The LINE email matches this existing contact; they are linked only after "
+"confirmation by email"
+msgstr "LINE email 對應到這位既有聯絡人；收信確認後才會綁定"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_news.py:0
+msgid "The LINE narrowcast call failed"
+msgstr "LINE narrowcast 呼叫失敗"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.constraint,message:woow_odoo_line_liff.constraint_line_richmenu_alias_alias_id_unique
+msgid "The alias ID must be unique"
+msgstr "別名 ID 必須唯一"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_contact_store
+msgid ""
+"The email of this LINE account matches an existing account, so it cannot be "
+"linked automatically."
+msgstr "這個 LINE 帳號的 email 對應到既有的帳號資料，目前無法自動完成綁定。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ""
+"The email of this LINE account matches an existing member record. To protect"
+" the account, we have sent a confirmation email to"
+msgstr "這個 LINE 帳號的 email 對應到既有的會員資料。為了保護帳號安全，我們寄了一封確認信到"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/res_partner.py:0
+msgid ""
+"The email of your account was changed from %(old)s to %(new)s. If you did "
+"not do this, please contact the administrator immediately."
+msgstr "您的帳號 Email 已由 %(old)s 改為 %(new)s。若不是您本人操作，請立即聯絡管理員。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_result
+msgid "The link is invalid or has expired"
+msgstr "連結無效或已過期"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid ""
+"The login verification has expired. Please close this page and tap the LINE "
+"menu again."
+msgstr "登入驗證已過期，請關閉此頁後重新點選 LINE 選單。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"The new menu was created and uploaded (%(new)s) and the aliases now point to"
+" it. Because %(reason)s, the old menu on LINE (%(old)s) is kept for now, so "
+"people still on the old menu keep a working menu."
+msgstr ""
+"已建立並上傳新選單（%(new)s），別名已改指到新選單；因為%(reason)s，LINE "
+"上的舊選單（%(old)s）先保留，還停在舊選單上的人仍有選單可用。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "The new password and its confirmation must be identical."
+msgstr "新密碼與確認密碼必須相同。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "The old menu on LINE will be deleted and created again. Are you sure?"
+msgstr "將刪除 LINE 上的舊選單並重新建立，確定嗎？"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "The regular expression cannot be empty"
+msgstr "正規表達式不可為空"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid ""
+"The regular expression is invalid or exceeds the safe work limit; simplify "
+"the quantifiers or use Contains / Exact Match instead"
+msgstr "正規表達式無效或超過安全工作量上限；請簡化量詞或改用包含／完全比對"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "The regular expression is too long (more than %(max)s characters)"
+msgstr "正規表達式過長（超過 %(max)s 字元）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "The related Rich Menu has not been uploaded to LINE yet"
+msgstr "關聯的 Rich Menu 尚未上傳到 LINE"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_liff_config.py:0
+msgid ""
+"The store latitude / longitude must be numbers (latitude -90 to 90, "
+"longitude -180 to 180), and both must be filled in."
+msgstr "店家緯度／經度必須是數字（緯度 -90～90、經度 -180～180），且兩者都要填。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.constraint,message:woow_odoo_line_liff.constraint_line_insight_log_date_config_unique
+msgid "There can be only one statistics record per day and configuration"
+msgstr "同一天同一設定檔只能有一筆統計"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_pages.py:0
+msgid "There is no news at the moment"
+msgstr "目前沒有最新消息"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_form
+msgid ""
+"This Insight record has not been fully verified yet; values that are not "
+"shown must not be read as a valid 0."
+msgstr "此筆 Insight 資料尚未驗證完成；未顯示的數值不可視為有效的 0。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "This area"
+msgstr "這一格"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid ""
+"This audience no longer exists on LINE; the link in Odoo has been cleared"
+msgstr "LINE 上已不存在這份名單，已清除 Odoo 裡的連結"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+msgid ""
+"This booking cannot be cancelled (it may already be cancelled or not exist)"
+msgstr "此預約無法取消（可能已取消或不存在）"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.portal_my_details_line_staff_contact
+msgid ""
+"This contact is also a back-office account. Please log in to the back office"
+" to change the name and email."
+msgstr "這個聯絡人也是後台帳號，名字和 Email 請登入後台修改。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"This contact is also a back-office account. Please log in to the back office"
+" to change the name and email; the phone and address can be changed here."
+msgstr "這個聯絡人也是後台帳號，名字和 Email 請登入後台修改；電話、地址可以在這裡改。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"This email is already used by another account, please use a different email "
+"address."
+msgstr "此 Email 已被其他帳號使用，請使用其他 Email 地址。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_user.py:0
+msgid "This is a test message"
+msgstr "這是測試訊息"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_liff_config.py:0
+msgid ""
+"This version supports a single LINE Official Account only: another active "
+"LINE configuration already exists. Please deactivate/delete the old "
+"configuration first, then activate this one."
+msgstr "本版本僅支援單一 LINE 官方帳號：已存在另一筆啟用中的 LINE 設定檔，請先停用/刪除舊設定檔，再啟用這一筆。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Thu"
+msgstr "四"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu_area__action_mode__time
+msgid "Time"
+msgstr "時間"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_insight_log__last_fetch_success_at
+msgid ""
+"Time at which both the delivery and the friend Insight APIs returned ready."
+msgstr "送達及好友兩個 Insight API 均回傳 ready 的時間。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__title
+msgid "Title"
+msgstr "標題"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid ""
+"Too many Insight backfill requests (maximum %(max)s config-date pairs)."
+msgstr "Insight 回補要求過多（最多 %(max)s 組設定檔與日期）。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_insight_log__delivery_total
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_insight_log_view_tree
+msgid "Total Delivered"
+msgstr "總送達"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Tue"
+msgstr "二"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "記錄的異常活動的類型。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "URL"
+msgstr "網址"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_uri
+msgid "URL (old)"
+msgstr "URL (舊)"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu_area__action_value
+msgid ""
+"URL → full URL\n"
+"Portal → path such as /home, /book\n"
+"Message → text to send\n"
+"Postback → data string\n"
+"Date Picker → data string\n"
+"Switch Menu → target alias ID\n"
+"Copy Text → content to copy"
+msgstr ""
+"URL → 完整網址\n"
+"Portal → 路徑如 /home、/book\n"
+"訊息 → 發送的文字\n"
+"Postback → data 字串\n"
+"日期選擇 → data 字串\n"
+"切換 Menu → 目標別名 ID\n"
+"複製文字 → 要複製的內容"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__unfollow
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "Unfollow"
+msgstr "取消追蹤"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__unknown
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__unknown
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__unknown
+msgid "Unknown / unverified"
+msgstr "未知／未驗證"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__delivery_fetch_state__unready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__fetch_state__unready
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_insight_log__followers_fetch_state__unready
+msgid "Unready"
+msgstr "尚未就緒"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__unsend
+msgid "Unsend Message"
+msgstr "收回訊息"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Unset Default"
+msgstr "取消預設"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Unsetting the default Rich Menu failed"
+msgstr "取消預設 Rich Menu 失敗"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "Unsetting the default Rich Menu failed; the menu was not archived"
+msgstr "取消預設 Rich Menu 失敗，未封存本地選單"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "Upload to LINE"
+msgstr "上傳到 LINE"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_richmenu__state__uploaded
+msgid "Uploaded"
+msgstr "已上傳"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__admin_line_user_id
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_config_settings__cfg_admin_line_user_id
+msgid "Used for the Rich Menu preview"
+msgstr "用於 Rich Menu 預覽"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model,name:woow_odoo_line_liff.model_res_users
+msgid "User"
+msgstr "使用者"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_audience_tag__user_count
+msgid "User Count"
+msgstr "用戶數"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_audience_tag_view_form
+msgid "Users"
+msgstr "用戶"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "Valid Until"
+msgstr "有效期限"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__action_value
+msgid "Value"
+msgstr "值"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Verifying again..."
+msgstr "重新驗證中..."
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/liff_redirect.py:0
+msgid "Verifying your identity..."
+msgstr "正在驗證身份..."
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__message_type__video
+msgid "Video"
+msgstr "影片"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields.selection,name:woow_odoo_line_liff.selection__line_event_log__event_type__videoplaycomplete
+msgid "Video Play Complete"
+msgstr "影片播放完成"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "View Details"
+msgstr "查看詳情"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.res_config_settings_view_form_line_bridge
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_liff_config__webhook_url
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_res_config_settings__cfg_webhook_url
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_news__website_message_ids
+msgid "Website Messages"
+msgstr "網站資訊"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_news__website_message_ids
+msgid "Website communication history"
+msgstr "網站溝通記錄"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Wed"
+msgstr "三"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/webhook.py:0
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Welcome to %(shop)s"
+msgstr "歡迎來到%(shop)s"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_partner__has_line_bound
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_res_users__has_line_bound
+msgid "Whether at least one following LINE account is linked"
+msgstr "是否已綁定至少一個追蹤中的 LINE 帳號"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu__selected
+msgid "Whether the menu opens automatically when the user opens the chat room"
+msgstr "用戶打開聊天室時選單是否自動展開"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_event_log__processed
+msgid "Whether this event has been handled by the business logic"
+msgstr "此事件是否已被業務邏輯處理"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_push_log__success
+msgid "Whether this push succeeded (HTTP 200)"
+msgstr "此次推播是否成功（HTTP 200）"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+#: model:ir.model.fields,field_description:woow_odoo_line_liff.field_line_richmenu_area__width
+msgid "Width"
+msgstr "寬"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_event_log_view_search
+msgid "With Errors"
+msgstr "有錯誤"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid "Within"
+msgstr "請在"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.actions.act_window,help:woow_odoo_line_liff.action_line_news
+msgid ""
+"Write articles here. Once published they appear on the LIFF news page and "
+"can also be pushed to LINE."
+msgstr "在這裡撰寫文章，確認發佈後會顯示在 LIFF 最新消息頁面，也可推播到 LINE。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid "You cannot leave any password empty."
+msgstr "密碼欄位不可留空。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "You have a new message. Tap \"View Details\" to read it."
+msgstr "您有一則新訊息，請點「查看詳情」查看內容"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_factory.py:0
+msgid "You have a new notification"
+msgstr "您有一則新通知"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Your booking requires payment"
+msgstr "您的預約需要完成付款"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_flex_template.py:0
+msgid "Your booking starts in %(hours)s hours"
+msgstr "您的預約將在 %(hours)s 小時後開始"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"Your login has been changed from %(old)s to %(new)s. If you did not do this,"
+" please contact us immediately."
+msgstr "您的登入帳號已由 %(old)s 變更為 %(new)s。若非您本人操作，請立即聯絡我們。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/controllers/portal.py:0
+msgid ""
+"Your portal password has just been changed. If you did not do this, please "
+"contact us immediately."
+msgstr "您的 Portal 密碼剛剛被變更。若非您本人操作，請立即聯絡我們。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "address"
+msgstr "地址"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "booking"
+msgstr "預約"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "config_ids must be a non-empty list of active configuration IDs."
+msgstr "config_ids 必須是啟用中設定檔 ID 的清單，且不可為空。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "config_ids must contain positive integer IDs."
+msgstr "config_ids 只能包含正整數 ID。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_insight_log.py:0
+msgid "dates must be a non-empty list of YYYY-MM-DD strings."
+msgstr "dates 必須是 YYYY-MM-DD 字串的清單，且不可為空。"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_liff_config__name
+msgid "e.g. \"Mark Studio LINE\""
+msgstr "例如「Mark Studio LINE」"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_richmenu_view_form
+msgid "e.g. Mark Fitness - Main Menu"
+msgstr "例如：馬克健身-主選單"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.line_liff_config_view_form
+msgid "e.g. Mark Studio LINE"
+msgstr "例如：Mark Studio LINE"
+
+#. module: woow_odoo_line_liff
+#: model:ir.model.fields,help:woow_odoo_line_liff.field_line_richmenu_alias__alias_id
+msgid "e.g. tab-home, tab-service"
+msgstr "例如 tab-home, tab-service"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "hey there"
+msgstr "哈囉"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "hi there"
+msgstr "你好"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_confirm_email
+msgid "minutes and press \"Confirm Link\" on the page that opens."
+msgstr "分鐘內點下面的連結，並在開啟的頁面按「確認綁定」。"
+
+#. module: woow_odoo_line_liff
+#: model_terms:ir.ui.view,arch_db:woow_odoo_line_liff.liff_bind_email_sent
+msgid ""
+"minutes, click the link in the email and confirm. Then go back to LINE and "
+"open the page again."
+msgstr "分鐘內點信中的連結並按下確認，完成後回到 LINE 重新開啟即可。"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid ""
+"more than %(limit)s people may be on this menu and they cannot be checked "
+"one by one"
+msgstr "可能停在這個選單上的人超過 %(limit)s 位，無法逐一確認"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_audience_tag.py:0
+msgid "network error"
+msgstr "網路錯誤"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "opening hours"
+msgstr "營業時間"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "phone"
+msgstr "電話"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_richmenu.py:0
+msgid "some users could not be linked again"
+msgstr "有使用者重新綁定失敗"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "{shop_name} address: {shop_address}"
+msgstr "{shop_name} 地址：{shop_address}"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "{shop_name} opening hours: {shop_hours}"
+msgstr "{shop_name} 營業時間：{shop_hours}"
+
+#. module: woow_odoo_line_liff
+#. odoo-python
+#: code:addons/woow_odoo_line_liff/models/line_auto_reply.py:0
+msgid "{shop_name} phone: {shop_phone}"
+msgstr "{shop_name} 電話：{shop_phone}"
+
+#. module: woow_odoo_line_liff
+#: model:ir.module.module,shortdesc:base.module_woow_odoo_line_liff
+msgid "WOOW LINE Bridge"
+msgstr "WOOW LINE 整合"
+
+#. module: woow_odoo_line_liff
+#: model:ir.module.module,summary:base.module_woow_odoo_line_liff
+msgid "LINE LIFF integration: notifications, Rich Menu, LIFF redirect"
+msgstr "LINE LIFF 整合層：通知、Rich Menu、LIFF 跳轉"
+
+#. module: woow_odoo_line_liff
+#: model:ir.module.module,description:base.module_woow_odoo_line_liff
+msgid ""
+"\n"
+"WOOW LINE Bridge\n"
+"=================\n"
+"LINE LIFF integration module:\n"
+"- LIFF to portal automatic login redirect\n"
+"- LINE Flex Message notifications (neutral grayscale design)\n"
+"- Rich Menu management\n"
+"- Webhook event handling\n"
+"- Automatic push hook on mail.notification\n"
+msgstr ""
+"\n"
+"WOOW LINE Bridge\n"
+"=================\n"
+"LINE LIFF 整合模組，提供：\n"
+"- LIFF → Portal 自動登入跳轉\n"
+"- LINE Flex Message 通知（灰階通用設計）\n"
+"- Rich Menu 管理\n"
+"- Webhook 事件處理\n"
+"- mail.notification 自動推播 hook\n"

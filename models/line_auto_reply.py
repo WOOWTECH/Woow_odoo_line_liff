@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools.translate import LazyTranslate
 import logging
 import re
 
+_lt = LazyTranslate(__name__)
 _logger = logging.getLogger(__name__)
 
 # Bound the explored states of stdlib re, including all search start offsets.
@@ -60,42 +62,70 @@ def _regex_bound(nodes):
 
 
 def _validate_regex_pattern(pattern):
-    """Return an error string or None, without executing the expression."""
+    """Return an error (lazy translation, see ``env._``) or None, without
+    executing the expression."""
     if not pattern:
-        return '正規表達式不可為空'
+        return _lt('The regular expression cannot be empty')
     if len(pattern) > MAX_REGEX_PATTERN_LENGTH:
-        return f'正規表達式過長（超過 {MAX_REGEX_PATTERN_LENGTH} 字元）'
+        return _lt('The regular expression is too long (more than %(max)s characters)',
+                   max=MAX_REGEX_PATTERN_LENGTH)
     try:
         parsed = regex_parser.parse(pattern, re.IGNORECASE)
         _regex_bound(parsed)
         re.compile(pattern, re.IGNORECASE)
     except (re.error, ValueError, OverflowError, RecursionError):
-        return '正規表達式無效或超過安全工作量上限；請簡化量詞或改用包含／完全比對'
+        return _lt('The regular expression is invalid or exceeds the safe work limit; simplify '
+                   'the quantifiers or use Contains / Exact Match instead')
     return None
 
 
 class LineAutoReply(models.Model):
     _name = 'line.auto.reply'
-    _description = 'LINE 關鍵字自動回覆'
+    _description = 'LINE Keyword Auto Reply'
     _order = 'sequence, id'
 
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         ondelete='set null',
-        help='指定設定檔專用規則（留空=全域規則）')
-    name = fields.Char('名稱', required=True)
-    keyword = fields.Char('關鍵字', required=True, help='比對的關鍵字或正規表達式')
+        help='Rule reserved for this configuration (empty = global rule)')
+    name = fields.Char('Name', required=True)
+    keyword = fields.Char('Keyword', required=True, help='Keyword or regular expression to match')
     match_type = fields.Selection([
-        ('contains', '包含'),
-        ('exact', '完全比對'),
-        ('regex', '正規表達式'),
-    ], string='比對方式', default='contains', required=True)
+        ('contains', 'Contains'),
+        ('exact', 'Exact Match'),
+        ('regex', 'Regular Expression'),
+    ], string='Match Type', default='contains', required=True)
     response_text = fields.Text(
-        '回覆文字', required=True,
-        help='可用佔位符：{shop_name}, {shop_phone}, {shop_address}, {shop_hours}',
+        'Reply Text', required=True,
+        help='Available placeholders: {shop_name}, {shop_phone}, {shop_address}, {shop_hours}',
     )
-    active = fields.Boolean('啟用', default=True)
-    sequence = fields.Integer('優先順序', default=10, help='數字越小優先度越高')
+    active = fields.Boolean('Active', default=True)
+    sequence = fields.Integer('Priority', default=10, help='Lower numbers have higher priority')
+
+    @api.model
+    def _seed_text(self, key):
+        """Default rules (data/line_auto_reply_data.xml) in the site language.
+
+        Keywords are what customers type and replies are what they read, so
+        both follow the site language instead of the installing user's.
+        Evaluated only when a rule is created: existing rules are the site
+        owner's content and are never rewritten.
+        """
+        self = self.env['line.bridge']._with_message_lang(self)
+        welcome = self.env._('Hello! Welcome to {shop_name}\nPlease feel free to ask us anything!')
+        return {
+            'booking': self.env._('booking'),
+            'booking_reply': self.env._('Please tap "Book Now" in the menu below, or go directly to our booking page'),
+            'phone': self.env._('phone'),
+            'phone_reply': self.env._('{shop_name} phone: {shop_phone}'),
+            'address': self.env._('address'),
+            'address_reply': self.env._('{shop_name} address: {shop_address}'),
+            'hours': self.env._('opening hours'),
+            'hours_reply': self.env._('{shop_name} opening hours: {shop_hours}'),
+            'hello_1': self.env._('hi there'),
+            'hello_2': self.env._('hey there'),
+            'welcome_reply': welcome,
+        }[key]
 
     @api.constrains('keyword', 'match_type')
     def _check_regex_keyword(self):
@@ -104,7 +134,7 @@ class LineAutoReply(models.Model):
                 continue
             error = _validate_regex_pattern(rec.keyword)
             if error:
-                raise ValidationError(error)
+                raise ValidationError(self.env._(error))
 
     def _is_safe_regex(self):
         """給 webhook 在比對前再檢查一次，跳過存檔限制生效前就存在的舊資料。"""

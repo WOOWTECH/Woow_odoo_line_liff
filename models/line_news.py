@@ -19,59 +19,59 @@ class LineNews(models.Model):
     """
     _name = 'line.news'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-    _description = '最新消息'
+    _description = 'Latest News'
     _order = 'published_date desc, create_date desc'
     _rec_name = 'title'
 
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         default=lambda self: self.env['line.liff.config']._get_default_config())
-    title = fields.Char(string='標題', required=True)
-    summary = fields.Text(string='摘要', help='在列表頁顯示的簡短摘要')
-    body = fields.Html(string='內容', sanitize=True)
-    image = fields.Binary(string='封面圖片', attachment=True)
+    title = fields.Char(string='Title', required=True)
+    summary = fields.Text(string='Summary', help='Short summary shown on the list page')
+    body = fields.Html(string='Content', sanitize=True)
+    image = fields.Binary(string='Cover Image', attachment=True)
     card_url = fields.Char(
-        string='閱讀全文 URL',
-        help='LINE Flex 卡片「閱讀全文」按鈕連結（建立時自動填入，可自行修改）',
+        string='Read More URL',
+        help='Link of the "Read More" button on the LINE Flex card (filled in on creation, can be changed)',
     )
-    published_date = fields.Date(string='發佈日期', default=fields.Date.today)
+    published_date = fields.Date(string='Published Date', default=fields.Date.today)
     author_id = fields.Many2one(
-        'res.users', string='作者',
+        'res.users', string='Author',
         default=lambda self: self.env.user,
     )
     state = fields.Selection([
-        ('draft', '草稿'),
-        ('published', '已發佈'),
-    ], string='狀態', default='draft', required=True, tracking=True, index=True)
+        ('draft', 'Draft'),
+        ('published', 'Published'),
+    ], string='Status', default='draft', required=True, tracking=True, index=True)
     is_published = fields.Boolean(
-        string='已發佈', compute='_compute_is_published', store=True, index=True,
+        string='Published', compute='_compute_is_published', store=True, index=True,
     )
 
     # ── 推播設定 ──
     push_method = fields.Selection([
-        ('broadcast', '全員推播 (Broadcast)'),
-        ('multicast', '指定推播 (Multicast)'),
-        ('push', '個別推播 (Push)'),
-        ('narrowcast', '精準推播 (Narrowcast)'),
-    ], string='推播方式', default='broadcast',
-        help='Broadcast: 發給所有好友（60次/小時）\n'
-             'Multicast: 批量發給指定用戶（200次/秒，每次500人）\n'
-             'Push: 逐一發給指定用戶（200次/秒）\n'
-             'Narrowcast: 按分眾標籤精準推播（60次/小時）')
+        ('broadcast', 'Everyone (Broadcast)'),
+        ('multicast', 'Selected Users (Multicast)'),
+        ('push', 'One by One (Push)'),
+        ('narrowcast', 'Targeted (Narrowcast)'),
+    ], string='Push Method', default='broadcast',
+        help='Broadcast: send to all friends (60 times/hour)\n'
+             'Multicast: send to selected users in batches (200 times/second, 500 users each)\n'
+             'Push: send to selected users one by one (200 times/second)\n'
+             'Narrowcast: targeted push by audience tag (60 times/hour)')
     push_target_ids = fields.Many2many(
-        'line.user', string='推播對象',
+        'line.user', string='Push Recipients',
         domain=[('is_follower', '=', True), ('is_blocked', '=', False)],
-        help='Multicast / Push 模式的推播目標。留空則發給所有追蹤中的用戶。')
+        help='Recipients in Multicast / Push mode. Leave empty to send to all current followers.')
     push_audience_tag_ids = fields.Many2many(
-        'line.audience.tag', string='分眾標籤',
-        help='Narrowcast 模式的目標分眾群組')
+        'line.audience.tag', string='Audience Tags',
+        help='Target audience groups in Narrowcast mode')
 
-    line_push_count = fields.Integer(string='LINE 推播次數', default=0)
-    line_last_push = fields.Datetime(string='最近推播時間', readonly=True)
-    line_last_push_method = fields.Char(string='最近推播方式', readonly=True)
-    line_last_push_sent = fields.Integer(string='最近送達人數', readonly=True)
+    line_push_count = fields.Integer(string='LINE Push Count', default=0)
+    line_last_push = fields.Datetime(string='Last Push Time', readonly=True)
+    line_last_push_method = fields.Char(string='Last Push Method', readonly=True)
+    line_last_push_sent = fields.Integer(string='Last Push Recipients', readonly=True)
     quota_display = fields.Char(
-        string='配額使用量', compute='_compute_quota_display')
+        string='Quota Usage', compute='_compute_quota_display')
 
     def _compute_quota_display(self):
         """即時查詢 LINE 配額"""
@@ -89,9 +89,11 @@ class LineNews(models.Model):
                 total = quota.get('value', 0)
                 used = consumption.get('totalUsage', 0)
                 if total:
-                    cache[key] = f'{used} / {total} 則（剩餘 {total - used}）'
+                    cache[key] = self.env._(
+                        '%(used)s / %(total)s messages (%(left)s left)',
+                        used=used, total=total, left=total - used)
                 else:
-                    cache[key] = f'已用 {used} 則（無上限）'
+                    cache[key] = self.env._('%(used)s messages used (no limit)', used=used)
             rec.quota_display = cache[key]
 
     @api.depends('state')
@@ -106,7 +108,8 @@ class LineNews(models.Model):
         不要等到按下推播才發現。"""
         for rec in self:
             if rec.push_method == 'narrowcast' and not rec.push_audience_tag_ids:
-                raise UserError('精準推播 (Narrowcast) 必須至少指定一個分眾標籤。')
+                raise UserError(self.env._(
+                    'A targeted push (Narrowcast) needs at least one audience tag.'))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -134,13 +137,16 @@ class LineNews(models.Model):
         """推播文章到 LINE 好友"""
         self.ensure_one()
         if self.state != 'published':
-            return self._push_notification('請先發佈文章再推播', 'warning')
+            return self._push_notification(
+                self.env._('Please publish the article before pushing it'), 'warning')
 
         try:
-            flex = self.env['line.flex.template'].build_news_card(self)
+            # One card for every recipient: site language, not the operator's
+            template = self.env['line.bridge']._with_message_lang(self.env['line.flex.template'])
+            flex = template.build_news_card(self)
             messages = [{
                 'type': 'flex',
-                'altText': f'最新消息 - {self.title}',
+                'altText': template.env._('Latest News - %(title)s', title=self.title),
                 'contents': flex,
             }]
 
@@ -149,9 +155,11 @@ class LineNews(models.Model):
 
             if not success:
                 if error_detail:
-                    msg = f'推播失敗：{error_detail}'
+                    msg = self.env._('Push failed: %(error)s', error=error_detail)
                 else:
-                    msg = '推播失敗：LINE API 回傳錯誤，請檢查 Access Token 或改用 Multicast'
+                    msg = self.env._(
+                        'Push failed: the LINE API returned an error. Please check the access '
+                        'token or use Multicast instead')
                 return self._push_notification(msg, 'danger')
 
             self.write({
@@ -161,23 +169,30 @@ class LineNews(models.Model):
                 'line_last_push_sent': sent_count,
             })
 
-            method_label = dict(self._fields['push_method'].selection).get(
+            method_label = dict(self._fields['push_method']._description_selection(self.env)).get(
                 actual_method, actual_method)
             if actual_method == 'narrowcast':
                 # 精準推播只送給分眾名單（_execute_push 用第一個已同步的標籤），
                 # 不能沿用全員推播的「推播給所有好友」
                 audience = self.push_audience_tag_ids.filtered('line_audience_group_id')[:1]
-                msg = f'已透過精準推播送出（分眾：{audience.name}，第 {self.line_push_count} 次）'
+                msg = self.env._(
+                    'Sent as a targeted push (audience: %(audience)s, push no. %(count)s)',
+                    audience=audience.name, count=self.line_push_count)
             elif sent_count:
-                msg = f'已透過{method_label}推播給 {sent_count} 位好友（第 {self.line_push_count} 次）'
+                msg = self.env._(
+                    'Pushed to %(sent)s friends via %(method)s (push no. %(count)s)',
+                    sent=sent_count, method=method_label, count=self.line_push_count)
             else:
-                msg = f'已透過{method_label}推播給所有好友（第 {self.line_push_count} 次）'
+                msg = self.env._(
+                    'Pushed to all friends via %(method)s (push no. %(count)s)',
+                    method=method_label, count=self.line_push_count)
 
             return self._push_notification(msg, 'success')
 
         except Exception:
-            _logger.exception('LINE 新聞推播失敗: %s', self.title)
-            return self._push_notification('推播失敗，請查看系統日誌', 'danger')
+            _logger.exception('LINE news push failed: %s', self.title)
+            return self._push_notification(
+                self.env._('Push failed, please check the system log'), 'danger')
 
     def _execute_push(self, messages, method):
         """執行推播，回傳 (success, sent_count, actual_method, error_detail)
@@ -198,18 +213,18 @@ class LineNews(models.Model):
                 return True, 0, 'broadcast', None
             if status_code != 429:
                 _logger.warning(
-                    'Broadcast 失敗 (%s)，不自動降級以避免重複投遞: %s — %s',
+                    'Broadcast failed (%s), no automatic fallback to avoid duplicate delivery: %s — %s',
                     status_code, self.title, body)
-                return False, 0, 'broadcast', f'LINE 回應 {status_code}：{body}'
+                return False, 0, 'broadcast', self._line_response_text(status_code, body)
             # 降級到 multicast
-            _logger.info('Broadcast 受限 (429)，自動降級到 Multicast: %s', self.title)
+            _logger.info('Broadcast limited (429), falling back to Multicast: %s', self.title)
             method = 'multicast'
 
         # 取得推播目標
         targets = self._get_push_targets()
         if not targets:
-            _logger.warning('推播無目標用戶: %s', self.title)
-            return False, 0, method, '沒有符合條件的推播對象'
+            _logger.warning('Push without target users: %s', self.title)
+            return False, 0, method, self.env._('No matching push recipients')
 
         # ── Multicast ──
         if method == 'multicast':
@@ -218,7 +233,7 @@ class LineNews(models.Model):
             self._log_push(PushLog, 'multicast', messages, status_code, body, ok)
             if ok:
                 return True, len(uids), 'multicast', None
-            return False, 0, 'multicast', f'LINE 回應 {status_code}：{body}'
+            return False, 0, 'multicast', self._line_response_text(status_code, body)
 
         # ── Narrowcast（精準推播）──
         if method == 'narrowcast':
@@ -240,20 +255,23 @@ class LineNews(models.Model):
                 # 標籤沒同步成功（action_sync_to_line 失敗，或本來就沒指定）時
                 # 絕不可以送出，否則會在「精準推播」的外衣下變成全員群發。
                 _logger.warning(
-                    'Narrowcast 無有效 recipient（分眾標籤未同步或未指定），'
-                    '已中止推播避免變相全員推播: %s', self.title)
-                return False, 0, 'narrowcast', '分眾標籤未同步或未指定'
+                    'Narrowcast without a valid recipient (audience tag not synced or not set), '
+                    'push aborted to avoid sending to everyone: %s', self.title)
+                return False, 0, 'narrowcast', self.env._('Audience tag not synced or not set')
             request_id = api.narrowcast(messages, recipient=recipient)
             if request_id:
                 self._log_push(PushLog, 'narrowcast', messages, 200, request_id, True)
                 return True, 0, 'narrowcast', None
-            return False, 0, 'narrowcast', 'LINE narrowcast 呼叫失敗'
+            return False, 0, 'narrowcast', self.env._('The LINE narrowcast call failed')
 
         # ── Push（逐一）──
         sent_ids = api.push(targets, messages)
         if sent_ids:
             return True, len(sent_ids), 'push', None
-        return False, 0, 'push', '所有個別推播皆失敗'
+        return False, 0, 'push', self.env._('All individual pushes failed')
+
+    def _line_response_text(self, status_code, body):
+        return self.env._('LINE responded %(status)s: %(message)s', status=status_code, message=body)
 
     def _get_push_targets(self):
         """取得推播目標 line.user recordset"""
@@ -287,7 +305,7 @@ class LineNews(models.Model):
             'type': 'ir.actions.client',
             'tag': 'display_notification',
             'params': {
-                'title': 'LINE 推播',
+                'title': self.env._('LINE Push'),
                 'message': message,
                 'type': ntype,
                 'sticky': ntype == 'danger',

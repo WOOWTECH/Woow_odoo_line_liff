@@ -108,9 +108,6 @@ class LineFlexFactory(models.AbstractModel):
 
         return bubble
 
-    # 星期幾，週一 = 0
-    _WEEKDAYS = '一二三四五六日'
-
     def build_tracking_notification(self, message, partner=None):
         """Build the automatic LINE notification card for a mail.message.
 
@@ -124,9 +121,13 @@ class LineFlexFactory(models.AbstractModel):
         :param message: mail.message record
         :param partner: 這張卡片要給的 res.partner（時區、行事曆出席狀態）
         :return: (flex_contents, alt_text)，沒有訊息時回 (None, None)
+
+        Text is written in the language of ``partner``, see
+        line.bridge._with_message_lang.
         """
         if not message:
             return None, None
+        self = self.env['line.bridge']._with_message_lang(self, partner)
 
         record = self._notification_record(message)
         record_name = (record.display_name if record else '') or message.record_name or ''
@@ -136,12 +137,13 @@ class LineFlexFactory(models.AbstractModel):
         info_rows = list(info_rows) + tracking_rows
         event_type = tracking_type or event_type
         if not info_rows:
-            info_rows = [('', '您有一則新訊息，請點「查看詳情」查看內容')]
+            info_rows = [('', self.env._(
+                'You have a new message. Tap "View Details" to read it.'))]
 
         buttons = []
         doc_url = self._get_document_url(message.model or '', message.res_id)
         if doc_url:
-            buttons.append({'label': '查看詳情', 'uri': doc_url})
+            buttons.append({'label': self.env._('View Details'), 'uri': doc_url})
 
         timestamp = ''
         if message.date:
@@ -208,12 +210,9 @@ class LineFlexFactory(models.AbstractModel):
                 return summary
         model_display = ''
         if record is not None:
-            # 中文沒啟用的資料庫不能指定 lang='zh_TW'（Odoo 直接 raise Invalid language
-            # code，推播就整個被吞掉）——這時退回資料庫目前的語言
-            lang = 'zh_TW' if self.env['res.lang']._lang_get('zh_TW') else self.env.lang
-            model_display = self.env['ir.model'].with_context(lang=lang)._get(record._name).name or ''
+            model_display = self.env['ir.model']._get(record._name).name or ''
         subtitle = f'{model_display} - {record_name}' if model_display and record_name else record_name
-        return '您有一則新通知', subtitle, [], 'info'
+        return self.env._('You have a new notification'), subtitle, [], 'info'
 
     def _local_tz(self, *candidates):
         for name in candidates:
@@ -224,42 +223,52 @@ class LineFlexFactory(models.AbstractModel):
                     continue
         return pytz.timezone('Asia/Taipei')
 
+    def _short_date(self, day):
+        """9/15 (Tue)"""
+        weekday = self.env['line.flex.template']._weekday_label(day.weekday())
+        return self.env._('%(month)s/%(day)s (%(weekday)s)',
+                          month=day.month, day=day.day, weekday=weekday)
+
     def _summarize_calendar_event(self, event, partner):
         if event.allday and event.start_date:
             day = event.start_date
-            when_short = f'{day.month}/{day.day}（{self._WEEKDAYS[day.weekday()]}）'
-            when = f'{when_short} 全天'
+            when_short = self._short_date(day)
+            when = self.env._('%(date)s all day', date=when_short)
         else:
             tz = self._local_tz(event.event_tz, partner.tz if partner else False)
             start = pytz.utc.localize(event.start).astimezone(tz)
             stop = pytz.utc.localize(event.stop).astimezone(tz)
-            when_short = f'{start.month}/{start.day}（{self._WEEKDAYS[start.weekday()]}）{start:%H:%M}'
+            start_time = start.strftime('%H:%M')
+            when_short = self.env._('%(date)s %(time)s', date=self._short_date(start), time=start_time)
             when = f'{when_short}–{stop:%H:%M}'
         if not event.active:
-            kind, event_type = '活動已取消', 'error'
+            kind, event_type = self.env._('Event Cancelled'), 'error'
         else:
             attendee = event.attendee_ids.filtered(lambda a: partner and a.partner_id == partner)[:1]
-            kind = '活動提醒' if attendee.state in ('accepted', 'tentative') else '活動邀請'
+            kind = (self.env._('Event Reminder') if attendee.state in ('accepted', 'tentative')
+                    else self.env._('Event Invitation'))
             event_type = 'info'
-        rows = [('時間', when)]
+        rows = [(self.env._('Time'), when)]
         if event.location:
-            rows.append(('地點', event.location))
+            rows.append((self.env._('Place'), event.location))
         return f'{kind} {when_short}', event.name or '', rows, event_type
 
     def _summarize_sale_order(self, order, partner):
-        kind = '報價單' if order.state in ('draft', 'sent') else '銷售訂單'
-        rows = [('金額', format_amount(self.env, order.amount_total, order.currency_id))]
+        kind = (self.env._('Quotation') if order.state in ('draft', 'sent')
+                else self.env._('Sales Order'))
+        rows = [(self.env._('Amount'), format_amount(self.env, order.amount_total, order.currency_id))]
         if order.state in ('draft', 'sent') and order.validity_date:
-            rows.append(('有效期限', order.validity_date.strftime('%Y/%m/%d')))
+            rows.append((self.env._('Valid Until'), order.validity_date.strftime('%Y/%m/%d')))
         return f'{kind} {order.name}', order.company_id.name or '', rows, 'info'
 
     def _summarize_invoice(self, move, partner):
         if move.move_type not in ('out_invoice', 'out_refund'):
             return None
-        kind = '發票' if move.move_type == 'out_invoice' else '折讓單'
-        rows = [('金額', format_amount(self.env, move.amount_total, move.currency_id))]
+        kind = (self.env._('Invoice') if move.move_type == 'out_invoice'
+                else self.env._('Credit Note'))
+        rows = [(self.env._('Amount'), format_amount(self.env, move.amount_total, move.currency_id))]
         if move.move_type == 'out_invoice' and move.invoice_date_due:
-            rows.append(('付款期限', move.invoice_date_due.strftime('%Y/%m/%d')))
+            rows.append((self.env._('Due Date'), move.invoice_date_due.strftime('%Y/%m/%d')))
         return f'{kind} {move.name}', move.company_id.name or '', rows, 'info'
 
     # ── Private helpers ─────────────────────────────────────────

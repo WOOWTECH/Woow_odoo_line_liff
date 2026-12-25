@@ -48,7 +48,7 @@ class LiffPagesController(http.Controller):
                     or target.path.startswith('//') or '\\' in redirect_to):
                 redirect_to = '/web/login'
         request.session.logout(keep_db=True)
-        _logger.info('已清除壞 session，重導到 %s', redirect_to)
+        _logger.info('Broken session cleared, redirecting to %s', redirect_to)
         return request.redirect(redirect_to)
 
     @http.route('/liff/news/image/<int:news_id>', type='http', auth='none',
@@ -78,6 +78,8 @@ class LiffPagesController(http.Controller):
     @http.route('/liff/news', type='http', auth='none', csrf=False)
     def liff_news(self, **kwargs):
         """最新消息頁（inline HTML，不依賴 website 模板）"""
+        # 公開頁，不知道是誰在看：用站點語言，跟後台寫的文章一致
+        _ = request.env['line.bridge']._with_message_lang(request.env['line.bridge']).env._
         ICP = request.env['ir.config_parameter'].sudo()
         shop_name = ICP.get_param('woow_odoo_line_liff.shop_name', '')
 
@@ -95,6 +97,10 @@ class LiffPagesController(http.Controller):
             except (ValueError, TypeError):
                 pass
 
+        # Terms are taken out of the f-strings: Odoo's term export does not look inside them
+        page_title = escape(_('Latest News'))
+        back_label = escape(_('Back to list'))
+        empty_label = escape(_('There is no news at the moment'))
         cards_html = ''
         if article:
             # body 是 sanitize=True 的 Html 欄位，Odoo 存檔時已清消，這裡刻意
@@ -102,7 +108,7 @@ class LiffPagesController(http.Controller):
             body = article.body or escape(article.summary or '')
             cards_html = f'''
             <div style="padding:16px;">
-                <a href="/liff/news" style="color:#666;text-decoration:none;">&larr; 返回列表</a>
+                <a href="/liff/news" style="color:#666;text-decoration:none;">&larr; {back_label}</a>
                 <h2 style="margin:16px 0 8px;color:#1A1A1A;">{escape(article.title or "")}</h2>
                 <p style="color:#999;font-size:12px;">{str(article.published_date or "")[:10]}</p>
                 <div style="color:#333;line-height:1.8;margin-top:16px;">{body}</div>
@@ -119,15 +125,15 @@ class LiffPagesController(http.Controller):
                 </a>''')
             cards_html = ''.join(items)
         else:
-            cards_html = '<div style="text-align:center;padding:40px;color:#999;">目前沒有最新消息</div>'
+            cards_html = f'<div style="text-align:center;padding:40px;color:#999;">{empty_label}</div>'
 
         html = f'''<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>最新消息 | {escape(shop_name)}</title>
+<title>{page_title} | {escape(shop_name)}</title>
 <style>body{{margin:0;font-family:'Noto Sans TC',sans-serif;background:#F5F5F5;color:#333;}}
 .hdr{{background:#1A1A1A;color:#fff;padding:16px 20px;font-size:16px;font-weight:bold;}}</style>
 </head><body>
-<div class="hdr">{escape(shop_name)} — 最新消息</div>
+<div class="hdr">{escape(shop_name)} — {page_title}</div>
 <div style="background:#fff;max-width:600px;margin:0 auto;">{cards_html}</div>
 </body></html>'''
         return request.make_response(html, headers=[('Content-Type', 'text/html')])

@@ -5,10 +5,13 @@ import base64
 import json
 import logging
 import re
+from functools import reduce
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.translate import LazyTranslate
 
+_lt = LazyTranslate(__name__)
 _logger = logging.getLogger(__name__)
 
 
@@ -19,40 +22,40 @@ class LineRichMenu(models.Model):
     _order = 'sequence, id desc'
 
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         ondelete='cascade',
         default=lambda self: self.env['line.liff.config']._get_default_config(),
-        help='此 Rich Menu 屬於的 LINE 設定檔')
-    name = fields.Char('名稱', required=True)
-    sequence = fields.Integer('排序', default=10)
-    chat_bar_text = fields.Char('底部按鈕文字', default='選單',
-        help='聊天室底部顯示的文字')
+        help='LINE configuration this Rich Menu belongs to')
+    name = fields.Char('Name', required=True)
+    sequence = fields.Integer('Sequence', default=10)
+    chat_bar_text = fields.Char('Bottom Button Text', default=lambda self: self._default_chat_bar_text(),
+        help='Text shown at the bottom of the chat room')
     size = fields.Selection([
-        ('full', '大 (2500×1686)'),
-        ('compact', '小 (2500×843)'),
-    ], string='尺寸', default='full', required=True)
-    selected = fields.Boolean('預設展開', default=True,
-        help='用戶打開聊天室時選單是否自動展開')
-    image = fields.Binary('選單圖片', attachment=True)
-    image_filename = fields.Char('圖片檔名')
+        ('full', 'Large (2500×1686)'),
+        ('compact', 'Small (2500×843)'),
+    ], string='Size', default='full', required=True)
+    selected = fields.Boolean('Open by Default', default=True,
+        help='Whether the menu opens automatically when the user opens the chat room')
+    image = fields.Binary('Menu Image', attachment=True)
+    image_filename = fields.Char('Image Filename')
 
     # LINE 平台資料
     line_richmenu_id = fields.Char('LINE Rich Menu ID', readonly=True, copy=False)
-    is_default = fields.Boolean('預設選單', readonly=True, copy=False)
+    is_default = fields.Boolean('Default Menu', readonly=True, copy=False)
     state = fields.Selection([
-        ('draft', '草稿'),
-        ('uploaded', '已上傳'),
-        ('active', '啟用中'),
-        ('archived', '已封存'),
-    ], string='狀態', default='draft', readonly=True, copy=False)
+        ('draft', 'Draft'),
+        ('uploaded', 'Uploaded'),
+        ('active', 'Enabled'),
+        ('archived', 'Archived'),
+    ], string='Status', default='draft', readonly=True, copy=False)
 
     # 觸按區域
-    area_ids = fields.One2many('line.richmenu.area', 'richmenu_id', string='觸按區域')
+    area_ids = fields.One2many('line.richmenu.area', 'richmenu_id', string='Tap Areas')
     # 別名（Tab 切換用）
-    alias_ids = fields.One2many('line.richmenu.alias', 'richmenu_id', string='別名')
+    alias_ids = fields.One2many('line.richmenu.alias', 'richmenu_id', string='Aliases')
 
     # 統計
-    linked_user_count = fields.Integer('綁定用戶數', compute='_compute_linked_user_count')
+    linked_user_count = fields.Integer('Linked User Count', compute='_compute_linked_user_count')
 
     @api.depends('line_richmenu_id')
     def _compute_linked_user_count(self):
@@ -65,6 +68,11 @@ class LineRichMenu(models.Model):
     # 業務方法
     # ------------------------------------------------------------------
 
+    @api.model
+    def _default_chat_bar_text(self):
+        """Shown to customers in the LINE chat room: site language"""
+        return self.env['line.bridge']._with_message_lang(self).env._('Menu')
+
     @api.constrains('size')
     def _check_areas_fit_the_size(self):
         """改選單尺寸（例如大改小）時，既有的每一格都要重新落在圖片內"""
@@ -73,8 +81,9 @@ class LineRichMenu(models.Model):
             for area in menu.area_ids:
                 error = area._bounds_error()
                 if error:
-                    raise ValidationError(
-                        f'選單改成 {size["width"]}×{size["height"]} 後，{error}')
+                    raise ValidationError(self.env._(
+                        'After changing the menu to %(width)s×%(height)s: %(error)s',
+                        width=size['width'], height=size['height'], error=error))
 
     def _get_size_dict(self):
         if self.size == 'full':
@@ -98,16 +107,16 @@ class LineRichMenu(models.Model):
             'size': self._get_size_dict(),
             'selected': self.selected,
             'name': self.name,
-            'chatBarText': self.chat_bar_text or '選單',
+            'chatBarText': self.chat_bar_text or self._default_chat_bar_text(),
             'areas': areas,
         }
 
     # LINE details 裡 property 的欄位 → 操作者看得懂的名稱
     _LINE_FIELD_NAMES = {
-        'action.uri': '網址', 'action.label': '標籤', 'action.text': '訊息文字',
-        'action.data': 'Postback 資料', 'action.richMenuAliasId': '切換目標',
-        'action.clipboardText': '複製文字', 'bounds.x': 'X', 'bounds.y': 'Y',
-        'bounds.width': '寬', 'bounds.height': '高',
+        'action.uri': _lt('URL'), 'action.label': _lt('Label'), 'action.text': _lt('Message Text'),
+        'action.data': _lt('Postback Data'), 'action.richMenuAliasId': _lt('Switch Target'),
+        'action.clipboardText': _lt('Copy Text'), 'bounds.x': 'X', 'bounds.y': 'Y',
+        'bounds.width': _lt('Width'), 'bounds.height': _lt('Height'),
     }
 
     def _line_error_message(self, status_code, body):
@@ -128,8 +137,16 @@ class LineRichMenu(models.Model):
             except (ValueError, AttributeError, TypeError):
                 message = body
         described = self._describe_line_details(details)
-        text = '；'.join(described) if described else message
-        return f'{text}（HTTP {status_code}）' if text else f'HTTP {status_code}'
+        text = reduce(self._join_details, described) if described else message
+        if not text:
+            return f'HTTP {status_code}'
+        return self.env._('%(text)s (HTTP %(status)s)', text=text, status=status_code)
+
+    def _join_details(self, first, second):
+        return self.env._('%(first)s; %(second)s', first=first, second=second)
+
+    def _join_reasons(self, first, second):
+        return self.env._('%(first)s, %(second)s', first=first, second=second)
 
     def _describe_line_details(self, details):
         """details → ['第 6 格「聯絡我們」網址（action.uri）：invalid uri scheme、invalid uri', ...]"""
@@ -143,11 +160,16 @@ class LineRichMenu(models.Model):
             match = re.fullmatch(r'areas\[(\d+)\]\.(.+)', prop)
             if match and int(match.group(1)) < len(areas):
                 field = match.group(2)
-                where = (areas[int(match.group(1))]._position_label()
-                         + self._LINE_FIELD_NAMES.get(field, '') + f'（{field}）')
+                name = self._LINE_FIELD_NAMES.get(field, '')
+                where = self.env._(
+                    '%(area)s %(field)s (%(property)s)',
+                    area=areas[int(match.group(1))]._position_label(),
+                    field=name if isinstance(name, str) else self.env._(name), property=field)
             else:
-                where = prop or '選單'
-            described.append(f'{where}：{"、".join(m for m in messages if m)}')
+                where = prop or self.env._('Menu')
+            reasons = [m for m in messages if m]
+            reasons = reduce(self._join_reasons, reasons) if reasons else ''
+            described.append(self.env._('%(where)s: %(reasons)s', where=where, reasons=reasons))
         return described
 
     def _build_and_upload_to_line(self):
@@ -158,9 +180,9 @@ class LineRichMenu(models.Model):
         有），並拋出帶 LINE 實際錯誤訊息的 UserError。
         """
         if not self.area_ids:
-            raise UserError('請至少定義一個觸按區域')
+            raise UserError(self.env._('Please define at least one tap area'))
         if not self.image:
-            raise UserError('請上傳選單圖片')
+            raise UserError(self.env._('Please upload the menu image'))
 
         api = self.env['line.api.service']
 
@@ -168,8 +190,9 @@ class LineRichMenu(models.Model):
         menu_data = self._build_menu_data()
         richmenu_id, status_code, body = api.richmenu_create_ex(menu_data)
         if not richmenu_id:
-            raise UserError(
-                f'LINE 拒絕建立圖文選單：{self._line_error_message(status_code, body)}')
+            raise UserError(self.env._(
+                'LINE refused to create the rich menu: %(error)s',
+                error=self._line_error_message(status_code, body)))
 
         # 上傳圖片
         image_data = base64.b64decode(self.image)
@@ -181,9 +204,9 @@ class LineRichMenu(models.Model):
         if not ok:
             # 清理已建立的 menu，不留半成品在 LINE 上
             api.richmenu_delete(richmenu_id)
-            raise UserError(
-                f'圖片上傳失敗：{self._line_error_message(status_code, body)}。'
-                '圖片須為 2500×1686 或 2500×843、1 MB 以內的 PNG 或 JPEG。')
+            raise UserError(self.env._(
+                'Image upload failed: %(error)s. The image must be a PNG or JPEG of 2500×1686 or '
+                '2500×843, 1 MB at most.', error=self._line_error_message(status_code, body)))
 
         return richmenu_id
 
@@ -193,7 +216,7 @@ class LineRichMenu(models.Model):
             'tag': 'display_notification',
             'params': {
                 'title': 'Rich Menu',
-                'message': f'已成功建立並上傳到 LINE（{richmenu_id}）',
+                'message': self.env._('Created and uploaded to LINE (%(menu)s)', menu=richmenu_id),
                 'type': 'success',
             },
         }
@@ -207,7 +230,7 @@ class LineRichMenu(models.Model):
             'line_richmenu_id': richmenu_id,
             'state': 'uploaded',
         })
-        _logger.info('Rich Menu 建立成功: %s → %s', self.name, richmenu_id)
+        _logger.info('Rich Menu created: %s → %s', self.name, richmenu_id)
         return self._upload_success_notification(richmenu_id)
 
     # 重新上傳時逐一查 LINE 的人數上限；超過就保留舊選單（見 action_reupload_to_line）
@@ -296,9 +319,9 @@ class LineRichMenu(models.Model):
                 for previous in line_aliases[:done]:
                     api.richmenu_update_alias(previous.alias_id, old_richmenu_id)
                 api.richmenu_delete(new_richmenu_id)
-                raise UserError(
-                    f'別名「{alias.alias_id}」改指到新選單失敗，已取消這次重新上傳，'
-                    '舊選單維持不變。')
+                raise UserError(self.env._(
+                    'Pointing the alias "%(alias)s" to the new menu failed. This re-upload was '
+                    'cancelled and the old menu is unchanged.', alias=alias.alias_id))
 
         self.write({
             'line_richmenu_id': new_richmenu_id,
@@ -329,31 +352,35 @@ class LineRichMenu(models.Model):
                 if not api.richmenu_link_to_users(new_richmenu_id, uids[i:i + 500]):
                     relink_ok = False
             _logger.info(
-                'Rich Menu reupload: 重新綁定 %d 位用戶 → %s（%s）',
-                len(uids), self.name, 'ok' if relink_ok else '部份失敗')
+                'Rich Menu reupload: re-linked %d users → %s (%s)',
+                len(uids), self.name, 'ok' if relink_ok else 'partly failed')
 
         # 新選單已經生效、停在舊選單的人都接回來了，這時候才刪舊的
         kept_reason = None
         if not old_richmenu_id:
             pass
         elif not lookup_complete:
-            kept_reason = (f'可能停在這個選單上的人超過 {self._REUPLOAD_LOOKUP_LIMIT} 位，'
-                           '無法逐一確認')
+            kept_reason = self.env._(
+                'more than %(limit)s people may be on this menu and they cannot be checked one by one',
+                limit=self._REUPLOAD_LOOKUP_LIMIT)
         elif not relink_ok:
-            kept_reason = '有使用者重新綁定失敗'
+            kept_reason = self.env._('some users could not be linked again')
         if old_richmenu_id and not kept_reason:
             api.richmenu_delete(old_richmenu_id)
-            _logger.info('Rich Menu 已刪除舊版: %s', old_richmenu_id)
+            _logger.info('Rich Menu old version deleted: %s', old_richmenu_id)
         if kept_reason:
-            _logger.warning('Rich Menu reupload: 保留舊版 %s（%s）', old_richmenu_id, kept_reason)
+            _logger.warning('Rich Menu reupload: old version %s kept (%s)', old_richmenu_id,
+                            'too many users to look up' if not lookup_complete else 're-link failed')
             return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
                 'params': {
                     'title': 'Rich Menu',
-                    'message': (f'已建立並上傳新選單（{new_richmenu_id}），別名已改指到新選單；'
-                                f'因為{kept_reason}，LINE 上的舊選單（{old_richmenu_id}）先保留，'
-                                '還停在舊選單上的人仍有選單可用。'),
+                    'message': self.env._(
+                        'The new menu was created and uploaded (%(new)s) and the aliases now point '
+                        'to it. Because %(reason)s, the old menu on LINE (%(old)s) is kept for now, '
+                        'so people still on the old menu keep a working menu.',
+                        new=new_richmenu_id, reason=kept_reason, old=old_richmenu_id),
                     'type': 'warning',
                     'sticky': True,
                 },
@@ -365,7 +392,7 @@ class LineRichMenu(models.Model):
         self.check_access('write')
         self.ensure_one()
         if not self.line_richmenu_id:
-            raise UserError('請先上傳到 LINE')
+            raise UserError(self.env._('Please upload it to LINE first'))
 
         api = self.env['line.api.service']
 
@@ -373,7 +400,7 @@ class LineRichMenu(models.Model):
         # 預設選單，且 XML-RPC 呼叫端還可能收到 None。
         success = api.richmenu_set_default(self.line_richmenu_id)
         if not success:
-            raise UserError('設定預設 Rich Menu 失敗')
+            raise UserError(self.env._('Setting the default Rich Menu failed'))
 
         for other in self.search([('is_default', '=', True), ('id', '!=', self.id)]):
             other.write({'is_default': False, 'state': 'uploaded'})
@@ -386,7 +413,7 @@ class LineRichMenu(models.Model):
         self.ensure_one()
         api = self.env['line.api.service']
         if not api.richmenu_clear_default():
-            raise UserError('取消預設 Rich Menu 失敗')
+            raise UserError(self.env._('Unsetting the default Rich Menu failed'))
         self.write({'is_default': False, 'state': 'uploaded'})
         return True
 
@@ -396,7 +423,7 @@ class LineRichMenu(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
-            'name': '選擇要綁定的 LINE 用戶',
+            'name': self.env._('Select the LINE users to link'),
             'res_model': 'line.user',
             'view_mode': 'list',
             'target': 'new',
@@ -417,8 +444,9 @@ class LineRichMenu(models.Model):
         ok, status_code, body = api.richmenu_delete_ex(richmenu_id)
         if ok or status_code == 404:
             return
-        raise UserError(
-            f'刪除 LINE Rich Menu 失敗：{self._line_error_message(status_code, body)}')
+        raise UserError(self.env._(
+            'Deleting the LINE Rich Menu failed: %(error)s',
+            error=self._line_error_message(status_code, body)))
 
     def action_archive(self):
         """從 LINE 刪除並封存；所有 LINE 步驟成功後才變更本地記錄。"""
@@ -427,7 +455,8 @@ class LineRichMenu(models.Model):
         if self.line_richmenu_id:
             api = self.env['line.api.service']
             if self.is_default and not api.richmenu_clear_default():
-                raise UserError('取消預設 Rich Menu 失敗，未封存本地選單')
+                raise UserError(self.env._(
+                    'Unsetting the default Rich Menu failed; the menu was not archived'))
             self._delete_on_line_or_raise(self.line_richmenu_id)
         self.write({
             'state': 'archived',
@@ -452,72 +481,76 @@ class LineRichMenu(models.Model):
         self.check_access('write')
         self.ensure_one()
         if not self.line_richmenu_id:
-            raise UserError('請先上傳到 LINE')
+            raise UserError(self.env._('Please upload it to LINE first'))
         # 取得管理員的 LINE User ID（從 ir.config_parameter）
         admin_uid = self.env['ir.config_parameter'].sudo().get_param(
             'woow_line_base.admin_line_user_id', '')
         if not admin_uid:
-            raise UserError('請在設定中填入管理員的 LINE User ID')
+            raise UserError(self.env._('Please enter the LINE User ID of the administrator in the settings'))
         api = self.env['line.api.service']
         success = api.richmenu_link_to_user(self.line_richmenu_id, admin_uid)
         if success:
             return {
                 'type': 'ir.actions.client',
                 'tag': 'display_notification',
-                'params': {'title': 'Rich Menu', 'message': '已綁定到您的 LINE 帳號，請查看', 'type': 'info'},
+                'params': {
+                    'title': 'Rich Menu',
+                    'message': self.env._('Linked to your LINE account, please check it'),
+                    'type': 'info',
+                },
             }
-        raise UserError('綁定失敗，請確認 LINE User ID 正確')
+        raise UserError(self.env._('Linking failed, please check that the LINE User ID is correct'))
 
 
 class LineRichMenuArea(models.Model):
     """Rich Menu 觸按區域"""
     _name = 'line.richmenu.area'
-    _description = 'Rich Menu 觸按區域'
+    _description = 'Rich Menu Tap Area'
     _order = 'sequence'
 
     richmenu_id = fields.Many2one('line.richmenu', string='Rich Menu',
         required=True, ondelete='cascade')
-    sequence = fields.Integer('排序', default=10)
-    label = fields.Char('標籤', help='按鈕名稱（用於後台辨識）')
+    sequence = fields.Integer('Sequence', default=10)
+    label = fields.Char('Label', help='Button name (for identification in the back office)')
 
     # 座標
     x = fields.Integer('X', required=True, default=0)
     y = fields.Integer('Y', required=True, default=0)
-    width = fields.Integer('寬', required=True, default=833)
-    height = fields.Integer('高', required=True, default=843)
+    width = fields.Integer('Width', required=True, default=833)
+    height = fields.Integer('Height', required=True, default=843)
 
     # 動作
     action_type = fields.Selection([
-        ('uri', '開啟 URL'),
-        ('liff_portal', '開啟 Portal 頁面'),
-        ('message', '傳送訊息'),
+        ('uri', 'Open URL'),
+        ('liff_portal', 'Open Portal Page'),
+        ('message', 'Send Message'),
         ('postback', 'Postback'),
-        ('datetimepicker', '日期選擇'),
-        ('richmenuswitch', '切換 Rich Menu'),
-        ('clipboard', '複製文字'),
-    ], string='動作類型', required=True, default='uri')
+        ('datetimepicker', 'Date Picker'),
+        ('richmenuswitch', 'Switch Rich Menu'),
+        ('clipboard', 'Copy Text'),
+    ], string='Action Type', required=True, default='uri')
 
     # 統一值欄位：根據 action_type 填入對應內容
-    action_value = fields.Char('值', help=(
-        'URL → 完整網址\n'
-        'Portal → 路徑如 /home、/book\n'
-        '訊息 → 發送的文字\n'
-        'Postback → data 字串\n'
-        '日期選擇 → data 字串\n'
-        '切換 Menu → 目標別名 ID\n'
-        '複製文字 → 要複製的內容'
+    action_value = fields.Char('Value', help=(
+        'URL → full URL\n'
+        'Portal → path such as /home, /book\n'
+        'Message → text to send\n'
+        'Postback → data string\n'
+        'Date Picker → data string\n'
+        'Switch Menu → target alias ID\n'
+        'Copy Text → content to copy'
     ))
     action_mode = fields.Selection([
-        ('date', '日期'), ('time', '時間'), ('datetime', '日期時間'),
-    ], string='模式', default='date')
+        ('date', 'Date'), ('time', 'Time'), ('datetime', 'Date and Time'),
+    ], string='Mode', default='date')
 
     # 舊欄位保留供向下相容（新記錄統一用 action_value）
-    action_portal_path = fields.Char('Portal 路徑 (舊)')
-    action_uri = fields.Char('URL (舊)')
-    action_text = fields.Char('訊息文字 (舊)')
-    action_data = fields.Char('Postback Data (舊)')
-    action_richmenu_alias = fields.Char('Alias (舊)')
-    action_clipboard_text = fields.Char('複製文字 (舊)')
+    action_portal_path = fields.Char('Portal Path (old)')
+    action_uri = fields.Char('URL (old)')
+    action_text = fields.Char('Message Text (old)')
+    action_data = fields.Char('Postback Data (old)')
+    action_richmenu_alias = fields.Char('Alias (old)')
+    action_clipboard_text = fields.Char('Copy Text (old)')
 
     @api.constrains('x', 'y', 'width', 'height', 'richmenu_id')
     def _check_inside_the_menu(self):
@@ -538,23 +571,31 @@ class LineRichMenuArea(models.Model):
         width, height = size['width'], size['height']
         name = self._position_label()
         if self.x < 0 or self.y < 0:
-            return f'{name}的位置不能是負數（x {self.x}、y {self.y}）'
+            return self.env._('%(area)s: the position cannot be negative (x %(x)s, y %(y)s)',
+                              area=name, x=self.x, y=self.y)
         if self.width <= 0 or self.height <= 0:
-            return f'{name}的寬、高必須大於 0（寬 {self.width}、高 {self.height}）'
+            return self.env._('%(area)s: width and height must be greater than 0 '
+                              '(width %(width)s, height %(height)s)',
+                              area=name, width=self.width, height=self.height)
         if self.x + self.width > width:
-            return (f'{name}超出選單範圍：x {self.x} + 寬 {self.width} = '
-                    f'{self.x + self.width}，選單寬 {width}')
+            return self.env._('%(area)s is outside the menu: x %(x)s + width %(width)s = %(total)s, '
+                              'menu width %(menu_width)s', area=name, x=self.x, width=self.width,
+                              total=self.x + self.width, menu_width=width)
         if self.y + self.height > height:
-            return (f'{name}超出選單範圍：y {self.y} + 高 {self.height} = '
-                    f'{self.y + self.height}，選單高 {height}')
+            return self.env._('%(area)s is outside the menu: y %(y)s + height %(height)s = %(total)s, '
+                              'menu height %(menu_height)s', area=name, y=self.y, height=self.height,
+                              total=self.y + self.height, menu_height=height)
         return None
 
     def _position_label(self):
         """「第 N 格「標籤」」：N 是這一格在選單裡的順序，也是送給 LINE 的順序"""
         self.ensure_one()
         area_ids = self.richmenu_id.area_ids.ids
-        position = f'第 {area_ids.index(self.id) + 1} 格' if self.id in area_ids else '這一格'
-        return f'{position}「{self.label}」' if self.label else position
+        position = (self.env._('Area %(number)s', number=area_ids.index(self.id) + 1)
+                    if self.id in area_ids else self.env._('This area'))
+        if not self.label:
+            return position
+        return self.env._('%(position)s "%(label)s"', position=position, label=self.label)
 
     def _get_action_value(self):
         """取得動作值（優先 action_value，向下相容舊欄位）"""
@@ -609,15 +650,15 @@ class LineRichMenuArea(models.Model):
 class LineRichMenuAlias(models.Model):
     """Rich Menu 別名（Tab 切換用）"""
     _name = 'line.richmenu.alias'
-    _description = 'Rich Menu 別名'
+    _description = 'Rich Menu Alias'
 
-    alias_id = fields.Char('別名 ID', required=True, help='例如 tab-home, tab-service')
+    alias_id = fields.Char('Alias ID', required=True, help='e.g. tab-home, tab-service')
     richmenu_id = fields.Many2one('line.richmenu', string='Rich Menu', required=True,
         ondelete='cascade', domain="[('line_richmenu_id', '!=', False)]")
     line_alias_id = fields.Char('LINE Alias ID', readonly=True)
 
     _sql_constraints = [
-        ('alias_id_unique', 'UNIQUE(alias_id)', '別名 ID 必須唯一'),
+        ('alias_id_unique', 'UNIQUE(alias_id)', 'The alias ID must be unique'),
     ]
 
     def action_create_on_line(self):
@@ -626,7 +667,7 @@ class LineRichMenuAlias(models.Model):
         self.richmenu_id.check_access('write')
         self.ensure_one()
         if not self.richmenu_id.line_richmenu_id:
-            raise UserError('關聯的 Rich Menu 尚未上傳到 LINE')
+            raise UserError(self.env._('The related Rich Menu has not been uploaded to LINE yet'))
 
         api = self.env['line.api.service']
         if self.line_alias_id:
@@ -637,4 +678,4 @@ class LineRichMenuAlias(models.Model):
         if success:
             self.write({'line_alias_id': self.alias_id})
         else:
-            raise UserError('Alias 建立/更新失敗')
+            raise UserError(self.env._('Creating/updating the alias failed'))

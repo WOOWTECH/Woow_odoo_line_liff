@@ -2,18 +2,18 @@
 # woow_odoo_line_liff/__manifest__.py
 {
     'name': 'WOOW LINE Bridge',
-    'version': '18.0.3.5.7',
+    'version': '18.0.3.5.8',
     'category': 'Marketing',
-    'summary': 'LINE LIFF 整合層：通知、Rich Menu、LIFF 跳轉',
+    'summary': 'LINE LIFF integration: notifications, Rich Menu, LIFF redirect',
     'description': """
         WOOW LINE Bridge
         =================
-        LINE LIFF 整合模組，提供：
-        - LIFF → Portal 自動登入跳轉
-        - LINE Flex Message 通知（灰階通用設計）
-        - Rich Menu 管理
-        - Webhook 事件處理
-        - mail.notification 自動推播 hook
+        LINE LIFF integration module:
+        - LIFF to portal automatic login redirect
+        - LINE Flex Message notifications (neutral grayscale design)
+        - Rich Menu management
+        - Webhook event handling
+        - Automatic push hook on mail.notification
     """,
     'author': 'WOOWTECH',
     'website': 'https://woowtech.io',

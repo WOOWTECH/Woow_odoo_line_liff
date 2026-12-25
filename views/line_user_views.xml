@@ -23,7 +23,7 @@
         <field name="arch" type="xml">
             <!-- 在 header 增加測試推播按鈕 -->
             <xpath expr="//header" position="inside">
-                <button name="action_push_test" type="object" string="發送測試訊息"
+                <button name="action_push_test" type="object" string="Send Test Message"
                         class="btn-primary" groups="woow_line_base.group_line_manager"
                         />
             </xpath>
@@ -35,18 +35,18 @@
                             type="object" class="oe_stat_button" icon="fa-user"
                             invisible="not partner_id">
                         <div class="o_stat_info">
-                            <span class="o_stat_text">聯絡人</span>
+                            <span class="o_stat_text">Contact</span>
                         </div>
                     </button>
                     <button name="%(woow_odoo_line_liff.action_line_event_log)d"
                             type="action" class="oe_stat_button" icon="fa-list"
                             context="{'search_default_line_user_id': id}">
-                        <field name="event_count" widget="statinfo" string="事件"/>
+                        <field name="event_count" widget="statinfo" string="Events"/>
                     </button>
                     <button name="%(woow_odoo_line_liff.action_line_push_log)d"
                             type="action" class="oe_stat_button" icon="fa-paper-plane"
                             context="{'search_default_line_user_id': id}">
-                        <field name="push_count" widget="statinfo" string="推播"/>
+                        <field name="push_count" widget="statinfo" string="Pushes"/>
                     </button>
                 </div>
             </xpath>
@@ -60,7 +60,7 @@
 
             <!-- 在 LINE 資料 tab 加入分眾標籤 -->
             <xpath expr="//page[@name='line_data']" position="inside">
-                <separator string="分眾標籤"/>
+                <separator string="Audience Tags"/>
                 <field name="audience_tag_ids" widget="many2many_tags"
                        options="{'color_field': 'color'}"/>
             </xpath>

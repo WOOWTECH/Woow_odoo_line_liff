@@ -43,9 +43,9 @@
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='inactive']" position="after">
                 <separator/>
-                <filter name="line_bound" string="已綁定 LINE"
+                <filter name="line_bound" string="LINE Linked"
                         domain="[('has_line_bound', '=', True)]"/>
-                <filter name="line_not_bound" string="未綁定 LINE"
+                <filter name="line_not_bound" string="LINE Not Linked"
                         domain="[('has_line_bound', '=', False)]"/>
             </xpath>
         </field>

@@ -13,7 +13,7 @@ class ResConfigSettings(models.TransientModel):
 
     # ── POS 風格：config 選擇器 ──
     line_liff_config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         default=lambda self: self.env['line.liff.config']._get_default_config(),
     )
 

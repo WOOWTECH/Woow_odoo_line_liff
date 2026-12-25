@@ -16,67 +16,67 @@ class LinePushLog(models.Model):
     包含訊息內容、HTTP 狀態碼、回應內容等。
     """
     _name = 'line.push.log'
-    _description = 'LINE 推播記錄'
+    _description = 'LINE Push Log'
     _order = 'create_date desc'
 
     # ------------------------------------------------------------------
     # 關聯欄位
     # ------------------------------------------------------------------
     config_id = fields.Many2one(
-        'line.liff.config', string='LINE 設定檔',
+        'line.liff.config', string='LINE Configuration',
         ondelete='set null', index=True)
     line_user_id = fields.Many2one(
         'line.user',
-        string='LINE 用戶',
+        string='LINE User',
         ondelete='set null',
         index=True,
-        help='推播目標 LINE 用戶（multicast/broadcast 時可為空）',
+        help='Target LINE user of the push (may be empty for multicast/broadcast)',
     )
 
     # ------------------------------------------------------------------
     # 推播內容
     # ------------------------------------------------------------------
     messages = fields.Text(
-        string='訊息摘要',
-        help='新式 push 日誌只保存 messages 數量與類型，不保存完整內容。',
+        string='Message Summary',
+        help='New push logs only keep the number and types of messages, not the full content.',
     )
 
     operation_source = fields.Selection([
-        ('push', '高階 Push'),
-        ('push_message', '低階 Push Message'),
-    ], string='發送來源', index=True,
-       help='由 line.api.service 記錄的發送入口；舊有記錄可為空。')
+        ('push', 'High-level Push'),
+        ('push_message', 'Low-level Push Message'),
+    ], string='Source', index=True,
+       help='Sending entry point recorded by line.api.service; may be empty on older logs.')
 
     result_state = fields.Selection([
-        ('accepted', 'LINE 已受理'),
-        ('failed', 'LINE 明確拒絕'),
-        ('unknown', '結果未知'),
-        ('not_attempted', '未發送'),
-    ], string='結果狀態', index=True,
-       help='HTTP timeout/網路例外為結果未知，不代表 LINE 必然未送達。')
+        ('accepted', 'Accepted by LINE'),
+        ('failed', 'Rejected by LINE'),
+        ('unknown', 'Result Unknown'),
+        ('not_attempted', 'Not Sent'),
+    ], string='Result', index=True,
+       help='An HTTP timeout or network error means the result is unknown; it does not mean LINE did not deliver the message.')
 
     # ------------------------------------------------------------------
     # 回應結果
     # ------------------------------------------------------------------
     status_code = fields.Integer(
-        string='HTTP 狀態碼',
-        help='LINE API 回傳的 HTTP 狀態碼',
+        string='HTTP Status Code',
+        help='HTTP status code returned by the LINE API',
     )
     response_body = fields.Text(
-        string='回應內容',
-        help='LINE API 回傳的 response body',
+        string='Response Body',
+        help='Response body returned by the LINE API',
     )
     success = fields.Boolean(
-        string='成功',
+        string='Success',
         default=False,
         index=True,
-        help='此次推播是否成功（HTTP 200）',
+        help='Whether this push succeeded (HTTP 200)',
     )
 
     # ------------------------------------------------------------------
     # 時間（自動由 ORM 管理）
     # ------------------------------------------------------------------
     create_date = fields.Datetime(
-        string='建立時間',
+        string='Created At',
         readonly=True,
     )

@@ -7,7 +7,7 @@
         <field name="name">line.liff.config.list</field>
         <field name="model">line.liff.config</field>
         <field name="arch" type="xml">
-            <list string="LINE 設定檔">
+            <list string="LINE Configuration">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="shop_name"/>
@@ -24,11 +24,11 @@
         <field name="name">line.liff.config.form</field>
         <field name="model">line.liff.config</field>
         <field name="arch" type="xml">
-            <form string="LINE 設定檔">
+            <form string="LINE Configuration">
                 <sheet>
                     <div class="oe_title">
                         <label for="name"/>
-                        <h1><field name="name" placeholder="例如：Mark Studio LINE"/></h1>
+                        <h1><field name="name" placeholder="e.g. Mark Studio LINE"/></h1>
                     </div>
                     <group>
                         <group>
@@ -38,7 +38,7 @@
                     </group>
                     <notebook>
                         <!-- Tab 1: LINE API 憑證 -->
-                        <page string="API 憑證" name="credentials">
+                        <page string="API Credentials" name="credentials">
                             <group>
                                 <group string="Messaging API">
                                     <field name="messaging_channel_id"/>
@@ -56,20 +56,20 @@
                         </page>
 
                         <!-- Tab 2: LIFF 設定 -->
-                        <page string="LIFF 設定" name="liff">
+                        <page string="LIFF Settings" name="liff">
                             <group>
                                 <group string="LIFF App IDs">
                                     <field name="liff_id_member"/>
                                     <field name="liff_id_news"/>
                                 </group>
-                                <group string="端點 URL（唯讀）">
+                                <group string="Endpoint URL (read-only)">
                                     <field name="liff_endpoint_news" widget="CopyClipboardChar"/>
                                 </group>
                             </group>
                         </page>
 
                         <!-- Tab 3: 店家資訊 -->
-                        <page string="店家資訊" name="shop">
+                        <page string="Store Information" name="shop">
                             <group>
                                 <group>
                                     <field name="shop_name"/>
@@ -85,7 +85,7 @@
                         </page>
 
                         <!-- Tab 4: 行為設定 -->
-                        <page string="行為設定" name="behavior">
+                        <page string="Behavior" name="behavior">
                             <group>
                                 <group>
                                     <field name="auto_line_notify"/>
@@ -105,14 +105,14 @@
 
     <!-- Action -->
     <record id="action_line_liff_config" model="ir.actions.act_window">
-        <field name="name">LINE 設定檔</field>
+        <field name="name">LINE Configuration</field>
         <field name="res_model">line.liff.config</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                建立您的第一個 LINE 設定檔
+                Create your first LINE configuration
             </p>
-            <p>每個設定檔代表一個 LINE 官方帳號的完整設定，包含 API 憑證、LIFF、店家資訊。</p>
+            <p>Each configuration holds the complete setup of one LINE Official Account: API credentials, LIFF and store information.</p>
         </field>
     </record>
 

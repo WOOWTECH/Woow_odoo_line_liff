@@ -9,6 +9,8 @@ import secrets
 import string
 import time
 
+from markupsafe import escape
+
 from odoo import http, SUPERUSER_ID
 from odoo.http import request
 from urllib.parse import urlencode
@@ -116,7 +118,7 @@ class LiffRedirectController(http.Controller):
         raw = request.env['ir.config_parameter'].sudo().get_param(ADMIN_TARGETS_PARAM, '')
         targets = parse_admin_targets(raw, reserved_targets=self.REDIRECT_TARGETS)
         if raw and not targets:
-            _logger.warning('%s 格式不正確，視為未設定', ADMIN_TARGETS_PARAM)
+            _logger.warning('%s is malformed, treated as not set', ADMIN_TARGETS_PARAM)
         return targets
 
     def _get_booking_resume(self):
@@ -156,7 +158,9 @@ class LiffRedirectController(http.Controller):
         if not allowed_target(target) or not consume_challenge(
                 request.session, kwargs.get('login_state'), target, booking_nonce,
                 time.time(), config.id if config else False):
-            return None, request.make_response('登入驗證已過期，請關閉此頁後重新點選 LINE 選單。',
+            _ = self._page_text()
+            return None, request.make_response(_(
+                'The login verification has expired. Please close this page and tap the LINE menu again.'),
                                                headers=[('Cache-Control', 'no-store')], status=400)
         # 取得 token
         id_token = kwargs.get('id_token', '')
@@ -170,7 +174,7 @@ class LiffRedirectController(http.Controller):
                 pass
 
         if not id_token and not access_token:
-            _logger.warning('liff_redirect: 缺少 id_token 和 access_token')
+            _logger.warning('liff_redirect: id_token and access_token are both missing')
             return None, request.redirect('/web/login?error=no_token')
 
         # 驗證：優先 ID Token，備援 Access Token
@@ -185,15 +189,17 @@ class LiffRedirectController(http.Controller):
             payload = line_service.verify_id_token(id_token, login_channel_id=login_channel_id)
             id_token_verified = bool(payload)
             if payload:
-                _logger.debug('liff_redirect: ID Token 驗證成功')
+                _logger.debug('liff_redirect: ID token verified')
 
         if not payload and access_token:
             payload = line_service.verify_access_token(access_token)
             if payload:
-                _logger.debug('liff_redirect: Access Token 驗證成功（備援）')
+                _logger.debug('liff_redirect: access token verified (fallback)')
 
         if not payload:
-            _logger.warning('liff_redirect: 所有 token 驗證失敗（多半是快取的 ID Token 過期）')
+            _logger.warning('liff_redirect: all tokens failed verification (usually an expired cached ID token)')
+            _ = self._page_text()
+            status_label = escape(_('Verifying again...'))
             # 不要 302 到 /web/login，改成回一小段 HTML 讓 LIFF 重新 login 拿 fresh token
             html = (
                 '<!DOCTYPE html><html><head><meta charset="utf-8">'
@@ -203,7 +209,7 @@ class LiffRedirectController(http.Controller):
                 '.s{width:40px;height:40px;border:4px solid #E5E5E5;border-top-color:#333;border-radius:50%;animation:r .8s linear infinite;margin:0 auto 16px}'
                 '@keyframes r{to{transform:rotate(360deg)}}</style></head>'
                 '<body><div style="text-align:center"><div class="s"></div>'
-                '<p style="color:#666;font-size:14px">重新驗證中...</p></div>'
+                '<p style="color:#666;font-size:14px">__STATUS__</p></div>'
                 '<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>'
                 '<script>'
                 '(function(){'
@@ -220,6 +226,8 @@ class LiffRedirectController(http.Controller):
             booking_nonce = self._sanitize_booking_nonce(kwargs.get('booking_nonce'))
             nonce_suffix = '?booking_nonce=' + booking_nonce if booking_nonce else ''
             html = html.replace(
+                '__STATUS__', str(status_label)
+            ).replace(
                 '__LIFFID__', _json_for_script(self._get_liff_id())
             ).replace('__TARGET__', _json_for_script(safe_target)).replace(
                 '__NONCE_SUFFIX__', _json_for_script(nonce_suffix)).replace(
@@ -255,7 +263,7 @@ class LiffRedirectController(http.Controller):
         try:
             line_user = LineUser.create_or_update_from_liff(payload)
         except Exception:
-            _logger.exception('liff_redirect: LINE 用戶建立/更新失敗 uid=%s', line_uid)
+            _logger.exception('liff_redirect: creating/updating the LINE user failed uid=%s', line_uid)
             line_user = None
         if not line_user:
             return None, request.redirect('/web/login?error=user_creation_failed')
@@ -267,9 +275,11 @@ class LiffRedirectController(http.Controller):
                 request.session.logout(keep_db=True)
                 sent, email_hint = line_user._request_bind_confirmation(existing)
                 if not sent:
-                    return None, render_bind_page('liff_bind_contact_store', {}, status=409)
+                    return None, render_bind_page(
+                        'liff_bind_contact_store', {}, status=409, recipient=line_user)
                 return None, render_bind_page('liff_bind_email_sent', {
-                    'email_hint': email_hint, 'ttl_minutes': BIND_CONFIRM_TTL // 60})
+                    'email_hint': email_hint, 'ttl_minutes': BIND_CONFIRM_TTL // 60},
+                    recipient=line_user)
 
         # 確保有對應的 portal user
         partner, user = self._ensure_portal_user(line_user, payload)
@@ -382,6 +392,11 @@ class LiffRedirectController(http.Controller):
     # 私有方法
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _page_text():
+        """``_`` for the pages shown before the LINE user is known: site language"""
+        return request.env['line.bridge']._with_message_lang(request.env['line.bridge']).env._
+
     def _render_liff_bridge_page(self, target, **kwargs):
         """渲染 LIFF 中間頁（取得 ID Token 用）
 
@@ -423,6 +438,18 @@ class LiffRedirectController(http.Controller):
         if custom_book:
             direct_urls['book'] = custom_book
 
+        # Terms are taken out of the f-string: Odoo's term export does not look inside it
+        _ = self._page_text()
+        login_label = escape(_('Logging in...'))
+        js_text = {key: _json_for_script(text) for key, text in {
+            'failed': _('Login failed'),
+            'no_liff_id': _('The LIFF ID is not configured'),
+            'no_sdk': _('The LIFF SDK could not be loaded'),
+            'redirecting': _('Redirecting to LINE login...'),
+            'verifying': _('Verifying your identity...'),
+            'no_token': _('Could not get a LINE token (both the ID token and the access token are empty)'),
+            'init_failed': _('LIFF initialization failed'),
+        }.items()}
         html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loading...</title>
@@ -431,7 +458,7 @@ class LiffRedirectController(http.Controller):
 @keyframes r{{to{{transform:rotate(360deg)}}}}
 .err{{color:#EF4444;font-size:13px;margin-top:12px;word-break:break-all;max-width:90vw;}}</style></head>
 <body><div style="text-align:center"><div class="s" id="sp"></div>
-<p id="st" style="color:#666666;font-size:14px;">正在登入中...</p>
+<p id="st" style="color:#666666;font-size:14px;">{login_label}</p>
 <p id="er" class="err" style="display:none;"></p></div>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
@@ -445,7 +472,7 @@ var bridgeBase={_json_for_script(self._get_bridge_base_path())};
 var $st=document.getElementById('st');
 var $er=document.getElementById('er');
 var $sp=document.getElementById('sp');
-function showErr(msg){{$sp.style.display='none';$st.textContent='登入失敗';$er.style.display='block';$er.textContent=msg;}}
+function showErr(msg){{$sp.style.display='none';$st.textContent={js_text['failed']};$er.style.display='block';$er.textContent=msg;}}
 var target=serverTarget;
 sessionStorage.removeItem('liff_target');
 function bookingRedirectUri(){{
@@ -457,15 +484,15 @@ function fb(reason){{
   if(reason){{showErr(reason);return;}}
   var u=fallbacks[target]||'/my/home';window.location.href=u;
 }}
-if(!liffId){{fb('LIFF ID 未設定');return;}}
-if(typeof liff==='undefined'){{fb('LIFF SDK 載入失敗');return;}}
+if(!liffId){{fb({js_text['no_liff_id']});return;}}
+if(typeof liff==='undefined'){{fb({js_text['no_sdk']});return;}}
 liff.init({{liffId:liffId}}).then(function(){{
-  if(!liff.isLoggedIn()){{$st.textContent='正在跳轉 LINE 登入...';liff.login({{redirectUri:bookingRedirectUri()}});return;}}
-  $st.textContent='正在驗證身份...';
+  if(!liff.isLoggedIn()){{$st.textContent={js_text['redirecting']};liff.login({{redirectUri:bookingRedirectUri()}});return;}}
+  $st.textContent={js_text['verifying']};
   var t=null,a=null;
   try{{t=liff.getIDToken();}}catch(e){{}}
   try{{a=liff.getAccessToken();}}catch(e){{}}
-  if(!t&&!a){{fb('無法取得 LINE Token（ID Token 和 Access Token 皆為空）');return;}}
+  if(!t&&!a){{fb({js_text['no_token']});return;}}
   sessionStorage.removeItem('liff_target');
   var f=document.createElement('form');f.method='POST';f.action=bridgeBase+'/'+target;
   var stateInput=document.createElement('input');stateInput.type='hidden';stateInput.name='login_state';stateInput.value=loginState;f.appendChild(stateInput);
@@ -473,7 +500,7 @@ liff.init({{liffId:liffId}}).then(function(){{
   if(t){{var i=document.createElement('input');i.type='hidden';i.name='id_token';i.value=t;f.appendChild(i);}}
   if(a){{var i2=document.createElement('input');i2.type='hidden';i2.name='access_token';i2.value=a;f.appendChild(i2);}}
   document.body.appendChild(f);f.submit();
-}}).catch(function(e){{fb('LIFF 初始化失敗: '+(e.message||e.code||JSON.stringify(e)));}});
+}}).catch(function(e){{fb({js_text['init_failed']}+': '+(e.message||e.code||JSON.stringify(e)));}});
 }})();
 </script></body></html>"""
         return request.make_response(html, headers=[
@@ -594,9 +621,10 @@ liff.init({{liffId:liffId}}).then(function(){{
             if existing.active and existing.share and existing.partner_id.id == partner.id:
                 return existing
             _logger.warning(
-                'liff_redirect: login %s 已被%s帳號 %s(id=%s, partner=%s) 使用，'
-                '改用 placeholder login 另建，避免把 session 發給無關帳號（B-3）',
-                login, '非 share (內部)' if not existing.share else '其他 partner 的',
+                'liff_redirect: login %s is already used by %s account %s(id=%s, partner=%s), '
+                'creating one with a placeholder login instead so the session never goes to '
+                'an unrelated account (B-3)',
+                login, 'the internal' if not existing.share else "another partner's",
                 existing.login, existing.id, existing.partner_id.id,
             )
             login = f'line_p{partner.id}_{secrets.token_hex(6)}@line.placeholder'
@@ -622,10 +650,10 @@ liff.init({{liffId:liffId}}).then(function(){{
                 (3, internal_group.id),
                 (4, portal_group.id),
             ]})
-            _logger.info('建立 portal user: %s (partner: %s)', login, partner.name)
+            _logger.info('Portal user created: %s (partner: %s)', login, partner.name)
             return user
         except Exception:
-            _logger.exception('建立 portal user 失敗: %s', login)
+            _logger.exception('Creating the portal user failed: %s', login)
             return None
 
     def _get_custom_book_path(self):
@@ -693,10 +721,10 @@ liff.init({{liffId:liffId}}).then(function(){{
 
         # 任何其他 / 分隔路徑也允許（避免誤擋合法頁面）
         if '/' in target and not target.startswith(('http', 'javascript', 'data:')):
-            _logger.info('liff_redirect: 允許自訂路徑 target=%s', target)
+            _logger.info('liff_redirect: custom path allowed target=%s', target)
             return f'/{target}'
 
         # 預設回首頁（不是登入頁，因為 session 已建立）
-        _logger.warning('liff_redirect: 未知的 target=%s，導回首頁', target)
+        _logger.warning('liff_redirect: unknown target=%s, redirecting to the home page', target)
         return '/odoo'
 
