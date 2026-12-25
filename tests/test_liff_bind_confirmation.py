@@ -18,6 +18,7 @@ from odoo.tests import HttpCase, TransactionCase, tagged
 from ..controllers.liff_sso_policy import STATE_KEY
 from ..models.line_liff_config import parse_shop_coordinates
 from ..models.line_user import BIND_CONFIRM_TTL, mask_email
+from .common import use_zh_tw
 
 MOCK_POST = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.post'
 MOCK_SEND = 'odoo.addons.mail.models.mail_mail.MailMail.send'
@@ -196,8 +197,9 @@ class TestBindConfirmationOverHttp(HttpCase):
         super().setUp()
         self.env['ir.config_parameter'].sudo().set_param(
             'woow_line_base.login_channel_id', LOGIN_CHANNEL)
+        use_zh_tw(self.env)
         self.victim = self.env['res.partner'].sudo().create(
-            {'name': 'Victim Customer', 'email': VICTIM_EMAIL})
+            {'name': 'Victim Customer', 'email': VICTIM_EMAIL, 'lang': 'zh_TW'})
         self.victim_user = self.env['res.users'].sudo().with_context(no_reset_password=True).create({
             'name': 'Victim Customer', 'login': 'victim_portal_login',
             'password': 'victim-portal-password', 'partner_id': self.victim.id,

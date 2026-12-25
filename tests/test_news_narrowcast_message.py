@@ -11,6 +11,8 @@ from unittest.mock import MagicMock, patch
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
+from .common import use_zh_tw
+
 MOCK_POST = 'odoo.addons.woow_line_base.models.line_api_service.http_requests.post'
 
 
@@ -19,6 +21,7 @@ class TestNarrowcastSuccessMessage(TransactionCase):
 
     def setUp(self):
         super().setUp()
+        use_zh_tw(self.env)
         self.env['ir.config_parameter'].sudo().set_param(
             'woow_line_base.messaging_access_token', 'test_token')
         member = self.env['line.user'].create({
@@ -36,7 +39,7 @@ class TestNarrowcastSuccessMessage(TransactionCase):
             'push_audience_tag_ids': [(6, 0, self.tag.ids)],
         })
         with patch(MOCK_POST, return_value=MagicMock(status_code=202, text='{}')):
-            result = news.action_push_to_line()
+            result = news.with_context(lang='zh_TW').action_push_to_line()
         message = result['params']['message']
         self.assertEqual(result['params']['type'], 'success')
         self.assertNotIn('所有好友', message)

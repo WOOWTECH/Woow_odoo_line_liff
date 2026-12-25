@@ -15,6 +15,8 @@ from unittest.mock import patch
 from odoo import Command
 from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 
+from .common import use_zh_tw
+
 NOTICE_SUBJECT = '帳號安全通知：Email 已變更'
 NO_MAIL = {'no_reset_password': True}
 
@@ -39,6 +41,8 @@ class TestStaffContactEmailNotice(TransactionCase):
         cls.staff = new_test_user(
             cls.env, context=NO_MAIL, login='notice-staff', groups='base.group_user',
             name='Notice Staff', email='notice.old@example.com')
+        use_zh_tw(cls.env)
+        cls.staff.partner_id.lang = 'zh_TW'
         cls.persona = _make_persona(cls.env, cls.staff, 'line-notice-staff')
         cls.member = new_test_user(
             cls.env, context=NO_MAIL, login='notice-member', groups='base.group_portal',
@@ -227,10 +231,13 @@ class TestStaffContactAccountForm(HttpCase):
         self.staff = new_test_user(
             self.env, context=NO_MAIL, login='form-staff', groups='base.group_user',
             name='Form Staff', email='form.staff@example.com')
+        use_zh_tw(self.env)
+        self.staff.partner_id.lang = 'zh_TW'
         self.persona = _make_persona(self.env, self.staff, 'line-form-staff', self.PERSONA_PASSWORD)
         self.member = new_test_user(
             self.env, context=NO_MAIL, login='form-member', groups='base.group_portal',
             name='Form Member', email='form.member@example.com', password=self.MEMBER_PASSWORD)
+        self.member.partner_id.lang = 'zh_TW'
 
     def _post_account(self, login, password, **changes):
         self.authenticate(login, password)
