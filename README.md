@@ -209,12 +209,16 @@ woow_odoo_line_liff/
 |   |-- line_flex_templates.xml         # Reserved for data-driven templates
 |   |-- mail_template.xml               # Reserved for email templates
 |
+|-- i18n/
+|   |-- woow_odoo_line_liff.pot   # Terms (English source)
+|   |-- zh_TW.po                  # Traditional Chinese
+|
 |-- models/
 |   |-- __init__.py
 |   |-- line_liff_config.py       # Multi-instance config (POS-style)
 |   |-- line_flex_factory.py      # Generic Flex builder
 |   |-- line_flex_template.py     # Domain-specific Flex templates
-|   |-- line_bridge.py            # Business event hub (AbstractModel)
+|   |-- line_bridge.py            # Business event hub + language of outgoing text (AbstractModel)
 |   |-- line_user.py              # line.user extension (Rich Menu + push)
 |   |-- line_richmenu.py          # Rich Menu + Area + Alias
 |   |-- line_event_log.py         # Webhook event log
@@ -352,7 +356,7 @@ _SYNC_FIELDS = {
 | `config_id` | Many2one(`line.liff.config`) | Owning config |
 | `name` | Char | Menu name (required) |
 | `sequence` | Integer | Sort order |
-| `chat_bar_text` | Char | Text shown on chat bar button (default "選單") |
+| `chat_bar_text` | Char | Text shown on chat bar button (default "Menu", in zh_TW "選單"; created in the site language) |
 | `size` | Selection | `full` (2500x1686) or `compact` (2500x843) |
 | `selected` | Boolean | Auto-expand when user opens chat |
 | `image` | Binary | Menu image (attachment) |
@@ -660,6 +664,24 @@ flex = factory.build_notification(
 | `notify_partner(partner, msg_or_flex)` | `partner`: res.partner record; `msg_or_flex`: str, dict, or list | Push notification to a partner's LINE users |
 | `notify_group(xml_id, msg_or_flex)` | `xml_id`: group XML ID (e.g. `base.group_user`) | Push to all partners in a security group |
 | `_get_line_users_for_partner(partner)` | `partner`: res.partner | Get active, non-blocked LINE users for a partner |
+
+| `_get_message_lang(recipient=None)` | `recipient`: line.user or res.partner | The language to write to this LINE user in |
+| `_with_message_lang(records, recipient=None)` | `records`: any recordset | `records` in that language, ready for `env._()` |
+
+#### Language of outgoing text (since 18.0.3.5.8)
+
+The source language of this module is English, translations are in `i18n/`. Webhooks, crons and public
+LIFF pages have no user language, so all text written to a LINE user goes through
+`_get_message_lang()`:
+
+1. the language of the recipient's contact (`res.partner.lang`), if it is an active language;
+2. a LINE user without a contact: `line.user.preferred_lang` (default `zh_TW`), if active;
+3. no known recipient (news broadcast, `/liff/news`, the LIFF login page): the language of the company
+   contact, then of the website, but **not English while `zh_TW` is active** -- then `zh_TW`.
+
+`line.flex.template.build_*()` and `line.flex.factory.build_tracking_notification()` apply this
+themselves; callers do not have to set a language. The webhook applies it per event, so
+`request.env._()` in a `_handle_*` / `_postback_*` handler is already in the sender's language.
 
 #### `msg_or_flex` Parameter Types
 
@@ -1116,7 +1138,7 @@ The `/api/line/*` endpoints (`liff_api.py`) do not use Odoo's session-based auth
 
 | Name | Model | Method | Interval | Description |
 |------|-------|--------|----------|-------------|
-| LINE: 每日統計抓取 | `line.insight.log` | `_cron_fetch_daily_insight()` | Daily | Fetches yesterday's delivery and follower stats from LINE Insight API for all active configs |
+| LINE: Fetch Daily Statistics (zh_TW: LINE: 每日統計抓取) | `line.insight.log` | `_cron_fetch_daily_insight()` | Daily | Fetches yesterday's delivery and follower stats from LINE Insight API for all active configs |
 
 **Note on `numbercall`**: The cron XML uses `<field name="numbercall">-1</field>`. In Odoo 18, the `numbercall` field is deprecated -- `-1` means "run forever" but the field is ignored by the scheduler. The cron will run based solely on `interval_number` and `interval_type`.
 
@@ -1136,22 +1158,24 @@ Default system parameters (all `noupdate="1"`):
 | `woow_odoo_line_liff.liff_id_news` | (empty) | LIFF ID for news |
 | `woow_odoo_line_liff.shop_*` | (empty) | Shop info fields |
 | `woow_odoo_line_liff.rebook_path` | `/liff/redirect/book` | Rebooking path |
-| `woow_odoo_line_liff.richmenu_contact_text` | 歡迎直接傳訊息... | Contact reply text |
+| `woow_odoo_line_liff.richmenu_contact_text` | "Feel free to send us a message..." (zh_TW: 歡迎直接傳訊息...) | Contact reply text, created in the site language |
 
 ### `line_auto_reply_data.xml`
 
-8 seed auto-reply rules:
+8 seed auto-reply rules. Keywords and replies are customer content, not interface text: they are
+created once in the site language (`line.auto.reply._seed_text()`), belong to the site owner from
+then on, and are never rewritten by an upgrade or by switching languages.
 
-| Keyword | Match Type | Response |
-|---------|-----------|----------|
-| 預約 | contains | Guide to booking menu |
-| 電話 | contains | `{shop_name} 電話：{shop_phone}` |
-| 地址 | contains | `{shop_name} 地址：{shop_address}` |
-| 營業時間 | contains | `{shop_name} 營業時間：{shop_hours}` |
-| 你好 | contains | Welcome greeting |
-| 哈囉 | contains | Welcome greeting |
-| hi | exact | Welcome greeting |
-| hello | exact | Welcome greeting |
+| Keyword (en_US) | Keyword (zh_TW) | Match Type | Response |
+|---------|---------|-----------|----------|
+| booking | 預約 | contains | Guide to booking menu |
+| phone | 電話 | contains | `{shop_name} phone: {shop_phone}` / `{shop_name} 電話：{shop_phone}` |
+| address | 地址 | contains | `{shop_name} address: {shop_address}` / `{shop_name} 地址：{shop_address}` |
+| opening hours | 營業時間 | contains | `{shop_name} opening hours: {shop_hours}` / `{shop_name} 營業時間：{shop_hours}` |
+| hi there | 你好 | contains | Welcome greeting |
+| hey there | 哈囉 | contains | Welcome greeting |
+| hi | hi | exact | Welcome greeting |
+| hello | hello | exact | Welcome greeting |
 
 ### `automated_action_template.xml`
 
@@ -1414,7 +1438,7 @@ mail.notification.create() triggered
    - Define tap areas with actions
    - Upload and set as default
 6. [ ] Enable auto-push (optional):
-   - Settings -> LINE -> Enable "自動 LINE 推播"
+   - Settings -> LINE -> Enable "Automatic LINE Push" (自動 LINE 推播)
    - Or set `woow_line_base.auto_line_notify` = `True` in System Parameters
 7. [ ] Verify webhook: Send a follow event from LINE and check `line.event.log`
 
